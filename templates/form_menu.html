@@ -1,0 +1,868 @@
+{% extends 'base.html' %}
+{% block title %}Pilih Menu Sarapan — SPK Sarapan Sehat{% endblock %}
+
+{% block extra_head %}
+<style>
+  :root {
+    --primary: #2e7d32;
+    --secondary: #4caf50;
+    --bg-light: #fafdf6;
+    --amber-50: #fffbeb;
+    --amber-100: #fef3c7;
+    --amber-800: #92400e;
+    --red-50: #fef2f2;
+    --red-100: #fee2e2;
+    --red-600: #dc2626;
+    --red-700: #b91c1c;
+  }
+
+  /* Step Progress Bar */
+  .step-bar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 50px;
+  }
+
+  .step-bar-container::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 80px;
+    right: 80px;
+    height: 3px;
+    background: #cbd5e1;
+    z-index: 1;
+  }
+
+  .step-bar-progress-line {
+    position: absolute;
+    top: 22px;
+    left: 80px;
+    width: 50%; /* Reaches from Step 1 to Step 2 */
+    height: 3px;
+    background: var(--primary);
+    z-index: 1;
+    transition: width 0.4s ease;
+  }
+
+  .step-item-new {
+    position: relative;
+    z-index: 2;
+    background: var(--bg-light);
+    padding: 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-circle-new {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Step 1: Done */
+  .step-item-new.done .step-circle-new {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: 2px solid #2e7d32;
+  }
+
+  /* Step 2: Active */
+  .step-item-new.active .step-circle-new {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: 2px solid #2e7d32;
+    transform: scale(1.1);
+  }
+
+  /* Step 3: Waiting */
+  .step-item-new.waiting .step-circle-new {
+    background-color: #ffffff;
+    color: #94a3b8;
+    border: 2px solid #cbd5e1;
+  }
+
+  .step-label-new {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #64748b;
+    transition: color 0.3s ease;
+  }
+
+  .step-item-new.active .step-label-new,
+  .step-item-new.done .step-label-new {
+    color: var(--primary);
+  }
+
+  /* Warning Pantangan Banner */
+  .warning-banner-container {
+    background: var(--amber-50);
+    border: 1px solid var(--amber-100);
+    border-radius: 20px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.05);
+    margin-bottom: 2rem;
+    gap: 16px;
+    text-align: left;
+  }
+
+  @media (max-width: 768px) {
+    .warning-banner-container {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .warning-text-box {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .warning-icon-badge {
+    background: var(--amber-100);
+    color: var(--amber-800);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .warning-desc-title {
+    font-weight: 800;
+    color: var(--amber-800);
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+  }
+
+  .warning-desc-body {
+    font-size: 0.82rem;
+    color: #57534e;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .warning-badge-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill-red {
+    background: var(--red-100);
+    color: var(--red-700);
+    border: 1px solid #fee2e2;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 5px rgba(220, 38, 38, 0.04);
+  }
+
+  /* Category Selection Card */
+  .category-select-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.03);
+    margin-bottom: 1.5rem;
+  }
+
+  .category-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .category-title i {
+    font-size: 1.15rem;
+  }
+
+  .form-select-premium {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #334155;
+    transition: all 0.25s ease;
+    background-color: #fafdf6;
+  }
+
+  .form-select-premium:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+    background-color: #ffffff;
+  }
+
+  /* Nutrient Indicator Badge Layout */
+  .nutrient-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .nutrient-badge-box {
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .nutrient-label-text {
+    font-size: 0.68rem;
+    color: #64748b;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 2px;
+  }
+
+  .nutrient-val-text {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #334155;
+  }
+
+  /* Custom Status Badges */
+  .badge-status-gizi {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  .badge-status-green { background: #dcfce7; color: #166534; }
+  .badge-status-orange { background: #fef3c7; color: #92400e; }
+  .badge-status-red { background: #fee2e2; color: #991b1b; }
+  .badge-status-blue { background: #e0f2fe; color: #075985; }
+  .badge-status-grey { background: #f1f5f9; color: #475569; }
+
+  /* Input Pills tabs */
+  .nav-pills-custom {
+    display: flex;
+    background: #f1f5f9;
+    border-radius: 20px;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 2rem;
+  }
+
+  .nav-pills-custom .nav-link-custom {
+    flex: 1;
+    text-align: center;
+    padding: 10px 20px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #64748b;
+    border: none;
+    background: transparent;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nav-pills-custom .nav-link-custom.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  /* Action Buttons container */
+  .form-actions-container {
+    display: flex;
+    gap: 16px;
+    margin-top: 2rem;
+  }
+
+  .btn-back-custom {
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 14px 28px;
+    font-weight: 700;
+    color: #475569;
+    background: #ffffff;
+    transition: all 0.25s ease;
+  }
+
+  .btn-back-custom:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+  }
+
+  .btn-submit-custom {
+    flex: 1;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 18px;
+    padding: 14px 28px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+    transition: all 0.25s ease;
+  }
+
+  .btn-submit-custom:hover {
+    background: #1b5e20;
+    box-shadow: 0 6px 16px rgba(46, 125, 50, 0.3);
+  }
+
+  .btn-submit-custom:hover i {
+    transform: translateX(4px);
+  }
+
+  .btn-submit-custom i {
+    transition: transform 0.25s ease;
+  }
+
+  /* File Drag & Drop Card */
+  .drag-drop-card {
+    border: 2px dashed #a5d6a7 !important;
+    background-color: #fafdf6;
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .drag-drop-card:hover {
+    background-color: #e8f5e9;
+    border-color: var(--primary) !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-md-10">
+
+    <!-- STEP PROGRESS BAR FIGMA -->
+    <div class="step-bar-container">
+      <div class="step-bar-progress-line"></div>
+      
+      <!-- Step 1: Done -->
+      <div class="step-item-new done">
+        <div class="step-circle-new">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <span class="step-label-new">Data Diri</span>
+      </div>
+      
+      <!-- Step 2: Active -->
+      <div class="step-item-new active">
+        <div class="step-circle-new">2</div>
+        <span class="step-label-new">Pilih Menu</span>
+      </div>
+      
+      <!-- Step 3: Waiting -->
+      <div class="step-item-new waiting">
+        <div class="step-circle-new">3</div>
+        <span class="step-label-new">Hasil</span>
+      </div>
+    </div>
+
+    <!-- BANNER PERINGATAN PANTANGAN FIGMA -->
+    {% if penyakit != 'tidak_ada' and pantangan_info %}
+    <div class="warning-banner-container">
+      <div class="warning-text-box">
+        <div class="warning-icon-badge">
+          <i class="bi bi-shield-fill-exclamation fs-4"></i>
+        </div>
+        <div>
+          <div class="warning-desc-title">Peringatan Pantangan</div>
+          <p class="warning-desc-body">
+            Berdasarkan profil kesehatan Anda (<strong>{{ pantangan_info.label }}</strong>), harap hindari menu tertentu demi menjaga stabilitas tubuh Anda.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Badges on the right -->
+      <div class="warning-badge-pills">
+        {% if 'diabetes' in penyakit %}
+          <div class="pill-red">🛑 Gula Tinggi</div>
+          <div class="pill-red">🛑 Karbohidrat Cepat</div>
+        {% endif %}
+        {% if 'kolesterol' in penyakit %}
+          <div class="pill-red">🛑 Lemak Jenuh</div>
+          <div class="pill-red">🛑 Kolesterol Tinggi</div>
+        {% endif %}
+        {% if 'asam_urat' in penyakit %}
+          <div class="pill-red">🛑 Purin Tinggi</div>
+          <div class="pill-red">🛑 Daging Merah</div>
+        {% endif %}
+        {% if 'hipertensi' in penyakit %}
+          <div class="pill-red">🛑 Natrium Tinggi</div>
+          <div class="pill-red">🛑 Kafein Berlebih</div>
+        {% endif %}
+        {% if 'maag' in penyakit %}
+          <div class="pill-red">🛑 Asam Tinggi</div>
+          <div class="pill-red">🛑 Kafein Lambung</div>
+        {% endif %}
+        {% if 'anemia' in penyakit %}
+          <div class="pill-red">🛑 Tanin Teh/Kopi</div>
+        {% endif %}
+        {% if not ('diabetes' in penyakit or 'kolesterol' in penyakit or 'asam_urat' in penyakit or 'hipertensi' in penyakit or 'maag' in penyakit or 'anemia' in penyakit) %}
+          <div class="pill-red">🛑 Makanan Pantangan</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- NAVIGATION TABS PILLS FIGMA -->
+    <div class="nav-pills-custom" id="inputMethodTab" role="tablist">
+      <button class="nav-link-custom active" id="dropdown-tab" data-bs-toggle="tab" data-bs-target="#dropdown-input" type="button" role="tab">
+        <i class="bi bi-list-check fs-5"></i> Pilih dari Dropdown
+      </button>
+      <button class="nav-link-custom" id="photo-tab" data-bs-toggle="tab" data-bs-target="#photo-input" type="button" role="tab">
+        <i class="bi bi-camera-fill fs-5"></i> Foto Makanan Saya
+      </button>
+    </div>
+
+    <!-- TAB CONTENTS -->
+    <div class="tab-content" id="inputMethodTabContent">
+      
+      <!-- TAB 1: DROPDOWN INPUT -->
+      <div class="tab-pane fade show active" id="dropdown-input" role="tabpanel">
+        <form action="{{ url_for('form_menu') }}" method="POST">
+          
+          <!-- 1. Karbohidrat (Nasi/Pengganti) -->
+          <div class="category-select-card">
+            <label class="category-title">
+              <i class="bi bi-bowl-hot text-warning"></i>
+              <span>Karbohidrat (Nasi/Pengganti)</span>
+            </label>
+            <select name="nasi_id" class="form-select form-select-premium" required onchange="updateDynamicIndicators()">
+              {% for item in nasi_list %}
+              <option value="{{ item.id }}" 
+                      data-kalori="{{ item.kalori }}"
+                      data-protein="{{ item.protein }}"
+                      data-lemak="{{ item.lemak }}"
+                      data-karbohidrat="{{ item.karbohidrat }}"
+                      data-serat="{{ item.serat }}"
+                      data-vitamin="{{ item.vitamin }}"
+                      {% if item.is_pantangan %}disabled class="text-danger fw-bold"{% endif %}>
+                {{ item.nama }} {% if item.is_pantangan %}(🚫 Pantangan Medis){% endif %}
+              </option>
+              {% endfor %}
+            </select>
+            
+            <div class="nutrient-grid">
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Kalori</span>
+                <span class="nutrient-val-text" id="nasi-val-cal">0 kkal</span>
+              </div>
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Glikemik</span>
+                <span class="badge-status-gizi" id="nasi-val-gly">Sedang</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Protein (Lauk Pauk) -->
+          <div class="category-select-card">
+            <label class="category-title">
+              <i class="bi bi-egg-fried text-danger"></i>
+              <span>Protein (Lauk Pauk)</span>
+            </label>
+            <select name="lauk_id" class="form-select form-select-premium" required onchange="updateDynamicIndicators()">
+              {% for item in lauk_list %}
+              <option value="{{ item.id }}" 
+                      data-kalori="{{ item.kalori }}"
+                      data-protein="{{ item.protein }}"
+                      data-lemak="{{ item.lemak }}"
+                      data-karbohidrat="{{ item.karbohidrat }}"
+                      data-serat="{{ item.serat }}"
+                      data-vitamin="{{ item.vitamin }}"
+                      {% if item.is_pantangan %}disabled class="text-danger fw-bold"{% endif %}>
+                {{ item.nama }} {% if item.is_pantangan %}(🚫 Pantangan Medis){% endif %}
+              </option>
+              {% endfor %}
+            </select>
+            
+            <div class="nutrient-grid">
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Protein</span>
+                <span class="nutrient-val-text" id="lauk-val-prot">0g</span>
+              </div>
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Lemak</span>
+                <span class="badge-status-gizi" id="lauk-val-fat">Rendah</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Serat (Sayuran) -->
+          <div class="category-select-card">
+            <label class="category-title">
+              <i class="bi bi-leaf text-success"></i>
+              <span>Serat (Sayuran)</span>
+            </label>
+            <select name="sayur_id" class="form-select form-select-premium" required onchange="updateDynamicIndicators()">
+              {% for item in sayur_list %}
+              <option value="{{ item.id }}" 
+                      data-kalori="{{ item.kalori }}"
+                      data-protein="{{ item.protein }}"
+                      data-lemak="{{ item.lemak }}"
+                      data-karbohidrat="{{ item.karbohidrat }}"
+                      data-serat="{{ item.serat }}"
+                      data-vitamin="{{ item.vitamin }}"
+                      {% if item.is_pantangan %}disabled class="text-danger fw-bold"{% endif %}>
+                {{ item.nama }} {% if item.is_pantangan %}(🚫 Pantangan Medis){% endif %}
+              </option>
+              {% endfor %}
+            </select>
+            
+            <div class="nutrient-grid">
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Serat</span>
+                <span class="badge-status-gizi" id="sayur-val-fib">Tinggi</span>
+              </div>
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Natrium</span>
+                <span class="badge-status-gizi" id="sayur-val-sod">Rendah</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Vitamin (Buah-buahan) -->
+          <div class="category-select-card">
+            <label class="category-title">
+              <i class="bi bi-apple text-danger"></i>
+              <span>Vitamin (Buah-buahan)</span>
+            </label>
+            <select name="buah_id" class="form-select form-select-premium" required onchange="updateDynamicIndicators()">
+              {% for item in buah_list %}
+              <option value="{{ item.id }}" 
+                      data-kalori="{{ item.kalori }}"
+                      data-protein="{{ item.protein }}"
+                      data-lemak="{{ item.lemak }}"
+                      data-karbohidrat="{{ item.karbohidrat }}"
+                      data-serat="{{ item.serat }}"
+                      data-vitamin="{{ item.vitamin }}"
+                      {% if item.is_pantangan %}disabled class="text-danger fw-bold"{% endif %}>
+                {{ item.nama }} {% if item.is_pantangan %}(🚫 Pantangan Medis){% endif %}
+              </option>
+              {% endfor %}
+            </select>
+            
+            <div class="nutrient-grid">
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Gula Alami</span>
+                <span class="nutrient-val-text" id="buah-val-sug">0g</span>
+              </div>
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Vit C</span>
+                <span class="badge-status-gizi" id="buah-val-vit">80% AKG</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Hidrasi (Minuman) -->
+          <div class="category-select-card">
+            <label class="category-title">
+              <i class="bi bi-cup-straw text-info"></i>
+              <span>Hidrasi (Minuman)</span>
+            </label>
+            <select name="minuman_id" class="form-select form-select-premium" required onchange="updateDynamicIndicators()">
+              {% for item in minuman_list %}
+              <option value="{{ item.id }}" 
+                      data-kalori="{{ item.kalori }}"
+                      data-protein="{{ item.protein }}"
+                      data-lemak="{{ item.lemak }}"
+                      data-karbohidrat="{{ item.karbohidrat }}"
+                      data-serat="{{ item.serat }}"
+                      data-vitamin="{{ item.vitamin }}"
+                      {% if item.is_pantangan %}disabled class="text-danger fw-bold"{% endif %}>
+                {{ item.nama }} {% if item.is_pantangan %}(🚫 Pantangan Medis){% endif %}
+              </option>
+              {% endfor %}
+            </select>
+            
+            <div class="nutrient-grid">
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Hidrasi</span>
+                <span class="badge-status-gizi text-info" id="minum-val-hyd">Maksimal</span>
+              </div>
+              <div class="nutrient-badge-box">
+                <span class="nutrient-label-text">Tamb. Gula</span>
+                <span class="badge-status-gizi" id="minum-val-sug">0g</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBMIT / ACTION BUTTONS -->
+          <div class="form-actions-container">
+            <a href="{{ url_for('form_user') }}" class="btn btn-back-custom">
+              <i class="bi bi-arrow-left me-2"></i> Kembali
+            </a>
+            <button type="submit" class="btn btn-submit-custom d-flex align-items-center justify-content-center gap-2">
+              Proses Rekomendasi <i class="bi bi-arrow-right fs-5"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: PHOTO INPUT -->
+      <div class="tab-pane fade" id="photo-input" role="tabpanel">
+        <form action="{{ url_for('process_photo_spk') }}" method="POST" enctype="multipart/form-data">
+          
+          <div class="category-select-card text-center">
+            <p class="text-muted small mb-4">
+              Silakan seret atau pilih foto makanan sarapan Anda. AI Gemini akan mendeteksi isi makanan tersebut secara otomatis.
+            </p>
+            
+            <div class="row align-items-center g-4">
+              <div class="col-md-6">
+                <div class="drag-drop-card" id="drop-zone" onclick="triggerFileSelect()">
+                  <i class="bi bi-cloud-arrow-up-fill text-success fs-1 mb-2 d-block"></i>
+                  <h5 class="fw-bold text-success">Pilih atau Seret Foto</h5>
+                  <p class="text-muted small mb-0">Mendukung format JPG, PNG, atau WEBP</p>
+                  <input type="file" name="gambar" id="gambar-input" class="d-none" required accept="image/*" onchange="previewImage(event)"/>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="rounded-3 border p-2 bg-white d-flex align-items-center justify-content-center" style="min-height: 200px;">
+                  <img id="image-preview" src="#" alt="Pratinjau Gambar" class="img-fluid rounded-3 d-none" style="max-height: 220px; object-fit: contain;"/>
+                  <div id="preview-placeholder" class="text-muted small">
+                    <i class="bi bi-image fs-2 d-block mb-1"></i> Pratinjau foto makanan Anda
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions-container">
+            <a href="{{ url_for('form_user') }}" class="btn btn-back-custom">
+              <i class="bi bi-arrow-left me-2"></i> Kembali
+            </a>
+            <button type="submit" class="btn btn-submit-custom">
+              Mulai Deteksi AI & Analisis SPK <i class="bi bi-cpu-fill ms-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  function triggerFileSelect() {
+    document.getElementById('gambar-input').click();
+  }
+
+  function previewImage(event) {
+    const input = event.target;
+    const preview = document.getElementById('image-preview');
+    const placeholder = document.getElementById('preview-placeholder');
+    
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        preview.src = e.target.result;
+        preview.classList.remove('d-none');
+        placeholder.classList.add('d-none');
+      }
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  // Drag and Drop
+  const dropZone = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('gambar-input');
+
+  if (dropZone && fileInput) {
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropZone.style.backgroundColor = '#e8f5e9';
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropZone.style.backgroundColor = '#fafdf6';
+      }, false);
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      fileInput.files = files;
+      
+      const event = { target: fileInput };
+      previewImage(event);
+    }, false);
+  }
+
+  // Dynamic Indicators Logic
+  function updateDynamicIndicators() {
+    // 1. Karbohidrat (Nasi)
+    const nasiSelect = document.querySelector('select[name="nasi_id"]');
+    if (nasiSelect) {
+      const opt = nasiSelect.options[nasiSelect.selectedIndex];
+      const kalori = parseFloat(opt.getAttribute('data-kalori') || 0);
+      const name = opt.text.toLowerCase();
+      
+      document.getElementById('nasi-val-cal').innerText = `${Math.round(kalori)} kkal`;
+      
+      const glyBadge = document.getElementById('nasi-val-gly');
+      if (name.includes('putih') || name.includes('goreng')) {
+        glyBadge.innerText = 'Tinggi';
+        glyBadge.className = 'badge-status-gizi badge-status-red';
+      } else if (name.includes('jagung')) {
+        glyBadge.innerText = 'Sedang';
+        glyBadge.className = 'badge-status-gizi badge-status-orange';
+      } else {
+        glyBadge.innerText = 'Rendah';
+        glyBadge.className = 'badge-status-gizi badge-status-green';
+      }
+    }
+
+    // 2. Protein (Lauk)
+    const laukSelect = document.querySelector('select[name="lauk_id"]');
+    if (laukSelect) {
+      const opt = laukSelect.options[laukSelect.selectedIndex];
+      const protein = parseFloat(opt.getAttribute('data-protein') || 0);
+      const lemak = parseFloat(opt.getAttribute('data-lemak') || 0);
+      
+      document.getElementById('lauk-val-prot').innerText = `${protein.toFixed(1)}g`;
+      
+      const fatBadge = document.getElementById('lauk-val-fat');
+      fatBadge.innerText = `${lemak.toFixed(1)}g`;
+      if (lemak <= 4) {
+        fatBadge.className = 'badge-status-gizi badge-status-green';
+      } else if (lemak <= 10) {
+        fatBadge.className = 'badge-status-gizi badge-status-orange';
+      } else {
+        fatBadge.className = 'badge-status-gizi badge-status-red';
+      }
+    }
+
+    // 3. Serat (Sayur)
+    const sayurSelect = document.querySelector('select[name="sayur_id"]');
+    if (sayurSelect) {
+      const opt = sayurSelect.options[sayurSelect.selectedIndex];
+      const serat = parseFloat(opt.getAttribute('data-serat') || 0);
+      const name = opt.text.toLowerCase();
+      
+      const fibBadge = document.getElementById('sayur-val-fib');
+      if (serat >= 2.0) {
+        fibBadge.innerText = 'Tinggi';
+        fibBadge.className = 'badge-status-gizi badge-status-green';
+      } else {
+        fibBadge.innerText = 'Cukup';
+        fibBadge.className = 'badge-status-gizi badge-status-grey';
+      }
+
+      const sodBadge = document.getElementById('sayur-val-sod');
+      if (name.includes('tumis') || name.includes('asin')) {
+        sodBadge.innerText = 'Sedang';
+        sodBadge.className = 'badge-status-gizi badge-status-orange';
+      } else {
+        sodBadge.innerText = 'Rendah';
+        sodBadge.className = 'badge-status-gizi badge-status-green';
+      }
+    }
+
+    // 4. Vitamin (Buah)
+    const buahSelect = document.querySelector('select[name="buah_id"]');
+    if (buahSelect) {
+      const opt = buahSelect.options[buahSelect.selectedIndex];
+      const vit = parseFloat(opt.getAttribute('data-vitamin') || 0);
+      const karbo = parseFloat(opt.getAttribute('data-karbohidrat') || 0);
+      
+      const gulaAlami = Math.round(karbo * 0.85);
+      document.getElementById('buah-val-sug').innerText = `${gulaAlami}g`;
+      
+      const vitBadge = document.getElementById('buah-val-vit');
+      const vitPct = Math.round(vit * 10);
+      vitBadge.innerText = `${vitPct}% AKG`;
+      if (vitPct >= 70) {
+        vitBadge.className = 'badge-status-gizi badge-status-green';
+      } else {
+        vitBadge.className = 'badge-status-gizi badge-status-grey';
+      }
+    }
+
+    // 5. Hidrasi (Minuman)
+    const minumanSelect = document.querySelector('select[name="minuman_id"]');
+    if (minumanSelect) {
+      const opt = minumanSelect.options[minumanSelect.selectedIndex];
+      const kalori = parseFloat(opt.getAttribute('data-kalori') || 0);
+      const name = opt.text.toLowerCase();
+      
+      const hydBadge = document.getElementById('minum-val-hyd');
+      if (name.includes('kopi') || name.includes('alkohol')) {
+        hydBadge.innerText = 'Rendah';
+        hydBadge.className = 'badge-status-gizi badge-status-orange';
+      } else if (name.includes('susu') || name.includes('smoothie')) {
+        hydBadge.innerText = 'Sedang';
+        hydBadge.className = 'badge-status-gizi badge-status-grey';
+      } else {
+        hydBadge.innerText = 'Maksimal';
+        hydBadge.className = 'badge-status-gizi badge-status-blue';
+      }
+
+      const sugarBadge = document.getElementById('minum-val-sug');
+      let tambGula = 0;
+      if (name.includes('manis') || name.includes('smoothie') || name.includes('jus')) {
+        tambGula = 15;
+      }
+      sugarBadge.innerText = `${tambGula}g`;
+      if (tambGula === 0) {
+        sugarBadge.className = 'badge-status-gizi badge-status-green';
+      } else {
+        sugarBadge.className = 'badge-status-gizi badge-status-red';
+      }
+    }
+  }
+
+  // Trigger initial values on load
+  window.onload = function() {
+    updateDynamicIndicators();
+  };
+</script>
+{% endblock %}

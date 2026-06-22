@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% block title %}Histori Keputusan — SPK Sarapan Sehat{% endblock %}
+
+{% block extra_head %}
+<style>
+  .risk-rendah  { color: #2e7d32; font-weight: 700; }
+  .risk-sedang  { color: #e65100; font-weight: 700; }
+  .risk-tinggi  { color: #b71c1c; font-weight: 700; }
+  .histori-row:hover { background: #f1f8e9 !important; }
+  .tag-pill { font-size: .72rem; border-radius: 20px; padding: 2px 9px; }
+  .expand-detail { cursor: pointer; color: var(--primary); font-size: .82rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h2 class="fw-bold mb-0"><i class="bi bi-clock-history me-2 text-success"></i>Histori Keputusan</h2>
+    <small class="text-muted">50 keputusan terbaru dari semua user</small>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('admin') }}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-gear me-1"></i>Admin Panel
+    </a>
+    <a href="{{ url_for('form_user') }}" class="btn btn-success btn-sm">
+      <i class="bi bi-plus me-1"></i>Keputusan Baru
+    </a>
+  </div>
+</div>
+
+{% if records %}
+
+<!-- Summary Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body py-3">
+        <div class="fs-2 fw-bold text-success">{{ records|length }}</div>
+        <div class="text-muted small">Total Keputusan</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body py-3">
+        <div class="fs-2 fw-bold" style="color:#4caf50">
+          {{ records|selectattr('kelas_kmkk','equalto','Diet Sehat')|list|length }}
+        </div>
+        <div class="text-muted small">Diet Sehat</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body py-3">
+        <div class="fs-2 fw-bold" style="color:#ff9800">
+          {{ records|selectattr('kelas_kmkk','equalto','Energi Tinggi')|list|length }}
+        </div>
+        <div class="text-muted small">Energi Tinggi</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body py-3">
+        <div class="fs-2 fw-bold" style="color:#2196f3">
+          {{ records|selectattr('kelas_kmkk','equalto','Seimbang')|list|length }}
+        </div>
+        <div class="text-muted small">Seimbang</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- History Table -->
+<div class="card">
+  <div class="card-header-green d-flex align-items-center">
+    <i class="bi bi-table me-2 fs-5"></i>
+    <span class="fw-bold fs-5">Daftar Histori</span>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0" id="historiTable">
+        <thead class="table-success">
+          <tr>
+            <th style="width:40px">#</th>
+            <th>Nama User</th>
+            <th>Profil</th>
+            <th>Penyakit</th>
+            <th>Kelas KMKK</th>
+            <th>Menu Dipilih</th>
+            <th>Rekomendasi Terbaik</th>
+            <th>Risk</th>
+            <th>Skor</th>
+            <th>Tanggal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in records %}
+          <tr class="histori-row" id="row-{{ loop.index }}">
+            <td class="text-muted small">{{ r.id }}</td>
+            <td>
+              <div class="fw-semibold">{{ r.nama_user or '-' }}</div>
+              <div class="text-muted small">{{ r.umur or '-' }} thn | {{ r.preferensi|replace('_',' ')|title if r.preferensi else '-' }}</div>
+            </td>
+            <td class="small">
+              <div>{{ r.kondisi_tubuh|replace('_',' ')|title if r.kondisi_tubuh else '-' }}</div>
+              <div class="text-muted">{{ r.aktivitas|replace('_',' ')|title if r.aktivitas else '-' }}</div>
+            </td>
+            <td>
+              {% if r.kondisi_penyakit and r.kondisi_penyakit != 'tidak_ada' %}
+                <span class="badge bg-danger tag-pill">{{ r.kondisi_penyakit|replace('_',' ')|title }}</span>
+              {% else %}
+                <span class="text-muted small">—</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if r.kelas_kmkk == 'Diet Sehat' %}
+                <span class="badge badge-diet tag-pill">Diet Sehat</span>
+              {% elif r.kelas_kmkk == 'Energi Tinggi' %}
+                <span class="badge badge-energi tag-pill">Energi Tinggi</span>
+              {% elif r.kelas_kmkk == 'Seimbang' %}
+                <span class="badge badge-seimbang tag-pill">Seimbang</span>
+              {% else %}
+                <span class="text-muted small">{{ r.kelas_kmkk or '-' }}</span>
+              {% endif %}
+            </td>
+            <td class="small">
+              <div><i class="bi bi-bowl-hot text-warning me-1"></i>{{ r.nasi_pilihan or '-' }}</div>
+              <div><i class="bi bi-droplet-fill text-danger me-1"></i>{{ r.lauk_pilihan or '-' }}</div>
+              <div><i class="bi bi-tree text-success me-1"></i>{{ r.sayur_pilihan or '-' }}</div>
+            </td>
+            <td class="small" style="max-width:180px;">
+              <div class="text-truncate fw-semibold text-success" title="{{ r.rekomendasi_terbaik or '-' }}">
+                {{ r.rekomendasi_terbaik or '-' }}
+              </div>
+              {% if r.skor_rekomendasi %}
+              <div class="text-muted">Skor: {{ "%.4f"|format(r.skor_rekomendasi) }}</div>
+              {% endif %}
+            </td>
+            <td>
+              {% if r.risk_level == 'Rendah' %}
+                <span class="risk-rendah"><i class="bi bi-check-circle me-1"></i>Rendah</span>
+              {% elif r.risk_level == 'Sedang' %}
+                <span class="risk-sedang"><i class="bi bi-exclamation-triangle me-1"></i>Sedang</span>
+              {% elif r.risk_level %}
+                <span class="risk-tinggi"><i class="bi bi-x-circle me-1"></i>{{ r.risk_level }}</span>
+              {% else %}
+                <span class="text-muted">-</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if r.skor_final %}
+                <span class="fw-bold text-success">{{ "%.4f"|format(r.skor_final) }}</span>
+              {% else %}-{% endif %}
+            </td>
+            <td class="text-muted small text-nowrap">
+              {% if r.created_at %}
+                {{ r.created_at.strftime('%d %b %Y') }}<br>{{ r.created_at.strftime('%H:%M') }}
+              {% else %}-{% endif %}
+            </td>
+            <td>
+              <span class="expand-detail" data-bs-toggle="collapse"
+                    data-bs-target="#detail-{{ loop.index }}"
+                    title="Lihat detail">
+                <i class="bi bi-chevron-down"></i>
+              </span>
+            </td>
+          </tr>
+          <!-- Detail Row -->
+          <tr class="collapse bg-light" id="detail-{{ loop.index }}">
+            <td colspan="11" class="px-4 pb-3 pt-0">
+              <div class="row g-3 pt-3">
+                <div class="col-md-4">
+                  <div class="fw-semibold text-muted small mb-1 text-uppercase">Profil Lengkap</div>
+                  <table class="table table-sm table-borderless mb-0 small">
+                    <tr><td class="text-muted">Target</td><td>{{ r.target|replace('_',' ')|title if r.target else '-' }}</td></tr>
+                    <tr><td class="text-muted">Waktu Aktif</td><td>{{ r.waktu|replace('_',' ')|title if r.waktu else '-' }}</td></tr>
+                    <tr><td class="text-muted">Preferensi</td><td>{{ r.preferensi|replace('_',' ')|title if r.preferensi else '-' }}</td></tr>
+                  </table>
+                </div>
+                <div class="col-md-4">
+                  <div class="fw-semibold text-muted small mb-1 text-uppercase">Menu Pilihan Lengkap</div>
+                  <table class="table table-sm table-borderless mb-0 small">
+                    <tr><td class="text-muted">Nasi</td><td>{{ r.nasi_pilihan or '-' }}</td></tr>
+                    <tr><td class="text-muted">Lauk</td><td>{{ r.lauk_pilihan or '-' }}</td></tr>
+                    <tr><td class="text-muted">Sayur</td><td>{{ r.sayur_pilihan or '-' }}</td></tr>
+                    <tr><td class="text-muted">Buah</td><td>{{ r.buah_pilihan or '-' }}</td></tr>
+                    <tr><td class="text-muted">Minuman</td><td>{{ r.minuman_pilihan or '-' }}</td></tr>
+                  </table>
+                </div>
+                <div class="col-md-4">
+                  <div class="fw-semibold text-muted small mb-1 text-uppercase">Skor KMKK & SAW</div>
+                  <table class="table table-sm table-borderless mb-0 small">
+                    <tr><td class="text-muted">OWA Diet</td><td><span class="badge badge-diet">{{ r.skor_owa_diet or '-' }}</span></td></tr>
+                    <tr><td class="text-muted">OWA Energi</td><td><span class="badge badge-energi">{{ r.skor_owa_energi or '-' }}</span></td></tr>
+                    <tr><td class="text-muted">OWA Seimbang</td><td><span class="badge badge-seimbang">{{ r.skor_owa_seimbang or '-' }}</span></td></tr>
+                    <tr><td class="text-muted">Ranking SAW</td><td>{{ r.ranking_saw or '-' }}</td></tr>
+                    <tr><td class="text-muted">Skor SAW</td><td>{{ "%.4f"|format(r.skor_saw) if r.skor_saw else '-' }}</td></tr>
+                  </table>
+                </div>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% else %}
+<div class="card">
+  <div class="card-body text-center py-5">
+    <i class="bi bi-inbox fs-1 text-muted d-block mb-3"></i>
+    <h5 class="text-muted">Belum Ada Histori</h5>
+    <p class="text-muted mb-4">Belum ada keputusan yang tersimpan. Mulai dari profil user!</p>
+    <a href="{{ url_for('form_user') }}" class="btn btn-success">
+      <i class="bi bi-person-plus me-2"></i>Mulai Sekarang
+    </a>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Toggle chevron icon on expand
+  document.querySelectorAll('.expand-detail').forEach(el => {
+    el.addEventListener('click', function() {
+      const icon = this.querySelector('i');
+      icon.classList.toggle('bi-chevron-down');
+      icon.classList.toggle('bi-chevron-up');
+    });
+  });
+</script>
+{% endblock %}

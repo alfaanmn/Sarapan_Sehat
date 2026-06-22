@@ -1,0 +1,616 @@
+{% extends 'base.html' %}
+{% block title %}Profil Kesehatan — SPK Sarapan Sehat{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* Custom Styling to Match Figma Design */
+  .figma-title {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    color: #1b5e20;
+  }
+  
+  .progress-step-line {
+    height: 4px;
+    border-radius: 2px;
+    width: 100%;
+    margin-bottom: 8px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .progress-step-line.active {
+    background-color: #2e7d32;
+  }
+  
+  .progress-step-line.inactive {
+    background-color: #e0e0e0;
+  }
+  
+  .progress-step-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  
+  .progress-step-text.active {
+    color: #2e7d32;
+  }
+  
+  .progress-step-text.inactive {
+    color: #9e9e9e;
+  }
+
+  .figma-card {
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .figma-card:hover {
+    box-shadow: 0 15px 35px rgba(46, 125, 50, 0.05);
+  }
+  
+  .figma-badge-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+  
+  /* Segmented Buttons for Gender */
+  .btn-check:checked + .btn-gender {
+    background-color: #2e7d32 !important;
+    border-color: #2e7d32 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+  
+  .btn-gender {
+    border: 1px solid #ced4da;
+    color: #495057;
+    background-color: #ffffff;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-gender:hover {
+    background-color: #f1f8e9;
+    border-color: #a5d6a7;
+    color: #2e7d32;
+  }
+  
+  /* Target Option Cards */
+  .target-option-card {
+    transition: all 0.2s ease;
+    border: 1px solid #e8e8e8 !important;
+    background-color: #ffffff;
+    cursor: pointer;
+    border-radius: 12px;
+  }
+  
+  .target-option-card:hover {
+    background-color: #fcfdfe;
+    border-color: #a5d6a7 !important;
+  }
+  
+  /* CSS rule mimicking :has(input:checked) fallback for browser compatibility */
+  .target-option-card.checked-card {
+    border-color: #2e7d32 !important;
+    background-color: #f1f8e9 !important;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.05);
+  }
+  
+  /* Checkbox card */
+  .checkbox-card {
+    transition: all 0.2s ease;
+    border: 1px solid #e8e8e8 !important;
+    background-color: #ffffff;
+    cursor: pointer;
+    border-radius: 12px;
+    user-select: none;
+  }
+  
+  .checkbox-card:hover {
+    background-color: #fcfdfe;
+    border-color: #a5d6a7 !important;
+  }
+  
+  .checkbox-card.checked-card {
+    border-color: #2e7d32 !important;
+    background-color: #f1f8e9 !important;
+  }
+  
+  .custom-checkbox {
+    width: 1.15em;
+    height: 1.15em;
+    border-color: #ced4da;
+  }
+  
+  .custom-checkbox:checked {
+    background-color: #2e7d32;
+    border-color: #2e7d32;
+  }
+
+  /* Waktu Aktivitas Card */
+  .waktu-card {
+    transition: all 0.2s ease;
+    border: 1px solid #e8e8e8 !important;
+    background-color: #ffffff;
+    color: #495057;
+    cursor: pointer;
+  }
+  
+  .waktu-card:hover {
+    background-color: #fcfdfe;
+    border-color: #a5d6a7 !important;
+  }
+  
+  .waktu-card.checked-card {
+    background-color: #2e7d32 !important;
+    border-color: #2e7d32 !important;
+    color: #ffffff !important;
+  }
+  
+  .waktu-card.checked-card .text-muted {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+  
+  /* Form input styling */
+  .form-control, .form-select {
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #ced4da;
+    font-size: 0.95rem;
+  }
+  
+  .form-control:focus, .form-select:focus {
+    border-color: #81c784;
+    box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.12);
+  }
+  
+  .form-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #555c54;
+    margin-bottom: 6px;
+  }
+  
+  .info-highlight-card {
+    background-color: #0b6623;
+    border-radius: 16px;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(11, 102, 35, 0.15);
+  }
+  
+  .btn-simpan-draft {
+    border: 1px solid #ced4da;
+    border-radius: 25px;
+    padding: 0.6rem 1.8rem;
+    font-weight: 600;
+    background: #ffffff;
+    color: #495057;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-simpan-draft:hover {
+    background: #f8f9fa;
+    border-color: #adb5bd;
+  }
+  
+  .btn-lanjut-menu {
+    border-radius: 25px;
+    padding: 0.6rem 2rem;
+    font-weight: 600;
+    background: #0b6623;
+    border-color: #0b6623;
+    color: #ffffff;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-lanjut-menu:hover {
+    background: #084c1a;
+    border-color: #084c1a;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-xl-11">
+    
+    <!-- Title and Steps Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="figma-title mb-0">Profil Kesehatan</h2>
+      <span class="text-muted fw-semibold" style="font-size: 0.95rem;">Langkah 1 dari 3</span>
+    </div>
+
+    <!-- Progress Indicator Bar -->
+    <div class="row g-3 mb-5">
+      <div class="col-4">
+        <div class="progress-step-line active"></div>
+        <span class="progress-step-text active">Profil Kesehatan</span>
+      </div>
+      <div class="col-4">
+        <div class="progress-step-line inactive"></div>
+        <span class="progress-step-text inactive">Preferensi Menu</span>
+      </div>
+      <div class="col-4">
+        <div class="progress-step-line inactive"></div>
+        <span class="progress-step-text inactive">Review Analisis</span>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <form action="{{ url_for('form_user') }}" method="POST" id="formProfil">
+      
+      <!-- Hidden Input for calculated kondisi_tubuh -->
+      <input type="hidden" name="kondisi_tubuh" id="kondisi_tubuh_hidden" value="normal">
+      
+      <div class="row g-4">
+        
+        <!-- Column 1: Identitas & Fisik -->
+        <div class="col-lg-6">
+          <div class="card figma-card p-4 h-100">
+            
+            <!-- Card Header -->
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="figma-badge-icon">
+                <i class="bi bi-person-fill"></i>
+              </div>
+              <h5 class="fw-bold mb-0" style="color: #2e382e;">Identitas & Fisik</h5>
+            </div>
+            
+            <!-- Inputs -->
+            <!-- Nama -->
+            <div class="mb-3">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" name="nama" class="form-control" placeholder="Contoh: Budi Santoso" required>
+            </div>
+            
+            <div class="row g-3 mb-3">
+              <!-- Umur -->
+              <div class="col-6">
+                <label class="form-label">Umur (Tahun)</label>
+                <input type="number" name="umur" id="umur" class="form-control" min="10" max="90" value="25" required>
+              </div>
+              
+              <!-- Jenis Kelamin -->
+              <div class="col-6">
+                <label class="form-label">Jenis Kelamin</label>
+                <div class="d-flex gap-2">
+                  <div class="flex-grow-1">
+                    <input type="radio" class="btn-check" name="jenis_kelamin" id="jk_pria" value="L" checked>
+                    <label class="btn btn-gender w-100 py-2" for="jk_pria">Pria</label>
+                  </div>
+                  <div class="flex-grow-1">
+                    <input type="radio" class="btn-check" name="jenis_kelamin" id="jk_wanita" value="P">
+                    <label class="btn btn-gender w-100 py-2" for="jk_wanita">Wanita</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row g-3 mb-3">
+              <!-- Berat Badan -->
+              <div class="col-6">
+                <label class="form-label">Berat Badan (kg)</label>
+                <input type="number" step="0.1" name="berat_badan" id="berat_badan" class="form-control" min="30" max="200" value="70" required>
+              </div>
+              
+              <!-- Tinggi Badan -->
+              <div class="col-6">
+                <label class="form-label">Tinggi Badan (cm)</label>
+                <input type="number" step="0.1" name="tinggi_badan" id="tinggi_badan" class="form-control" min="100" max="250" value="170" required>
+              </div>
+            </div>
+            
+            <!-- Live BMI Score & Status -->
+            <div id="bmi_result_box" class="p-3 mb-3 rounded-3 bg-light d-none">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-semibold text-muted small"><i class="bi bi-calculator me-1"></i> Indeks Massa Tubuh (BMI):</span>
+                <span id="bmi_score" class="fw-bold fs-6 text-dark">-</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-semibold text-muted small"><i class="bi bi-activity me-1"></i> Kondisi Tubuh:</span>
+                <span id="bmi_status_badge" class="badge bg-secondary">-</span>
+              </div>
+            </div>
+            
+            <!-- Mengapa data ini penting? Info Box -->
+            <div class="info-highlight-card p-4 mt-auto">
+              <h6 class="fw-bold mb-2 d-flex align-items-center gap-2">
+                <i class="bi bi-info-circle-fill"></i> Mengapa data ini penting?
+              </h6>
+              <p class="mb-0 text-white-50" style="font-size: 0.88rem; line-height: 1.6;">
+                Algoritma klinis kami menggunakan parameter fisik Anda untuk menghitung BMR dan kebutuhan makronutrisi harian secara akurat.
+              </p>
+            </div>
+            
+          </div>
+        </div>
+        
+        <!-- Column 2: Gaya Hidup & Medis -->
+        <div class="col-lg-6">
+          <div class="card figma-card p-4">
+            
+            <!-- Card Header -->
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="figma-badge-icon">
+                <i class="bi bi-heart-pulse-fill"></i>
+              </div>
+              <h5 class="fw-bold mb-0" style="color: #2e382e;">Gaya Hidup & Medis</h5>
+            </div>
+            
+            <!-- Aktivitas Harian -->
+            <div class="mb-3">
+              <label class="form-label">Aktivitas Harian</label>
+              <select name="aktivitas_harian" class="form-select" required>
+                <option value="ringan" selected>Ringan (Banyak duduk)</option>
+                <option value="sedang">Sedang (Aktif sedang)</option>
+                <option value="berat">Berat (Intens / Atlet)</option>
+              </select>
+            </div>
+            
+            <!-- Target Kesehatan -->
+            <div class="mb-3">
+              <label class="form-label">Target Kesehatan</label>
+              <div class="d-flex flex-column gap-2">
+                <label class="target-option-card p-3 d-flex align-items-center gap-3" id="lbl_target_diet">
+                  <input type="radio" name="target_kesehatan" id="target_diet" value="diet" class="form-check-input custom-checkbox ms-0" style="border-radius: 50%;">
+                  <span class="fw-semibold text-dark" style="font-size: 0.92rem;">Diet Sehat & Penurunan Berat</span>
+                </label>
+                <label class="target-option-card p-3 d-flex align-items-center gap-3" id="lbl_target_energi">
+                  <input type="radio" name="target_kesehatan" id="target_energi" value="energi" class="form-check-input custom-checkbox ms-0" style="border-radius: 50%;">
+                  <span class="fw-semibold text-dark" style="font-size: 0.92rem;">Energi Tinggi & Stamina</span>
+                </label>
+                <label class="target-option-card p-3 d-flex align-items-center gap-3 checked-card" id="lbl_target_seimbang">
+                  <input type="radio" name="target_kesehatan" id="target_seimbang" value="seimbang" class="form-check-input custom-checkbox ms-0" style="border-radius: 50%;" checked>
+                  <span class="fw-semibold text-dark" style="font-size: 0.92rem;">Keseimbangan Nutrisi (Maintenance)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Preferensi Makanan -->
+            <div class="mb-3">
+              <label class="form-label">Preferensi Makanan</label>
+              <select name="preferensi_makanan" class="form-select" required>
+                <option value="semua" selected>Semua Jenis Makanan</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="non_vegetarian">Non-Vegetarian</option>
+              </select>
+            </div>
+            
+            <!-- Kondisi Penyakit (Opsional) -->
+            <div class="mb-3">
+              <label class="form-label">Kondisi Penyakit (Opsional)</label>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="checkbox-card p-3 d-flex align-items-center gap-2 h-100" id="lbl_penyakit_diabetes">
+                    <input type="checkbox" name="kondisi_penyakit" value="diabetes" id="penyakit_diabetes" class="form-check-input custom-checkbox ms-0">
+                    <span class="fw-semibold text-dark" style="font-size: 0.88rem;">Diabetes</span>
+                  </label>
+                </div>
+                <div class="col-6">
+                  <label class="checkbox-card p-3 d-flex align-items-center gap-2 h-100" id="lbl_penyakit_hipertensi">
+                    <input type="checkbox" name="kondisi_penyakit" value="hipertensi" id="penyakit_hipertensi" class="form-check-input custom-checkbox ms-0">
+                    <span class="fw-semibold text-dark" style="font-size: 0.88rem;">Hipertensi</span>
+                  </label>
+                </div>
+                <div class="col-6">
+                  <label class="checkbox-card p-3 d-flex align-items-center gap-2 h-100" id="lbl_penyakit_maag">
+                    <input type="checkbox" name="kondisi_penyakit" value="maag" id="penyakit_maag" class="form-check-input custom-checkbox ms-0">
+                    <span class="fw-semibold text-dark" style="font-size: 0.88rem;">Maag/Asam Lambung</span>
+                  </label>
+                </div>
+                <div class="col-6">
+                  <label class="checkbox-card p-3 d-flex align-items-center gap-2 h-100" id="lbl_penyakit_kolesterol">
+                    <input type="checkbox" name="kondisi_penyakit" value="kolesterol" id="penyakit_kolesterol" class="form-check-input custom-checkbox ms-0">
+                    <span class="fw-semibold text-dark" style="font-size: 0.88rem;">Kolesterol</span>
+                  </label>
+                </div>
+                <div class="col-6">
+                  <label class="checkbox-card p-3 d-flex align-items-center gap-2 h-100" id="lbl_penyakit_asam_urat">
+                    <input type="checkbox" name="kondisi_penyakit" value="asam_urat" id="penyakit_asam_urat" class="form-check-input custom-checkbox ms-0">
+                    <span class="fw-semibold text-dark" style="font-size: 0.88rem;">Asam Urat</span>
+                  </label>
+                </div>
+                <div class="col-6">
+                  <label class="checkbox-card p-3 d-flex align-items-center gap-2 h-100" id="lbl_penyakit_anemia">
+                    <input type="checkbox" name="kondisi_penyakit" value="anemia" id="penyakit_anemia" class="form-check-input custom-checkbox ms-0">
+                    <span class="fw-semibold text-dark" style="font-size: 0.88rem;">Anemia</span>
+                  </label>
+                </div>
+              </div>
+              
+              <!-- Input Penyakit Kustom -->
+              <div class="mt-3">
+                <label class="form-label text-success">Penyakit Lainnya (Kustom)</label>
+                <input type="text" name="penyakit_kustom" id="penyakit_kustom" class="form-control" placeholder="Contoh: Gerd, Jantung, Gagal Ginjal (kosongkan jika tidak ada)">
+              </div>
+              
+              <div id="penyakitAlert" class="mt-2 d-none small p-2 rounded-3 bg-danger bg-opacity-10 text-danger"></div>
+            </div>
+            
+            <!-- Waktu Aktivitas Utama -->
+            <div class="mb-3">
+              <label class="form-label">Waktu Aktivitas Utama</label>
+              <div class="row g-2">
+                <div class="col-4">
+                  <label class="waktu-card border rounded-3 p-2 text-center d-block" id="lbl_waktu_pagi">
+                    <input type="radio" name="waktu_aktivitas" id="waktu_pagi" value="pagi" class="d-none">
+                    <span class="d-block fw-semibold" style="font-size: 0.88rem;">Pagi</span>
+                    <span class="d-block text-muted" style="font-size: 0.72rem;">(05:00 - 11:00)</span>
+                  </label>
+                </div>
+                <div class="col-4">
+                  <label class="waktu-card border rounded-3 p-2 text-center d-block checked-card" id="lbl_waktu_siang">
+                    <input type="radio" name="waktu_aktivitas" id="waktu_siang" value="siang" class="d-none" checked>
+                    <span class="d-block fw-semibold" style="font-size: 0.88rem;">Siang</span>
+                    <span class="d-block text-muted" style="font-size: 0.72rem;">(11:00 - 17:00)</span>
+                  </label>
+                </div>
+                <div class="col-4">
+                  <label class="waktu-card border rounded-3 p-2 text-center d-block" id="lbl_waktu_malam">
+                    <input type="radio" name="waktu_aktivitas" id="waktu_malam" value="malam" class="d-none">
+                    <span class="d-block fw-semibold" style="font-size: 0.88rem;">Malam</span>
+                    <span class="d-block text-muted" style="font-size: 0.72rem;">(17:00 - 20:00)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Kondisi Tubuh Saat Ini (Textarea) -->
+            <div class="mb-2">
+              <label class="form-label">Kondisi Tubuh Saat Ini</label>
+              <textarea name="catatan_kondisi" class="form-control" rows="3" placeholder="Contoh: Sering lemas di pagi hari, butuh kafein..."></textarea>
+            </div>
+
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Footer Form Buttons & Info -->
+      <div class="d-flex justify-content-between align-items-center mt-5 mb-4 flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-2 text-success" style="font-size: 0.9rem; font-weight: 500;">
+          <i class="bi bi-shield-fill-check"></i>
+          <span>Data Anda aman dan digunakan secara eksklusif untuk rekomendasi menu.</span>
+        </div>
+        <div class="d-flex gap-3">
+          <button type="button" class="btn btn-simpan-draft" onclick="window.history.back();">Simpan Draft</button>
+          <button type="submit" class="btn btn-lanjut-menu">
+            Lanjutkan Pilih Menu <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+      
+    </form>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Dynamic CSS toggling for active/inactive radio cards, checkbox cards, and waktu cards
+  
+  // Radio Target
+  const targets = ['target_diet', 'target_energi', 'target_seimbang'];
+  targets.forEach(t => {
+    const input = document.getElementById(t);
+    const card = document.getElementById('lbl_' + t);
+    
+    input.addEventListener('change', function() {
+      targets.forEach(otherT => {
+        document.getElementById('lbl_' + otherT).classList.remove('checked-card');
+      });
+      if(this.checked) {
+        card.classList.add('checked-card');
+      }
+    });
+  });
+  
+  // Checkbox Diseases (Allow Multiple)
+  const diseases = ['diabetes', 'hipertensi', 'maag', 'kolesterol', 'asam_urat', 'anemia'];
+  const penyakitInfo = {
+    'diabetes':   '⚠️ Sistem akan menyembunyikan menu tinggi gula & menambah kriteria C7 penyakit ke KMKK.',
+    'hipertensi': '⚠️ Sistem akan menghindari menu tinggi lemak jenuh & kafein.',
+    'kolesterol': '⚠️ Sistem akan menghindari menu tinggi lemak & kolesterol.',
+    'asam_urat':  '⚠️ Sistem akan menghindari menu tinggi purin (daging, seafood).',
+    'maag':       '⚠️ Sistem akan menghindari makanan asam & berkafein.',
+    'anemia':     '⚠️ Sistem akan menghindari teh & kopi yang menghambat penyerapan besi.',
+  };
+  
+  function updatePenyakitAlerts() {
+    const alertBox = document.getElementById('penyakitAlert');
+    const checkedDiseases = diseases.filter(d => document.getElementById('penyakit_' + d).checked);
+    
+    if (checkedDiseases.length > 0) {
+      // Build a merged message
+      const messages = checkedDiseases.map(d => penyakitInfo[d]);
+      alertBox.innerHTML = messages.join('<br>');
+      alertBox.classList.remove('d-none');
+    } else {
+      alertBox.classList.add('d-none');
+    }
+  }
+
+  diseases.forEach(d => {
+    const input = document.getElementById('penyakit_' + d);
+    const card = document.getElementById('lbl_penyakit_' + d);
+    
+    input.addEventListener('change', function() {
+      if(this.checked) {
+        card.classList.add('checked-card');
+      } else {
+        card.classList.remove('checked-card');
+      }
+      updatePenyakitAlerts();
+    });
+  });
+  
+  // Radio Waktu Aktivitas
+  const waktus = ['waktu_pagi', 'waktu_siang', 'waktu_malam'];
+  waktus.forEach(w => {
+    const input = document.getElementById(w);
+    const card = document.getElementById('lbl_' + w);
+    
+    input.addEventListener('change', function() {
+      waktus.forEach(otherW => {
+        document.getElementById('lbl_' + otherW).classList.remove('checked-card');
+      });
+      if(this.checked) {
+        card.classList.add('checked-card');
+      }
+    });
+  });
+  
+  // BMI based dynamic kondisi_tubuh calculator with UI visual feedback
+  function updateKondisiTubuh() {
+    const berat = parseFloat(document.getElementById('berat_badan').value) || 0;
+    const tinggi = parseFloat(document.getElementById('tinggi_badan').value) || 0;
+    
+    if (berat > 0 && tinggi > 0) {
+      const bmi = berat / ((tinggi / 100) * (tinggi / 100));
+      let kondisi = 'normal';
+      let badgeClass = 'bg-success';
+      let statusLabel = 'Normal';
+      
+      if (bmi < 18.5) {
+        kondisi = 'kurus';
+        badgeClass = 'bg-warning text-dark';
+        statusLabel = 'Kurus (Underweight)';
+      } else if (bmi >= 25.0) {
+        kondisi = 'gemuk';
+        badgeClass = 'bg-danger';
+        statusLabel = 'Gemuk (Overweight)';
+      }
+      
+      document.getElementById('kondisi_tubuh_hidden').value = kondisi;
+      document.getElementById('bmi_score').innerText = bmi.toFixed(1);
+      
+      const badgeEl = document.getElementById('bmi_status_badge');
+      badgeEl.className = 'badge ' + badgeClass;
+      badgeEl.innerText = statusLabel;
+      
+      document.getElementById('bmi_result_box').classList.remove('d-none');
+      console.log(`[BMI CALC] BMI: ${bmi.toFixed(1)} -> Kondisi: ${kondisi}`);
+    } else {
+      document.getElementById('bmi_result_box').classList.add('d-none');
+    }
+  }
+  
+  document.getElementById('berat_badan').addEventListener('input', updateKondisiTubuh);
+  document.getElementById('tinggi_badan').addEventListener('input', updateKondisiTubuh);
+  
+  // Initialize calculations on page load
+  updateKondisiTubuh();
+</script>
+{% endblock %}

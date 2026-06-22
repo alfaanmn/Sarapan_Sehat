@@ -1,0 +1,9 @@
+/* SPK Sarapan Sehat — custom.css */
+/* Bootstrap 5 sudah di-load via CDN, ini hanya overrides tambahan */
+
+.table-xs td, .table-xs th { padding: 0.25rem 0.5rem; font-size: .8rem; }
+
+.card-hover { transition: transform .15s, box-shadow .15s; cursor: pointer; }
+.card-hover:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.13); }
+
+code { color: #c0392b; background: #fef9f9; padding: 1px 5px; border-radius: 4px; }

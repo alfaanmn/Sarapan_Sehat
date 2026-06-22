@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Menu {{ kategori|capitalize }} — Admin{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-1">
+      <li class="breadcrumb-item"><a href="{{ url_for('admin') }}" class="text-success">Admin</a></li>
+      <li class="breadcrumb-item">
+        <a href="{{ url_for('admin_menu', kategori=kategori) }}" class="text-success">
+          Menu {{ kategori|capitalize }}
+        </a>
+      </li>
+      <li class="breadcrumb-item active">{{ action }}</li>
+    </ol>
+  </nav>
+  <h2 class="fw-bold mb-0">
+    <i class="bi bi-{{ 'pencil-square' if action=='Edit' else 'plus-circle' }} me-2 text-success"></i>
+    {{ action }} Menu {{ kategori|capitalize }}
+  </h2>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header-green">
+        <span class="fw-bold">
+          {{ 'Edit' if action == 'Edit' else 'Tambah' }} Data Menu {{ kategori|capitalize }}
+        </span>
+      </div>
+      <div class="card-body p-4">
+        <form method="POST">
+          <!-- Nama -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">
+              Nama Menu <span class="text-danger">*</span>
+            </label>
+            <input type="text" name="nama" class="form-control"
+                   placeholder="Contoh: Nasi Putih, Ayam Goreng, ..."
+                   value="{{ item.nama if item else '' }}" required>
+          </div>
+
+          <!-- Nutrisi grid -->
+          <div class="row g-3 mb-3">
+            <div class="col-6 col-md-4">
+              <label class="form-label fw-semibold">Kalori (kkal)</label>
+              <input type="number" name="kalori" class="form-control" step="0.1" min="0"
+                     value="{{ item.kalori if item else '0' }}" required>
+            </div>
+            <div class="col-6 col-md-4">
+              <label class="form-label fw-semibold">Protein (g)</label>
+              <input type="number" name="protein" class="form-control" step="0.1" min="0"
+                     value="{{ item.protein if item else '0' }}" required>
+            </div>
+            <div class="col-6 col-md-4">
+              <label class="form-label fw-semibold">Lemak (g)</label>
+              <input type="number" name="lemak" class="form-control" step="0.1" min="0"
+                     value="{{ item.lemak if item else '0' }}" required>
+            </div>
+            <div class="col-6 col-md-4">
+              <label class="form-label fw-semibold">Karbohidrat (g)</label>
+              <input type="number" name="karbohidrat" class="form-control" step="0.1" min="0"
+                     value="{{ item.karbohidrat if item else '0' }}" required>
+            </div>
+            <div class="col-6 col-md-4">
+              <label class="form-label fw-semibold">Serat (g)</label>
+              <input type="number" name="serat" class="form-control" step="0.1" min="0"
+                     value="{{ item.serat if item else '0' }}" required>
+            </div>
+            <div class="col-6 col-md-4">
+              <label class="form-label fw-semibold">Vitamin (mg)</label>
+              <input type="number" name="vitamin" class="form-control" step="0.1" min="0"
+                     value="{{ item.vitamin if item else '0' }}" required>
+            </div>
+          </div>
+
+          <!-- Vegetarian -->
+          <div class="mb-3">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" name="vegetarian" id="vegSwitch"
+                     {{ 'checked' if item and item.vegetarian else '' }}>
+              <label class="form-check-label fw-semibold" for="vegSwitch">
+                <i class="bi bi-leaf text-success me-1"></i>Cocok untuk Vegetarian
+              </label>
+            </div>
+          </div>
+
+          <!-- Tag Penyakit -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">
+              Tag Penyakit Pantangan
+              <span class="text-muted fw-normal small ms-1">(pisahkan dengan koma)</span>
+            </label>
+            <input type="text" name="tag_penyakit" class="form-control"
+                   placeholder="Contoh: diabetes, hipertensi, kolesterol"
+                   value="{{ item.tag_penyakit if item else '' }}">
+            <div class="form-text">
+              Tag ini digunakan untuk menyembunyikan menu dari user yang memiliki kondisi penyakit tersebut.
+              Nilai valid: <code>diabetes</code>, <code>hipertensi</code>, <code>kolesterol</code>, <code>asam_urat</code>, <code>maag</code>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success px-4">
+              <i class="bi bi-{{ 'check-circle' if action == 'Edit' else 'plus-circle' }} me-2"></i>
+              {{ action }} Menu
+            </button>
+            <a href="{{ url_for('admin_menu', kategori=kategori) }}" class="btn btn-outline-secondary px-4">
+              <i class="bi bi-x me-1"></i>Batal
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Info card: what the tags mean -->
+    <div class="card mt-3 border-warning">
+      <div class="card-body py-3">
+        <h6 class="fw-bold text-warning mb-2">
+          <i class="bi bi-info-circle me-1"></i>Info Tag Penyakit
+        </h6>
+        <p class="small text-muted mb-2">
+          Menu dengan tag penyakit tertentu <strong>tidak akan muncul</strong> saat user memiliki kondisi penyakit yang sama.
+          Ini adalah sistem proteksi otomatis Fix #5.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge bg-danger">diabetes</span>
+          <span class="badge bg-danger">hipertensi</span>
+          <span class="badge bg-danger">kolesterol</span>
+          <span class="badge bg-danger">asam_urat</span>
+          <span class="badge bg-danger">maag</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

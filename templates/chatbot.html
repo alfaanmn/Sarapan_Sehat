@@ -1,0 +1,1010 @@
+{% extends 'base.html' %}
+
+{% block title %}Konsultasi Ahli Gizi AI — SPK Sarapan Sehat{% endblock %}
+
+{% block extra_head %}
+<style>
+  :root {
+    --bg-chat-light: #e8f5e9;
+    --msg-user: #2e7d32;
+    --msg-bot: #ffffff;
+    --border-soft: #e0e6e0;
+    --panel-bg: rgba(255, 255, 255, 0.9);
+  }
+
+  body {
+    background: linear-gradient(135deg, #f1f8e9 0%, #fafdf6 100%);
+  }
+
+  .main-chatbot-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    gap: 20px;
+    min-height: calc(100vh - 160px);
+    margin-top: 10px;
+  }
+
+  @media (max-width: 1200px) {
+    .main-chatbot-layout {
+      grid-template-columns: 240px 1fr;
+    }
+    .right-sidebar-panel {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .main-chatbot-layout {
+      grid-template-columns: 1fr;
+    }
+    .right-sidebar-panel, .left-sidebar-panel {
+      grid-column: span 1;
+    }
+  }
+
+  /* Shared premium panels */
+  .chatbot-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(46, 125, 50, 0.04);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-column: uppercase;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-soft);
+    background: #ffffff;
+  }
+
+  /* Left Panel: Topics */
+  .topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .topic-item {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 12px 16px;
+    text-align: left;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #3e4e3e;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .topic-item i {
+    color: var(--primary);
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+  }
+
+  .topic-item:hover {
+    transform: translateY(-2px);
+    background: #f1f8e9;
+    border-color: #a5d6a7;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.06);
+  }
+
+  .topic-item:hover i {
+    transform: rotate(15deg);
+  }
+
+  .left-footer-card {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 16px;
+    margin: 20px;
+    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.2);
+  }
+
+  /* Middle Panel: Chat */
+  .chat-panel-middle {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+  }
+
+  .chat-scroller {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    background: #fafdf6;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .message-wrapper {
+    display: flex;
+    flex-direction: column;
+    max-width: 80%;
+  }
+
+  .message-wrapper.user {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+
+  .message-wrapper.bot {
+    align-self: flex-start;
+    align-items: flex-start;
+  }
+
+  .message-meta {
+    font-size: 0.72rem;
+    color: #889988;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .chat-bubble {
+    padding: 14px 18px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  }
+
+  .user .chat-bubble {
+    background: var(--msg-user);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bot .chat-bubble {
+    background: var(--msg-bot);
+    color: #2e382e;
+    border-bottom-left-radius: 4px;
+    border: 1px solid var(--border-soft);
+  }
+
+  .chat-input-area {
+    padding: 16px 20px;
+    background: #ffffff;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .chat-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f1f3f1;
+    border-radius: 30px;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .chat-form:focus-within {
+    background: #ffffff;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+  }
+
+  .chat-form input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px;
+    outline: none;
+    font-size: 0.95rem;
+  }
+
+  .chat-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .chat-btn-attach {
+    background: transparent;
+    color: #687868;
+  }
+
+  .chat-btn-attach:hover {
+    background: rgba(46, 125, 50, 0.08);
+    color: var(--primary);
+  }
+
+  .chat-btn-send {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .chat-btn-send:hover {
+    background: #1b5e20;
+    transform: scale(1.05);
+  }
+
+  /* Food Cards Row */
+  .food-cards-container {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    width: 100%;
+    padding: 8px 0;
+    margin-top: 12px;
+    scrollbar-width: thin;
+  }
+
+  .food-card-chat {
+    flex: 0 0 160px;
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: all 0.2s ease;
+  }
+
+  .food-card-chat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(46, 125, 50, 0.08);
+  }
+
+  .food-card-img-wrapper {
+    height: 90px;
+    background: #f1f8e9;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .food-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .food-card-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    font-size: 0.65rem;
+    padding: 3px 6px;
+    border-radius: 20px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+  }
+
+  .food-card-body {
+    padding: 10px;
+  }
+
+  .food-card-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #2e382e;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .food-card-nutrition {
+    font-size: 0.72rem;
+    color: #687868;
+    margin-bottom: 2px;
+  }
+
+  /* Right Panel: Nutrition Stats */
+  .stat-card-nutri {
+    padding: 20px;
+  }
+
+  .progress-ring-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .goal-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .goal-check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+  }
+
+  .goal-check-item.checked {
+    border-color: #a5d6a7;
+    background: #f1f8e9;
+  }
+
+  .goal-check-item i {
+    font-size: 1.25rem;
+  }
+
+  .goal-check-item.checked i {
+    color: var(--primary);
+  }
+
+  .btn-run-analysis {
+    background: linear-gradient(135deg, #78350f 0%, #451a03 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    font-weight: 700;
+    padding: 14px;
+    margin: 20px;
+    border: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(69, 26, 3, 0.15);
+  }
+
+  .btn-run-analysis:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(69, 26, 3, 0.25);
+    background: linear-gradient(135deg, #854d0e 0%, #713f12 100%);
+    color: white;
+  }
+
+  /* Image Upload Preview Bubble */
+  .image-preview-bubble {
+    border-radius: 16px;
+    overflow: hidden;
+    max-width: 240px;
+    margin-bottom: 6px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .image-preview-bubble img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Typing and Loading indicator */
+  .typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 18px !important;
+  }
+
+  .dot-loading {
+    width: 8px;
+    height: 8px;
+    background: #687868;
+    border-radius: 50%;
+    animation: bounce 1.3s infinite ease-in-out;
+  }
+  .dot-loading:nth-child(2) { animation-delay: 0.15s; }
+  .dot-loading:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+  }
+
+  .badge-carb { background-color: #f59e0b; }
+  .badge-protein { background-color: #22c55e; }
+  .badge-sayur { background-color: #06b6d4; }
+  .badge-buah { background-color: #a855f7; }
+  .badge-minuman { background-color: #f97316; }
+
+  .nutrition-progress-bar {
+    height: 10px;
+    border-radius: 10px;
+    background-color: #e2e8f0;
+    overflow: hidden;
+  }
+
+  .nutrition-progress-inner {
+    height: 100%;
+    border-radius: 10px;
+    background-color: var(--primary);
+    width: 0%;
+    transition: width 0.5s ease-out;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="main-chatbot-layout">
+  
+  <!-- PANEL KIRI: Topik Diskusi -->
+  <div class="chatbot-panel left-sidebar-panel">
+    <div class="panel-header">
+      <h6 class="mb-0 fw-bold text-success"><i class="bi bi-chat-text-fill me-2"></i>Topik Diskusi</h6>
+      <small class="text-muted">Pilih pertanyaan cepat untuk memulai konsultasi</small>
+    </div>
+    
+    <div class="topic-list">
+      <button class="topic-item btn" onclick="triggerQuickTopic('Rekomendasi sarapan untuk penderita diabetes?')">
+        <i class="bi bi-shield-check"></i>
+        <span>Rekomendasi untuk diabetes?</span>
+      </button>
+      <button class="topic-item btn" onclick="triggerQuickTopic('Apa saja pilihan menu sarapan dengan protein tinggi?')">
+        <i class="bi bi-egg-fill"></i>
+        <span>Menu protein tinggi?</span>
+      </button>
+      <button class="topic-item btn" onclick="triggerQuickTopic('Bagaimana tips memilih sarapan untuk menurunkan berat badan?')">
+        <i class="bi bi-activity"></i>
+        <span>Tips turunkan berat badan?</span>
+      </button>
+      <button class="topic-item btn" onclick="triggerQuickTopic('Berikan menu sarapan sehat rendah kolesterol.')">
+        <i class="bi bi-heart-pulse-fill"></i>
+        <span>Sarapan rendah kolesterol?</span>
+      </button>
+      <button class="topic-item btn" onclick="triggerQuickTopic('Berapa asupan serat harian yang ideal saat sarapan?')">
+        <i class="bi bi-leaf-fill"></i>
+        <span>Asupan serat harian ideal?</span>
+      </button>
+    </div>
+    
+    <div class="left-footer-card">
+      <div class="d-flex align-items-center gap-3">
+        <i class="bi bi-patch-check-fill fs-2"></i>
+        <div>
+          <h6 class="mb-0 fw-bold">Ahli Gizi AI</h6>
+          <small class="opacity-90">Didukung oleh basis data medis ilmiah gizi akurat.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- PANEL TENGAH: Chat Area -->
+  <div class="chatbot-panel chat-panel-middle">
+    <div class="panel-header d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <div class="bg-success text-white rounded-circle p-2 d-inline-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+          <i class="bi bi-robot fs-4"></i>
+        </div>
+        <div>
+          <h6 class="mb-0 fw-bold text-success">Ahli Gizi AI SPK</h6>
+          <small class="text-muted"><span class="badge bg-success-subtle text-success p-1">Gemini & Llama Active</span></small>
+        </div>
+      </div>
+      <button class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="clearChatHistory()">
+        <i class="bi bi-trash3 me-1"></i>Reset Chat
+      </button>
+    </div>
+    
+    <!-- Area Chat -->
+    <div class="chat-scroller" id="chat-box">
+      <div class="message-wrapper bot">
+        <span class="message-meta">Ahli Gizi AI — Hari ini</span>
+        <div class="chat-bubble">
+          Selamat pagi! Saya asisten gizi digital Anda. Ada yang bisa saya bantu terkait pola makan atau rencana nutrisi Anda hari ini?
+        </div>
+      </div>
+    </div>
+    
+    <!-- Input Form -->
+    <div class="chat-input-area">
+      <form class="chat-form" id="chat-form" onsubmit="submitChat(event)">
+        <!-- Attachment button -->
+        <button type="button" class="chat-btn chat-btn-attach" onclick="triggerFileUpload()" title="Unggah Foto Makanan">
+          <i class="bi bi-camera-fill fs-5"></i>
+        </button>
+        <input type="file" id="chat-file-input" accept="image/*" style="display: none;" onchange="handleFileSelected(event)"/>
+        
+        <!-- Text Input -->
+        <input type="text" id="chat-input" placeholder="Tanyakan tentang nutrisi atau konsultasikan menu..." autocomplete="off" required/>
+        
+        <!-- Send button -->
+        <button type="submit" class="chat-btn chat-btn-send" id="btn-send">
+          <i class="bi bi-send-fill fs-5"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+  
+  <!-- PANEL KANAN: Nutrisi & Target -->
+  <div class="chatbot-panel right-sidebar-panel">
+    <div class="panel-header">
+      <h6 class="mb-0 fw-bold text-success"><i class="bi bi-calculator-fill me-2"></i>Analisis Nutrisi</h6>
+      <small class="text-muted">Status konsumsi dari konsultasi hari ini</small>
+    </div>
+    
+    <div class="stat-card-nutri">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="fw-bold small text-muted">ASUPAN KALORI</span>
+        <span class="fw-bold text-success small" id="cal-ratio-text">0 / 2,000 kkal</span>
+      </div>
+      <div class="nutrition-progress-bar mb-3">
+        <div class="nutrition-progress-inner" id="cal-progress-bar"></div>
+      </div>
+      
+      <!-- Nutrisi Makro Lainnya -->
+      <div class="row g-2 text-center mt-3">
+        <div class="col-4">
+          <div class="p-2 border rounded-3 bg-light">
+            <small class="text-muted d-block" style="font-size: 0.65rem;">Protein</small>
+            <span class="fw-bold small" id="total-prot-val">0g</span>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="p-2 border rounded-3 bg-light">
+            <small class="text-muted d-block" style="font-size: 0.65rem;">Karbo</small>
+            <span class="fw-bold small" id="total-carb-val">0g</span>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="p-2 border rounded-3 bg-light">
+            <small class="text-muted d-block" style="font-size: 0.65rem;">Lemak</small>
+            <span class="fw-bold small" id="total-fat-val">0g</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="goal-checklist">
+      <span class="fw-bold text-success small mb-1"><i class="bi bi-ui-checks me-2"></i>Target Kesehatan</span>
+      
+      <div class="goal-check-item checked" id="goal-sugar">
+        <i class="bi bi-check-circle-fill"></i>
+        <div>
+          <h6 class="mb-0 fw-bold text-success" style="font-size: 0.8rem;">Gula Darah Stabil</h6>
+          <small class="text-muted" style="font-size: 0.68rem;">Karbo kompleks & serat terjaga</small>
+        </div>
+      </div>
+      
+      <div class="goal-check-item" id="goal-hydration">
+        <i class="bi bi-circle text-muted"></i>
+        <div>
+          <h6 class="mb-0 fw-bold" style="font-size: 0.8rem;" id="goal-hydration-title">Hidrasi Optimal</h6>
+          <small class="text-muted" style="font-size: 0.68rem;" id="goal-hydration-desc">Minum air putih yang cukup</small>
+        </div>
+      </div>
+    </div>
+    
+    <a href="{{ url_for('form_user') }}" class="btn btn-run-analysis text-center mt-auto">
+      <i class="bi bi-cpu-fill me-2"></i>Jalankan Analisis SPK
+    </a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const chatBox = document.getElementById('chat-box');
+  const chatInput = document.getElementById('chat-input');
+  const btnSend = document.getElementById('btn-send');
+  const fileInput = document.getElementById('chat-file-input');
+  
+  let chatHistory = [];
+  
+  // Kalori & Nutrisi Tracker
+  let totalCalories = 0;
+  let maxCalories = 2000;
+  let totalProtein = 0;
+  let totalCarb = 0;
+  let totalFat = 0;
+  let totalFiber = 0;
+
+  // Unsplash images mapping
+  const imageMap = {
+    'oatmeal': '/static/images/food_oatmeal.png',
+    'omelette sayur': '/static/images/food_omelet.png',
+    'smoothie': '/static/images/food_green_smoothie.png',
+    'nasi goreng': '/static/images/food_nasi_goreng.png',
+    'nasi putih': 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&auto=format&fit=crop&q=60',
+    'nasi merah': 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&auto=format&fit=crop&q=60',
+    'telur rebus': 'https://images.unsplash.com/photo-1587486913049-53fc88980cfc?w=200&auto=format&fit=crop&q=60',
+    'ayam panggang': 'https://images.unsplash.com/photo-1598515214211-89d3e73ae83b?w=200&auto=format&fit=crop&q=60',
+    'ikan tuna': 'https://images.unsplash.com/photo-1544025162-d76694265947?w=200&auto=format&fit=crop&q=60',
+    'tempe': 'https://images.unsplash.com/photo-1628294895520-280b190f845a?w=200&auto=format&fit=crop&q=60',
+    'tahu': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&auto=format&fit=crop&q=60',
+    'dada ayam': 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=200&auto=format&fit=crop&q=60',
+    'daging sapi': 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=200&auto=format&fit=crop&q=60',
+    'brokoli': 'https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=200&auto=format&fit=crop&q=60',
+    'bayam': 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=200&auto=format&fit=crop&q=60',
+    'wortel': 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=200&auto=format&fit=crop&q=60',
+    'selada': 'https://images.unsplash.com/photo-1622484211148-716598e04141?w=200&auto=format&fit=crop&q=60',
+    'pisang': 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=200&auto=format&fit=crop&q=60',
+    'apel': 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200&auto=format&fit=crop&q=60',
+    'pepaya': 'https://images.unsplash.com/photo-1526318896980-cf78c088247c?w=200&auto=format&fit=crop&q=60',
+    'jeruk': 'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=200&auto=format&fit=crop&q=60',
+    'alpukat': 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=200&auto=format&fit=crop&q=60',
+    'air putih': 'https://images.unsplash.com/photo-1548839133-9fa067ffb45e?w=200&auto=format&fit=crop&q=60',
+    'suku rendah lemak': 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=200&auto=format&fit=crop&q=60',
+    'susu rendah lemak': 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=200&auto=format&fit=crop&q=60',
+    'susu protein': 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=200&auto=format&fit=crop&q=60',
+    'jus buah': 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=200&auto=format&fit=crop&q=60',
+    'teh hijau': 'https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=200&auto=format&fit=crop&q=60',
+    'kopi hitam': 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&auto=format&fit=crop&q=60'
+  };
+
+  function getFoodImage(name) {
+    const key = name.toLowerCase().trim();
+    for (const [k, v] of Object.entries(imageMap)) {
+      if (key.includes(k) || k.includes(key)) {
+        return v;
+      }
+    }
+    return 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=200&auto=format&fit=crop&q=60';
+  }
+
+  function getCategoryBadgeClass(category) {
+    const cat = category.toLowerCase().trim();
+    if (cat.includes('nasi') || cat.includes('carb') || cat.includes('karbohidrat')) return 'badge-carb';
+    if (cat.includes('lauk') || cat.includes('prot') || cat.includes('protein')) return 'badge-protein';
+    if (cat.includes('sayur')) return 'badge-sayur';
+    if (cat.includes('buah')) return 'badge-buah';
+    return 'badge-minuman';
+  }
+
+  function scrollToBottom() {
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function updateNutritionPanel() {
+    document.getElementById('cal-ratio-text').innerText = `${Math.round(totalCalories)} / ${maxCalories} kkal`;
+    
+    let pct = (totalCalories / maxCalories) * 100;
+    if (pct > 100) pct = 100;
+    document.getElementById('cal-progress-bar').style.width = `${pct}%`;
+    
+    document.getElementById('total-prot-val').innerText = `${totalProtein.toFixed(1)}g`;
+    document.getElementById('total-carb-val').innerText = `${totalCarb.toFixed(1)}g`;
+    document.getElementById('total-fat-val').innerText = `${totalFat.toFixed(1)}g`;
+
+    // Update targets
+    const goalSugar = document.getElementById('goal-sugar');
+    const goalHydration = document.getElementById('goal-hydration');
+    
+    // Gula darah stabil tercapai jika karbohidrat dan serat seimbang
+    if (totalCarb > 0 && totalFiber >= 2.0) {
+      goalSugar.className = "goal-check-item checked";
+      goalSugar.querySelector('i').className = "bi bi-check-circle-fill text-success";
+    } else {
+      goalSugar.className = "goal-check-item";
+      goalSugar.querySelector('i').className = "bi bi-circle text-muted";
+    }
+
+    // Hydration checked if any drink/fluid is tracked
+    if (totalCalories > 0 && goalHydration.classList.contains('active-hydrated')) {
+      goalHydration.className = "goal-check-item checked active-hydrated";
+      goalHydration.querySelector('i').className = "bi bi-check-circle-fill text-success";
+    }
+  }
+
+  function clearChatHistory() {
+    chatBox.innerHTML = `
+      <div class="message-wrapper bot">
+        <span class="message-meta">Ahli Gizi AI — Hari ini</span>
+        <div class="chat-bubble">
+          Chat telah di-reset. Ada yang ingin Anda konsultasikan seputar gizi pagi ini? 😊
+        </div>
+      </div>
+    `;
+    chatHistory = [];
+    totalCalories = 0;
+    totalProtein = 0;
+    totalCarb = 0;
+    totalFat = 0;
+    totalFiber = 0;
+    
+    const goalHydration = document.getElementById('goal-hydration');
+    goalHydration.className = "goal-check-item";
+    goalHydration.querySelector('i').className = "bi bi-circle text-muted";
+    document.getElementById('goal-hydration-title').innerText = "Hidrasi Optimal";
+    document.getElementById('goal-hydration-desc').innerText = "Minum air putih yang cukup";
+    
+    updateNutritionPanel();
+  }
+
+  function triggerQuickTopic(text) {
+    chatInput.value = text;
+    chatFormSubmit();
+  }
+
+  function triggerFileUpload() {
+    fileInput.click();
+  }
+
+  function handleFileSelected(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    // Display user local preview of image in chat window
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const userMsgWrapper = document.createElement('div');
+      userMsgWrapper.classList.add('message-wrapper', 'user');
+      
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      userMsgWrapper.innerHTML = `
+        <span class="message-meta">Anda — ${time}</span>
+        <div class="image-preview-bubble">
+          <img src="${e.target.result}" alt="Foto diunggah"/>
+        </div>
+        <div class="chat-bubble">Mengunggah foto makanan untuk dianalisis...</div>
+      `;
+      chatBox.appendChild(userMsgWrapper);
+      scrollToBottom();
+      
+      // Upload via AJAX
+      uploadImageFile(file);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function uploadImageFile(file) {
+    // Show typing/loading bubble for bot
+    const botLoadingWrapper = document.createElement('div');
+    botLoadingWrapper.classList.add('message-wrapper', 'bot');
+    botLoadingWrapper.innerHTML = `
+      <span class="message-meta">Ahli Gizi AI</span>
+      <div class="chat-bubble typing-indicator">
+        <div class="dot-loading"></div>
+        <div class="dot-loading"></div>
+        <div class="dot-loading"></div>
+        <span class="ms-2 small text-muted">Menganalisis foto makanan dengan Gemini AI...</span>
+      </div>
+    `;
+    chatBox.appendChild(botLoadingWrapper);
+    scrollToBottom();
+
+    const formData = new FormData();
+    formData.append('gambar', file);
+
+    fetch('/api/chat-upload', {
+      method: 'POST',
+      body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+      botLoadingWrapper.remove();
+      
+      if (data.error) {
+        appendBotMessage("Gagal menganalisis foto: " + data.error);
+        return;
+      }
+
+      // Append textual reply
+      appendBotMessage(data.description);
+
+      // Render cards of detected components
+      const cardsRow = document.createElement('div');
+      cardsRow.classList.add('food-cards-container');
+      
+      let hasComponents = false;
+      for (const [cat, comp] of Object.entries(data.components)) {
+        if (comp.nama) {
+          hasComponents = true;
+          const card = document.createElement('div');
+          card.classList.add('food-card-chat');
+          
+          const imgUrl = getFoodImage(comp.nama);
+          const badgeClass = getCategoryBadgeClass(cat);
+          
+          card.innerHTML = `
+            <div class="food-card-img-wrapper">
+              <img src="${imgUrl}" alt="${comp.nama}"/>
+              <span class="food-card-badge ${badgeClass}">${cat}</span>
+            </div>
+            <div class="food-card-body">
+              <div class="food-card-title" title="${comp.nama}">${comp.nama}</div>
+              <div class="food-card-nutrition">${comp.porsi}${comp.satuan} / ${comp.kalori} kcal</div>
+              <div class="food-card-nutrition" style="font-size: 0.65rem;">P: ${comp.protein}g, K: ${comp.karbohidrat}g</div>
+            </div>
+          `;
+          cardsRow.appendChild(card);
+          
+          // Accumulate nutrition
+          totalCalories += comp.kalori;
+          totalProtein += comp.protein;
+          totalCarb += comp.karbohidrat;
+          totalFat += comp.lemak;
+          totalFiber += comp.serat;
+
+          // If beverage was detected
+          if (cat === 'minuman') {
+            const goalHydration = document.getElementById('goal-hydration');
+            goalHydration.classList.add('active-hydrated');
+            document.getElementById('goal-hydration-title').innerText = "Hidrasi Terpenuhi";
+            document.getElementById('goal-hydration-desc').innerText = `Tercatat minuman: ${comp.nama}`;
+          }
+        }
+      }
+
+      if (hasComponents) {
+        // Find the last bot message and append the cardsRow inside it
+        const lastMsgWrapper = chatBox.querySelector('.message-wrapper.bot:last-child');
+        if (lastMsgWrapper) {
+          lastMsgWrapper.appendChild(cardsRow);
+        }
+        updateNutritionPanel();
+      }
+      scrollToBottom();
+    })
+    .catch(err => {
+      botLoadingWrapper.remove();
+      appendBotMessage("Koneksi terputus saat mengunggah gambar. Silakan coba lagi.");
+      console.error(err);
+    });
+  }
+
+  function appendBotMessage(text) {
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const botWrapper = document.createElement('div');
+    botWrapper.classList.add('message-wrapper', 'bot');
+    botWrapper.innerHTML = `
+      <span class="message-meta">Ahli Gizi AI — ${time}</span>
+      <div class="chat-bubble">
+        ${text.replace(/\n/g, '<br>')}
+      </div>
+    `;
+    chatBox.appendChild(botWrapper);
+    scrollToBottom();
+  }
+
+  function submitChat(event) {
+    event.preventDefault();
+    chatFormSubmit();
+  }
+
+  function chatFormSubmit() {
+    const query = chatInput.value.trim();
+    if (!query) return;
+
+    // Show user message in chat
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const userWrapper = document.createElement('div');
+    userWrapper.classList.add('message-wrapper', 'user');
+    userWrapper.innerHTML = `
+      <span class="message-meta">Anda — ${time}</span>
+      <div class="chat-bubble">${query}</div>
+    `;
+    chatBox.appendChild(userWrapper);
+    chatInput.value = '';
+    scrollToBottom();
+
+    // Disable input while loading
+    chatInput.disabled = true;
+    btnSend.disabled = true;
+
+    // Bot Typing Indicator
+    const typingWrapper = document.createElement('div');
+    typingWrapper.classList.add('message-wrapper', 'bot');
+    typingWrapper.innerHTML = `
+      <span class="message-meta">Ahli Gizi AI</span>
+      <div class="chat-bubble typing-indicator">
+        <div class="dot-loading"></div>
+        <div class="dot-loading"></div>
+        <div class="dot-loading"></div>
+      </div>
+    `;
+    chatBox.appendChild(typingWrapper);
+    scrollToBottom();
+
+    fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: query,
+        history: chatHistory
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      typingWrapper.remove();
+      
+      if (data.error) {
+        appendBotMessage("Maaf, terjadi kesalahan: " + data.error);
+        return;
+      }
+
+      // Add response to chat
+      appendBotMessage(data.reply);
+      
+      // Update local history
+      chatHistory.push({ user: query, bot: data.reply });
+      if (chatHistory.length > 5) chatHistory.shift();
+
+      // Show recommended menu cards if bot suggested them
+      if (data.recommended_menus && data.recommended_menus.length > 0) {
+        const cardsRow = document.createElement('div');
+        cardsRow.classList.add('food-cards-container');
+
+        data.recommended_menus.forEach(menu => {
+          const card = document.createElement('div');
+          card.classList.add('food-card-chat');
+          
+          const imgUrl = getFoodImage(menu.nama);
+          const badgeClass = getCategoryBadgeClass(menu.category);
+          
+          card.innerHTML = `
+            <div class="food-card-img-wrapper">
+              <img src="${imgUrl}" alt="${menu.nama}"/>
+              <span class="food-card-badge ${badgeClass}">${menu.category}</span>
+            </div>
+            <div class="food-card-body">
+              <div class="food-card-title" title="${menu.nama}">${menu.nama}</div>
+              <div class="food-card-nutrition">${menu.kalori} kcal</div>
+              <div class="food-card-nutrition" style="font-size: 0.65rem;">P: ${menu.protein}g, K: ${menu.karbohidrat}g</div>
+            </div>
+          `;
+          
+          // Allow user to click card to "add to today's nutrition" tracker
+          card.style.cursor = 'pointer';
+          card.title = "Klik untuk menambahkan ke analisis nutrisi hari ini";
+          card.onclick = () => {
+            totalCalories += menu.kalori;
+            totalProtein += menu.protein;
+            totalCarb += menu.karbohidrat;
+            totalFat += menu.lemak;
+            totalFiber += menu.serat;
+            updateNutritionPanel();
+            
+            // Show alert bubble in chat
+            appendBotMessage(`Menambahkan **${menu.nama}** ke kalkulasi asupan nutrisi Anda pagi ini!`);
+          };
+
+          cardsRow.appendChild(card);
+        });
+
+        // Append cardsRow inside the last bot message bubble
+        const lastMsgWrapper = chatBox.querySelector('.message-wrapper.bot:last-child');
+        if (lastMsgWrapper) {
+          lastMsgWrapper.appendChild(cardsRow);
+        }
+      }
+      scrollToBottom();
+    })
+    .catch(err => {
+      typingWrapper.remove();
+      appendBotMessage("Koneksi terputus. Silakan coba lagi.");
+      console.error(err);
+    })
+    .finally(() => {
+      chatInput.disabled = false;
+      btnSend.disabled = false;
+      chatInput.focus();
+    });
+  }
+
+  // Set default targets from user profile session if available
+  {% if session.get('user_data') %}
+    {% set user = session.get('user_data') %}
+    // Calculate targeted needs based on weight
+    maxCalories = 1800; // custom based on profile if needed
+    {% if user.get('target_kesehatan') == 'Diet Sehat' %}
+      maxCalories = 1500;
+    {% elif user.get('target_kesehatan') == 'Energi Tinggi' %}
+      maxCalories = 2400;
+    {% endif %}
+  {% endif %}
+
+  updateNutritionPanel();
+</script>
+{% endblock %}

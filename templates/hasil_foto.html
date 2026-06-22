@@ -1,0 +1,1092 @@
+{% extends 'base.html' %}
+{% block title %}Hasil Analisis AI & SPK — SPK Sarapan Sehat{% endblock %}
+
+{% block extra_head %}
+<style>
+  :root {
+    --primary: #2e7d32;
+    --secondary: #4caf50;
+    --bg-light: #fafdf6;
+    --card-shadow: 0 10px 30px rgba(46, 125, 50, 0.05);
+    --border-soft: #e2e8f0;
+    --text-slate: #334155;
+  }
+
+  body {
+    background: linear-gradient(135deg, #f1f8e9 0%, #fafdf6 100%);
+  }
+
+  /* Step Progress Bar */
+  .step-bar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 50px;
+  }
+
+  .step-bar-container::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 80px;
+    right: 80px;
+    height: 3px;
+    background: var(--primary);
+    z-index: 1;
+  }
+
+  .step-item-new {
+    position: relative;
+    z-index: 2;
+    background: #fafdf6;
+    padding: 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-circle-new {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Done Steps */
+  .step-item-new.done .step-circle-new {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: 2px solid #2e7d32;
+  }
+
+  /* Active Step */
+  .step-item-new.active .step-circle-new {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: 2px solid #2e7d32;
+    transform: scale(1.1);
+  }
+
+  .step-label-new {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* Profile Card Header style */
+  .profile-dashboard-card {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    padding: 24px;
+    margin-bottom: 2rem;
+  }
+
+  .profile-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  .profile-grid-item {
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid #f1f5f9;
+  }
+
+  /* Certificate Kelayakan */
+  .certificate-card {
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  }
+
+  .certificate-card.success {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    color: #166534;
+  }
+
+  .certificate-card.danger {
+    background: #fef2f2;
+    border: 2px solid #fecaca;
+    color: #991b1b;
+  }
+
+  /* Side Cards styling */
+  .premium-results-card {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .premium-results-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #ffffff;
+    padding: 18px 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .premium-results-body {
+    padding: 24px;
+  }
+
+  /* Bounding box toggle Switch */
+  .toggle-bounding-btn {
+    border: 1.5px solid #a5d6a7;
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .toggle-bounding-btn:hover {
+    background: #e8f5e9;
+  }
+
+  /* Food Category Cards */
+  .food-component-card {
+    border-radius: 20px;
+    border: 1px solid var(--border-soft);
+    background: #ffffff;
+    transition: all 0.25s ease;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .food-component-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  .food-component-card.detected {
+    border-left-width: 5px !important;
+  }
+
+  .food-component-card.undetected {
+    background: #f8fafc;
+    border-style: dashed;
+    border-color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    min-height: 110px;
+  }
+
+  /* Status Macro indicators */
+  .macro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .macro-badge-card {
+    border-radius: 16px;
+    border: 1px solid transparent;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 105px;
+    text-align: center;
+  }
+
+  /* BMI style */
+  .bmi-display-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    border-radius: 20px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+  }
+
+  /* Chat Container Inside Results */
+  .results-chat-container {
+    height: 320px;
+    overflow-y: auto;
+    padding: 16px;
+    background: #fafdf6;
+    border-radius: 20px;
+    border: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .results-chat-bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    max-width: 85%;
+  }
+
+  .results-chat-bubble.bot {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid var(--border-soft);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+
+  .results-chat-bubble.user {
+    background: var(--primary);
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .chat-suggestion-btn {
+    border: 1.5px solid #c8e6c9;
+    background: #f1f8e9;
+    color: var(--primary);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 30px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .chat-suggestion-btn:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  /* Collapsible Bayes & Explainability style */
+  .explanation-collapse-box {
+    background: #f0fdf4;
+    border: 1px dashed #a5d6a7;
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  /* Action links at bottom */
+  .bottom-actions-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+
+  .btn-action-premium {
+    padding: 12px 28px;
+    border-radius: 16px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+  }
+
+  /* Lightbox Overlay styles */
+  .lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: zoom-out;
+  }
+  .lightbox-overlay.show {
+    display: flex;
+    opacity: 1;
+  }
+  .lightbox-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+  .lightbox-overlay.show .lightbox-img {
+    transform: scale(1);
+  }
+  .lightbox-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    background: none;
+    border: none;
+  }
+  .lightbox-close-btn:hover {
+    color: var(--secondary);
+  }
+  .zoomable-img-container {
+    position: relative;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .zoomable-img-container img {
+    transition: transform 0.3s ease;
+  }
+  .zoomable-img-container:hover img {
+    transform: scale(1.05);
+  }
+  .zoom-icon-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(46, 125, 50, 0.85);
+    color: #ffffff;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+  }
+  .zoomable-img-container:hover .zoom-icon-badge {
+    opacity: 1;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-2">
+
+  <!-- STEP PROGRESS BAR FIGMA -->
+  <div class="step-bar-container">
+    <div class="step-item-new done">
+      <div class="step-circle-new"><i class="bi bi-check-lg"></i></div>
+      <span class="step-label-new">Data Diri</span>
+    </div>
+    
+    <div class="step-item-new done">
+      <div class="step-circle-new"><i class="bi bi-check-lg"></i></div>
+      <span class="step-label-new">Unggah Foto</span>
+    </div>
+    
+    <div class="step-item-new active">
+      <div class="step-circle-new">3</div>
+      <span class="step-label-new">Hasil</span>
+    </div>
+  </div>
+
+  <!-- PROFILE DASHBOARD CARD -->
+  <div class="profile-dashboard-card">
+    <div class="profile-dashboard-header">
+      <h6 class="mb-0 fw-bold text-success"><i class="bi bi-person-check-fill me-2 fs-5"></i>Profil Kesehatan: <strong>{{ user_data.nama }}</strong></h6>
+      <a href="{{ url_for('reset') }}" class="btn btn-sm btn-outline-success rounded-pill px-3">
+        <i class="bi bi-arrow-clockwise me-1"></i>Mulai Ulang
+      </a>
+    </div>
+    
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-2">
+        <div class="profile-grid-item">
+          <div class="text-muted small mb-1 fw-bold">Umur</div>
+          <div class="fw-bold text-success fs-5">{{ user_data.umur }} thn</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="profile-grid-item">
+          <div class="text-muted small mb-1 fw-bold">Aktivitas</div>
+          <div class="fw-bold text-success text-capitalize fs-5">{{ user_data.aktivitas_harian }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="profile-grid-item">
+          <div class="text-muted small mb-1 fw-bold">Target</div>
+          <div class="fw-bold text-success text-capitalize fs-5">{{ user_data.target_kesehatan }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="profile-grid-item">
+          <div class="text-muted small mb-1 fw-bold">Kondisi</div>
+          <div class="fw-bold text-success text-capitalize fs-5">{{ user_data.kondisi_tubuh }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="profile-grid-item">
+          <div class="text-muted small mb-1 fw-bold">Kondisi Medis</div>
+          <div class="fw-bold fs-5">
+            {% if penyakit == 'tidak_ada' %}
+              <span class="text-success">✅ Sehat</span>
+            {% else %}
+              <span class="text-danger">⚕️ {{ penyakit|replace('_',' ')|title }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="profile-grid-item">
+          <div class="text-muted small mb-1 fw-bold">Preferensi</div>
+          <div class="fw-bold text-success text-capitalize fs-5">{{ preferensi }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE / CONFLICT ALERTS -->
+  {% if is_pantangan or is_vegetarian_conflict %}
+    <div class="certificate-card danger">
+      <div class="d-flex align-items-start gap-3">
+        <i class="bi bi-shield-fill-x fs-2 text-danger"></i>
+        <div>
+          <h5 class="fw-bold mb-1">Hasil Evaluasi Kelayakan Piring: Tidak Direkomendasikan!</h5>
+          <p class="mb-2 small">Berdasarkan analisa sistem, terdapat bahan pangan yang tidak disarankan untuk Anda:</p>
+          
+          {% if is_pantangan %}
+            <div class="mb-2">
+              <span class="badge bg-danger mb-1">PANTANGAN PENYAKIT</span>
+              <ul class="mb-1 small">
+                {% for item in pantangan_items %}
+                  <li>Komponen <strong>{{ item }}</strong> terdeteksi — <em>Alasan: {{ alasan_pantangan }}</em></li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          {% if is_vegetarian_conflict %}
+            <div>
+              <span class="badge bg-warning text-dark mb-1">KONFLIK PREFERENSI</span>
+              <p class="small mb-0">Menu terdeteksi mengandung bahan non-vegetarian: <strong>{{ veg_conflict_items|join(', ') }}</strong>.</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="certificate-card success">
+      <div class="d-flex align-items-center gap-3">
+        <i class="bi bi-patch-check-fill fs-2 text-success"></i>
+        <div>
+          <h5 class="fw-bold mb-1">Sertifikat Kelayakan: Menu Aman Dikonsumsi!</h5>
+          <p class="mb-0 small">Seluruh komponen piring sarapan Anda aman dari pantangan penyakit <strong>{{ penyakit|replace('_',' ')|title }}</strong> dan memenuhi preferensi <strong>{{ preferensi }}</strong> Anda.</p>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- TWO-COLUMN MAIN RESULTS -->
+  <div class="row">
+    
+    <!-- LEFT SIDE: AI Photo Analysis & Component Cards -->
+    <div class="col-lg-7 mb-4">
+      <div class="premium-results-card">
+        <div class="premium-results-header">
+          <i class="bi bi-camera-fill fs-5"></i>
+          <span>Analisis Foto Makanan & Pangan Lokal</span>
+        </div>
+        <div class="premium-results-body">
+          
+          <!-- Image and Crop overlays -->
+          <div class="row align-items-center mb-4">
+            <div class="col-md-5 text-center mb-3 mb-md-0">
+              <div class="position-relative border rounded-4 overflow-hidden shadow-sm zoomable-img-container" style="max-height: 200px; height: 180px; width: 100%;" onclick="openLightbox(this)">
+                <!-- Clean image -->
+                <img id="food-image-clean" src="{{ url_for('static', filename='uploads/' ~ foto_makanan) }}" class="w-100 h-100" style="object-fit: cover;" alt="Foto Asli Makanan"/>
+                
+                <!-- Bounding boxes annotated image -->
+                {% if foto_makanan_annotated %}
+                <img id="food-image-annotated" src="{{ url_for('static', filename='uploads/' ~ foto_makanan_annotated) }}" class="w-100 h-100 d-none" style="object-fit: cover;" alt="Bbox Makanan"/>
+                {% endif %}
+                <div class="zoom-icon-badge"><i class="bi bi-zoom-in"></i></div>
+              </div>
+              
+              {% if foto_makanan_annotated %}
+              <div class="mt-2 text-center">
+                <button type="button" class="toggle-bounding-btn" onclick="toggleBoundingBox(this)">
+                  <i class="bi bi-bounding-box-circles me-1"></i> Tampilkan Area Deteksi
+                </button>
+              </div>
+              {% endif %}
+            </div>
+            
+            <div class="col-md-7">
+              <span class="badge bg-success-subtle text-success p-1 mb-1">Deteksi Gemini AI</span>
+              <h5 class="fw-bold mb-2">{{ hasil_deteksi_makanan }}</h5>
+              
+              <div class="p-3 border bg-light rounded-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-muted fw-bold">Prediksi SPK (Random Forest)</span>
+                  <span class="badge bg-success">{{ rf_result.confidence_percentage }}% Conf</span>
+                </div>
+                <div class="small mb-1">Gizi Terpilih: <strong class="text-success">{{ kelas_rf }}</strong></div>
+                <div class="small">Kebutuhan Kalori Sarapan: <strong class="text-warning">{{ kalori_rf|round(1) }} kkal</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Component Cards Grid -->
+          <h6 class="fw-bold text-success mb-3"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Komponen Gizi Terdeteksi</h6>
+          <div class="row g-3 mb-4">
+            
+            <!-- Karbohidrat -->
+            {% set carb = components.get('karbohidrat', {}) %}
+            <div class="col-md-6">
+              {% if carb.nama %}
+              <div class="food-component-card detected border-start border-warning p-3">
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="fw-bold text-warning small"><i class="bi bi-bowl-hot me-1"></i>Karbohidrat</span>
+                  <span class="badge bg-warning-subtle text-warning-emphasis small" style="font-size: 0.65rem;">{{ carb.confidence }}% Acc</span>
+                </div>
+                <h6 class="fw-bold mb-1">{{ carb.nama }}</h6>
+                <div class="text-muted small">{{ carb.porsi|int }}g — {{ carb.kalori|round(0)|int }} kkal</div>
+                <div class="mt-2"><span class="badge bg-light text-dark">{{ carb.karbohidrat|round(1) }}g karbo</span></div>
+              </div>
+              {% else %}
+              <div class="food-component-card undetected">
+                <div class="text-center">
+                  <i class="bi bi-bowl-hot fs-4 d-block mb-1 opacity-50"></i>
+                  <span class="small">Karbohidrat Kosong</span>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Protein -->
+            {% set prot = components.get('protein', {}) %}
+            <div class="col-md-6">
+              {% if prot.nama %}
+              <div class="food-component-card detected border-start border-success p-3">
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="fw-bold text-success small"><i class="bi bi-egg-fried me-1"></i>Protein</span>
+                  <span class="badge bg-success-subtle text-success-emphasis small" style="font-size: 0.65rem;">{{ prot.confidence }}% Acc</span>
+                </div>
+                <h6 class="fw-bold mb-1">{{ prot.nama }}</h6>
+                <div class="text-muted small">{{ prot.porsi|int }}g — {{ prot.kalori|round(0)|int }} kkal</div>
+                <div class="mt-2">
+                  <span class="badge bg-light text-dark me-1">{{ prot.protein|round(1) }}g prot</span>
+                  <span class="badge bg-light text-dark">{{ prot.lemak|round(1) }}g lemak</span>
+                </div>
+              </div>
+              {% else %}
+              <div class="food-component-card undetected">
+                <div class="text-center">
+                  <i class="bi bi-egg-fried fs-4 d-block mb-1 opacity-50"></i>
+                  <span class="small">Protein Kosong</span>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Sayur -->
+            {% set veg = components.get('sayur', {}) %}
+            <div class="col-md-4">
+              {% if veg.nama %}
+              <div class="food-component-card detected border-start border-info p-3">
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="fw-bold text-info small"><i class="bi bi-leaf me-1"></i>Sayur (Serat)</span>
+                  <span class="badge bg-info-subtle text-info-emphasis small" style="font-size: 0.65rem;">{{ veg.confidence }}% Acc</span>
+                </div>
+                <h6 class="fw-bold mb-1">{{ veg.nama }}</h6>
+                <div class="text-muted small">{{ veg.porsi|int }}g</div>
+                <div class="mt-2"><span class="badge bg-light text-dark">{{ veg.serat|round(1) }}g serat</span></div>
+              </div>
+              {% else %}
+              <div class="food-component-card undetected">
+                <div class="text-center">
+                  <i class="bi bi-leaf fs-4 d-block mb-1 opacity-50"></i>
+                  <span class="small">Sayuran Kosong</span>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Buah -->
+            {% set fruit = components.get('buah', {}) %}
+            <div class="col-md-4">
+              {% if fruit.nama %}
+              <div class="food-component-card detected border-start p-3" style="border-left-color: #a855f7 !important;">
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="fw-bold small" style="color: #a855f7;"><i class="bi bi-apple me-1"></i>Buah-buahan</span>
+                  <span class="badge bg-purple-subtle text-purple-emphasis small" style="font-size: 0.65rem;">{{ fruit.confidence }}%</span>
+                </div>
+                <h6 class="fw-bold mb-1">{{ fruit.nama }}</h6>
+                <div class="text-muted small">{{ fruit.porsi|int }}g</div>
+                <div class="mt-2"><span class="badge bg-light text-dark">{{ fruit.serat|round(1) }}g serat</span></div>
+              </div>
+              {% else %}
+              <div class="food-component-card undetected">
+                <div class="text-center">
+                  <i class="bi bi-apple fs-4 d-block mb-1 opacity-50"></i>
+                  <span class="small">Buah Kosong</span>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Minuman -->
+            {% set drink = components.get('minuman', {}) %}
+            <div class="col-md-4">
+              {% if drink.nama %}
+              <div class="food-component-card detected border-start p-3" style="border-left-color: #f97316 !important;">
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="fw-bold small" style="color: #f97316;"><i class="bi bi-cup-straw me-1"></i>Minuman</span>
+                  <span class="badge bg-orange-subtle text-orange-emphasis small" style="font-size: 0.65rem;">{{ drink.confidence }}%</span>
+                </div>
+                <h6 class="fw-bold mb-1">{{ drink.nama }}</h6>
+                <div class="text-muted small">{{ drink.porsi|int }} ml — {{ drink.kalori|round(0)|int }} kkal</div>
+              </div>
+              {% else %}
+              <div class="food-component-card undetected">
+                <div class="text-center">
+                  <i class="bi bi-cup-straw fs-4 d-block mb-1 opacity-50"></i>
+                  <span class="small">Minuman Kosong</span>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+          </div>
+
+          <!-- Macro Indicators Grid -->
+          <h6 class="fw-bold text-success mb-3"><i class="bi bi-clipboard-data-fill me-2"></i>Evaluasi Status Makronutrisi Aktual</h6>
+          <div class="macro-grid">
+            
+            <div class="macro-badge-card border-{{ status_cal.color }} bg-{{ status_cal.color }} bg-opacity-10">
+              <span class="nutrient-label-text text-{{ status_cal.color }}">Kalori</span>
+              <span class="fw-bold text-{{ status_cal.color }} fs-5">{{ actual_nutrisi.kalori|round(0)|int }} / {{ macro_targets.calories|round(0)|int }}</span>
+              <span class="badge bg-{{ status_cal.color }} px-2" style="font-size: 0.65rem;">{{ status_cal.label }}</span>
+            </div>
+
+            <div class="macro-badge-card border-{{ status_prot.color }} bg-{{ status_prot.color }} bg-opacity-10">
+              <span class="nutrient-label-text text-{{ status_prot.color }}">Protein</span>
+              <span class="fw-bold text-{{ status_prot.color }} fs-5">{{ actual_nutrisi.protein|round(1) }} / {{ macro_targets.protein|round(0)|int }}g</span>
+              <span class="badge bg-{{ status_prot.color }} px-2" style="font-size: 0.65rem;">{{ status_prot.label }}</span>
+            </div>
+
+            <div class="macro-badge-card border-{{ status_carb.color }} bg-{{ status_carb.color }} bg-opacity-10">
+              <span class="nutrient-label-text text-{{ status_carb.color }}">Karbohidrat</span>
+              <span class="fw-bold text-{{ status_carb.color }} fs-5">{{ actual_nutrisi.karbohidrat|round(1) }} / {{ macro_targets.carbohydrate|round(0)|int }}g</span>
+              <span class="badge bg-{{ status_carb.color }} px-2" style="font-size: 0.65rem;">{{ status_carb.label }}</span>
+            </div>
+
+            <div class="macro-badge-card border-{{ status_fat.color }} bg-{{ status_fat.color }} bg-opacity-10">
+              <span class="nutrient-label-text text-{{ status_fat.color }}">Lemak</span>
+              <span class="fw-bold text-{{ status_fat.color }} fs-5">{{ actual_nutrisi.lemak|round(1) }} / {{ macro_targets.fat|round(0)|int }}g</span>
+              <span class="badge bg-{{ status_fat.color }} px-2" style="font-size: 0.65rem;">{{ status_fat.label }}</span>
+            </div>
+
+            <div class="macro-badge-card border-{{ status_fiber.color }} bg-{{ status_fiber.color }} bg-opacity-10">
+              <span class="nutrient-label-text text-{{ status_fiber.color }}">Serat</span>
+              <span class="fw-bold text-{{ status_fiber.color }} fs-5">{{ actual_nutrisi.serat|round(1) }}g</span>
+              <span class="badge bg-{{ status_fiber.color }} px-2" style="font-size: 0.65rem;">{{ status_fiber.label }}</span>
+            </div>
+
+            <div class="macro-badge-card border-{{ status_vit.color }} bg-{{ status_vit.color }} bg-opacity-10">
+              <span class="nutrient-label-text text-{{ status_vit.color }}">Vitamin</span>
+              <span class="fw-bold text-{{ status_vit.color }} fs-5">{{ "Cukup" if has_fruit else "Kurang" }}</span>
+              <span class="badge bg-{{ status_vit.color }} px-2" style="font-size: 0.65rem;">{{ status_vit.label }}</span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: BMI & Chatbot AI Gizi -->
+    <div class="col-lg-5 mb-4">
+      
+      <!-- BMI Card -->
+      <div class="premium-results-card">
+        <div class="premium-results-header">
+          <i class="bi bi-heart-pulse-fill fs-5"></i>
+          <span>Status Berat Badan (BMI)</span>
+        </div>
+        <div class="premium-results-body">
+          <div class="row align-items-center">
+            <div class="col-md-5 text-center mb-3 mb-md-0">
+              <div class="bmi-display-box">
+                <span class="display-5 fw-bold text-{{ bmi_color }}">{{ bmi }}</span>
+                <span class="badge bg-{{ bmi_color }} px-3 py-1.5 mt-2" style="font-weight: 700;">{{ bmi_status }}</span>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <h6 class="fw-bold mb-2 small text-muted">BMI Standar (WHO):</h6>
+              <ul class="list-unstyled small mb-0 d-flex flex-column gap-1">
+                <li><span class="badge bg-warning text-dark me-2" style="width: 75px;">&lt; 18.5</span> Kurus (Underweight)</li>
+                <li><span class="badge bg-success me-2" style="width: 75px;">18.5-24.9</span> Normal</li>
+                <li><span class="badge bg-warning text-dark me-2" style="width: 75px;">25.0-29.9</span> Gemuk (Overweight)</li>
+                <li><span class="badge bg-danger me-2" style="width: 75px;">&ge; 30.0</span> Obesitas</li>
+              </ul>
+            </div>
+          </div>
+          <hr class="my-3 opacity-20"/>
+          <div class="small text-muted mb-0">
+            <i class="bi bi-info-circle-fill text-{{ bmi_color }} me-1"></i>
+            Berat <strong>{{ user_data.berat_badan }} kg</strong>, tinggi <strong>{{ user_data.tinggi_badan }} cm</strong>. Indikator BMI Anda berada di kategori <strong>{{ bmi_status }}</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Chatbot AI Gizi Card -->
+      <div class="premium-results-card">
+        <div class="premium-results-header">
+          <i class="bi bi-robot fs-5"></i>
+          <span>Konsultasi Nutrisi Ahli Gizi AI</span>
+        </div>
+        <div class="premium-results-body bg-light p-3">
+          
+          <!-- Results Chat Box -->
+          <div class="results-chat-container mb-3" id="chat-box">
+            <div class="results-chat-bubble bot">
+              Halo {{ user_data.nama }}! Saya mendeteksi menu sarapan Anda adalah <strong>{{ hasil_deteksi_makanan }}</strong>.
+              <br><br>
+              Total kalori dari porsi ini adalah <strong>{{ actual_nutrisi.kalori }} kkal</strong> (Target kalori Anda: {{ kalori_rf|round(0)|int }} kkal).
+              <br><br>
+              Apakah ada yang ingin ditanyakan seputar porsi makan Anda atau gizi sarapan pagi ini? 😊
+            </div>
+          </div>
+
+          <!-- Suggestions Chips -->
+          <div class="d-flex flex-wrap gap-1.5 mb-3">
+            <button class="chat-suggestion-btn btn" onclick="sendSuggestion('Apakah piring makanan {{ hasil_deteksi_makanan }} ini sudah seimbang?')">
+              Apakah seimbang?
+            </button>
+            <button class="chat-suggestion-btn btn" onclick="sendSuggestion('Beri saran pengurangan kalori untuk menu {{ hasil_deteksi_makanan }}.')">
+              Kurangi Kalori
+            </button>
+            <button class="chat-suggestion-btn btn" onclick="sendSuggestion('Bagaimana kandungan serat dari menu piring saya?')">
+              Kandungan Serat
+            </button>
+          </div>
+
+          <!-- Form Input -->
+          <form id="chat-form" onsubmit="submitChat(event)">
+            <div class="input-group">
+              <input type="text" id="chat-input" class="form-control rounded-start-3" placeholder="Tulis pertanyaan gizi Anda..." autocomplete="off" required/>
+              <button type="submit" class="btn btn-success px-3" id="btn-send">
+                <i class="bi bi-send-fill"></i>
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOP 5 ALTERNATIVE RECOMMENDATIONS FIGMA -->
+  <div class="premium-results-card">
+    <div class="premium-results-header bg-dark">
+      <i class="bi bi-trophy-fill fs-5 text-warning"></i>
+      <span>Menu Alternatif Sarapan Sehat (Top 5 Rekomendasi AHP-TOPSIS-Bayes)</span>
+    </div>
+    <div class="premium-results-body">
+      <p class="text-muted small mb-4">
+        Berdasarkan program gizi **{{ kelas_rf }}** Anda, berikut adalah kombinasi alternatif menu sarapan terbaik dari database pangan lokal yang telah dianalisis menggunakan metode gabungan **AHP + TOPSIS** dan dievaluasi dengan matriks **Bayes**:
+      </p>
+
+      {% for item in top5 %}
+      <div class="card mb-3 border border-1 border-light shadow-sm bg-light">
+        <div class="card-body p-3">
+          
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-success rounded-pill px-2.5 py-1.5" style="font-size: 0.85rem;">Rangking #{{ item.ranking_final }}</span>
+              {% if item.risk_level == 'Rendah' %}
+                <span class="badge bg-success-subtle text-success border border-success-subtle">🟢 Risiko {{ item.risk_level }}</span>
+              {% elif item.risk_level == 'Sedang' %}
+                <span class="badge bg-warning-subtle text-warning border border-warning-subtle">🟡 Risiko {{ item.risk_level }}</span>
+              {% else %}
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle">🔴 Risiko {{ item.risk_level }}</span>
+              {% endif %}
+            </div>
+            
+            <div class="text-end">
+              <small class="text-muted d-block">Skor SAW: {{ item.skor_saw }}</small>
+              <strong class="text-success fs-6">Skor Akhir SPK: {{ item.skor_final }}</strong>
+            </div>
+          </div>
+
+          <!-- Food items columns -->
+          <div class="row g-2">
+            <div class="col-6 col-md-2 text-center p-2 rounded bg-warning bg-opacity-10 border border-warning border-opacity-25">
+              <small class="text-muted d-block" style="font-size: 0.65rem; font-weight: 700;">🍚 NASI</small>
+              <span class="fw-bold text-warning-emphasis small" style="font-size:0.8rem;">{{ item.nasi }}</span>
+            </div>
+            <div class="col-6 col-md-2 text-center p-2 rounded bg-success bg-opacity-10 border border-success border-opacity-25">
+              <small class="text-muted d-block" style="font-size: 0.65rem; font-weight: 700;">🍳 LAUK</small>
+              <span class="fw-bold text-success-emphasis small" style="font-size:0.8rem;">{{ item.lauk }}</span>
+            </div>
+            <div class="col-6 col-md-2 text-center p-2 rounded bg-info bg-opacity-10 border border-info border-opacity-25">
+              <small class="text-muted d-block" style="font-size: 0.65rem; font-weight: 700;">🥦 SAYUR</small>
+              <span class="fw-bold text-info-emphasis small" style="font-size:0.8rem;">{{ item.sayur }}</span>
+            </div>
+            <div class="col-6 col-md-2 text-center p-2 rounded bg-purple bg-opacity-10 border border-purple border-opacity-25" style="background-color: rgba(168, 85, 247, 0.08); border-color: rgba(168, 85, 247, 0.25);">
+              <small class="text-muted d-block" style="font-size: 0.65rem; font-weight: 700; color: #a855f7;">🍎 BUAH</small>
+              <span class="fw-bold small" style="font-size:0.8rem; color: #7e22ce;">{{ item.buah }}</span>
+            </div>
+            <div class="col-12 col-md-4 text-center p-2 rounded bg-primary bg-opacity-10 border border-primary border-opacity-25">
+              <small class="text-muted d-block" style="font-size: 0.65rem; font-weight: 700;">🥤 MINUMAN</small>
+              <span class="fw-bold text-primary-emphasis small" style="font-size:0.8rem;">{{ item.minuman }}</span>
+            </div>
+          </div>
+
+          <!-- Nutritional detail table -->
+          <div class="row mt-3 g-1 text-center">
+            {% for crit, val in item.nutrisi.items() %}
+            <div class="col">
+              <div class="p-1 rounded-3 bg-white border border-light shadow-sm">
+                <div class="text-muted" style="font-size:.6rem; font-weight: 700; text-transform: uppercase;">{{ crit }}</div>
+                <div class="fw-bold text-success small" style="font-size:0.75rem;">{{ val|round(1) }}</div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- Action collapse triggers -->
+          <div class="mt-3">
+            <button class="btn btn-sm btn-outline-success rounded-pill" data-bs-toggle="collapse" data-bs-target="#explain-{{ loop.index }}">
+              <i class="bi bi-lightbulb me-1"></i>Mengapa menu direkomendasikan?
+            </button>
+            <button class="btn btn-sm btn-outline-secondary rounded-pill ms-1" data-bs-toggle="collapse" data-bs-target="#detail-{{ loop.index }}">
+              <i class="bi bi-info-circle me-1"></i>Detail Bayes
+            </button>
+
+            <!-- Collapsible explanation -->
+            <div id="explain-{{ loop.index }}" class="collapse mt-2">
+              <div class="explanation-collapse-box">
+                <h6 class="text-success fw-bold small"><i class="bi bi-check-circle-fill me-1"></i>Alasan Rekomendasi Menu #{{ item.ranking_final }}</h6>
+                <ul class="mb-0 small text-success-emphasis">
+                  <li>Memenuhi target gizi kelas program <strong>{{ kelas_rf }}</strong> Anda secara optimal.</li>
+                  <li>Skor utilitas TOPSIS: <strong>{{ item.skor_saw }}</strong> (bobot AHP × kecocokan gizi).</li>
+                  <li>Koreksi Bayes: <strong>+{{ item.bonuses }} bonus</strong> (kepatuhan kriteria), dan **-{{ item.violations }} penalti** (pelanggaran threshold).</li>
+                  <li>Total kombinasi kalori: <strong>{{ item.nutrisi.kalori|round(0)|int }} kkal</strong> dengan protein <strong>{{ item.nutrisi.protein|round(1) }}g</strong> dan serat <strong>{{ item.nutrisi.serat|round(1) }}g</strong>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Collapsible Bayes Table -->
+            <div id="detail-{{ loop.index }}" class="collapse mt-2">
+              <table class="table table-xs table-bordered bg-white mb-0 small">
+                <thead class="table-light">
+                  <tr><th>Kriteria</th><th>Nilai</th><th>Batas Kriteria</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  {% for d in item.details %}
+                  <tr>
+                    <td class="text-capitalize small fw-bold">{{ d.kriteria }}</td>
+                    <td>{{ d.nilai|round(2) }}</td>
+                    <td>{{ d.batas }}</td>
+                    <td>
+                      {% if d.status == 'BONUS' %}
+                        <span class="badge bg-success">✅ Terpenuhi</span>
+                      {% else %}
+                        <span class="badge bg-danger">⚠️ Melanggar</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              <div class="mt-1.5 small text-muted text-end">
+                Total Terpenuhi: +{{ item.bonuses }} × 0.05 | Melanggar: -{{ item.violations }} × 0.08
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- BOTTOM ACTION LINK BAR -->
+  <div class="bottom-actions-row">
+    <a href="{{ url_for('form_menu') }}" class="btn btn-outline-success btn-action-premium">
+      <i class="bi bi-arrow-left"></i> Ganti Menu / Foto
+    </a>
+    <a href="{{ url_for('histori') }}" class="btn btn-outline-primary btn-action-premium">
+      <i class="bi bi-clock-history"></i> Riwayat Konsultasi
+    </a>
+    <a href="{{ url_for('reset') }}" class="btn btn-success btn-action-premium px-5 shadow-sm">
+      <i class="bi bi-arrow-clockwise"></i> Mulai Ulang
+    </a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const chatBox = document.getElementById('chat-box');
+  const chatInput = document.getElementById('chat-input');
+  const btnSend = document.getElementById('btn-send');
+  let history = []; 
+
+  function scrollToBottom() {
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function appendMessage(text, isUser) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('results-chat-bubble');
+    msgDiv.classList.add(isUser ? 'user' : 'bot');
+    msgDiv.innerText = text;
+    chatBox.appendChild(msgDiv);
+    scrollToBottom();
+  }
+
+  function sendSuggestion(text) {
+    chatInput.value = text;
+    chatInput.focus();
+  }
+
+  function submitChat(event) {
+    event.preventDefault();
+    const query = chatInput.value.trim();
+    if (!query) return;
+
+    appendMessage(query, true);
+    chatInput.value = '';
+
+    chatInput.disabled = true;
+    btnSend.disabled = true;
+
+    // Loading indicator
+    const typingDiv = document.createElement('div');
+    typingDiv.classList.add('results-chat-bubble', 'bot');
+    typingDiv.innerHTML = '<span class="spinner-grow spinner-grow-sm text-success" role="status"></span> Berpikir...';
+    chatBox.appendChild(typingDiv);
+    scrollToBottom();
+
+    // Call API
+    fetch('/api/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: query,
+        history: history
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      typingDiv.remove();
+      
+      if (data.error) {
+        appendMessage('Maaf, terjadi kesalahan: ' + data.error, false);
+      } else {
+        appendMessage(data.reply, false);
+        history.push({ user: query, bot: data.reply });
+        if (history.length > 5) {
+          history.shift();
+        }
+      }
+    })
+    .catch(err => {
+      typingDiv.remove();
+      appendMessage('Koneksi terputus. Silakan coba lagi.', false);
+      console.error(err);
+    })
+    .finally(() => {
+      chatInput.disabled = false;
+      btnSend.disabled = false;
+      chatInput.focus();
+    });
+  }
+
+  scrollToBottom();
+
+  function toggleBoundingBox(btn) {
+    const cleanImg = document.getElementById('food-image-clean');
+    const annotatedImg = document.getElementById('food-image-annotated');
+    
+    if (cleanImg.classList.contains('d-none')) {
+      cleanImg.classList.remove('d-none');
+      annotatedImg.classList.add('d-none');
+      btn.innerHTML = '<i class="bi bi-bounding-box-circles me-1"></i> Tampilkan Area Deteksi';
+    } else {
+      cleanImg.classList.add('d-none');
+      annotatedImg.classList.remove('d-none');
+      btn.innerHTML = '<i class="bi bi-image me-1"></i> Tampilkan Foto Asli';
+    }
+  }
+
+  function openLightbox(container) {
+    const activeImg = container.querySelector('img:not(.d-none)');
+    if (!activeImg) return;
+    
+    let overlay = document.getElementById('global-lightbox');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'global-lightbox';
+      overlay.className = 'lightbox-overlay';
+      overlay.onclick = function() {
+        overlay.classList.remove('show');
+        setTimeout(() => overlay.style.display = 'none', 300);
+      };
+      
+      const closeBtn = document.createElement('button');
+      closeBtn.className = 'lightbox-close-btn';
+      closeBtn.innerHTML = '<i class="bi bi-x-lg"></i>';
+      overlay.appendChild(closeBtn);
+      
+      const img = document.createElement('img');
+      img.className = 'lightbox-img';
+      overlay.appendChild(img);
+      
+      document.body.appendChild(overlay);
+    }
+    
+    const lightboxImg = overlay.querySelector('.lightbox-img');
+    lightboxImg.src = activeImg.src;
+    
+    overlay.style.display = 'flex';
+    overlay.offsetHeight; // Force reflow
+    overlay.classList.add('show');
+  }
+</script>
+{% endblock %}

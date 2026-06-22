@@ -1,0 +1,428 @@
+{% extends "base.html" %}
+{% block title %}Dataset Analytics — SPK Sarapan Sehat{% endblock %}
+
+{% block extra_head %}
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  .card-stat {
+    border-radius: 12px;
+    border: none;
+    transition: transform 0.2s;
+  }
+  .card-stat:hover {
+    transform: translateY(-3px);
+  }
+  .chart-container {
+    position: relative;
+    margin: auto;
+    height: 300px;
+    width: 100%;
+  }
+  .nav-tabs .nav-link {
+    font-weight: 600;
+    color: #495057;
+    border-radius: 8px 8px 0 0;
+  }
+  .nav-tabs .nav-link.active {
+    color: var(--primary) !important;
+    border-bottom: 3px solid var(--primary) !important;
+  }
+  .table-container {
+    max-height: 500px;
+    overflow-y: auto;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h2 class="fw-bold mb-0">
+      <i class="bi bi-bar-chart-line-fill me-2 text-success"></i>Dataset Analytics
+    </h2>
+    <small class="text-muted">Visualisasi statistik, analisis sebaran gizi, dan manajemen berkas data lokal</small>
+  </div>
+  <a href="{{ url_for('admin') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Kembali ke Admin Panel
+  </a>
+</div>
+
+<!-- Key Dataset Summaries -->
+<div class="row g-3 mb-4">
+  <!-- Total Gambar Makanan -->
+  <div class="col-md-3">
+    <div class="card h-100 card-stat bg-success text-white shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-white-50 text-uppercase small fw-bold">Gambar Makanan Lokal</h6>
+            <h2 class="fw-bold mb-0">{{ summary.total_images }}</h2>
+            <small class="text-white-50">Terbagi dalam {{ summary.categories_count }} kategori</small>
+          </div>
+          <div class="fs-1 opacity-50"><i class="bi bi-images"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Total Baris nutrition.csv -->
+  <div class="col-md-3">
+    <div class="card h-100 card-stat bg-primary text-white shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-white-50 text-uppercase small fw-bold">Data nutrition.csv</h6>
+            <h2 class="fw-bold mb-0">{{ summary.nutrition_rows }}</h2>
+            <small class="text-white-50">Kandungan gizi dasar</small>
+          </div>
+          <div class="fs-1 opacity-50"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Total Baris nutrisi_tkpi.csv -->
+  <div class="col-md-3">
+    <div class="card h-100 card-stat bg-warning text-dark shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-dark-50 text-uppercase small fw-bold">Data nutrisi_tkpi.csv</h6>
+            <h2 class="fw-bold mb-0">{{ summary.tkpi_rows }}</h2>
+            <small class="text-dark-50">Tabel Komposisi Pangan ID</small>
+          </div>
+          <div class="fs-1 opacity-50"><i class="bi bi-database"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Rata-rata Satiety Score -->
+  <div class="col-md-3">
+    <div class="card h-100 card-stat bg-info text-white shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-white-50 text-uppercase small fw-bold">Rerata Satiety Index</h6>
+            <h2 class="fw-bold mb-0">{{ tkpi_stats.avg_satiety }}%</h2>
+            <small class="text-white-50">Skor kenyang pangan lokal</small>
+          </div>
+          <div class="fs-1 opacity-50"><i class="bi bi-emoji-smile"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs Navigation -->
+<ul class="nav nav-tabs mb-4" id="analyticsTabs" role="tablist">
+  <li class="nav-item">
+    <button class="nav-link active" id="visual-tab" data-bs-toggle="tab" data-bs-target="#visual" type="button" role="tab">
+      <i class="bi bi-graph-up me-1"></i>Visualisasi Grafik
+    </button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" id="nut-tab" data-bs-toggle="tab" data-bs-target="#nut" type="button" role="tab">
+      <i class="bi bi-search me-1"></i>Explorer nutrition.csv
+    </button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" id="tkpi-tab" data-bs-toggle="tab" data-bs-target="#tkpi" type="button" role="tab">
+      <i class="bi bi-search me-1"></i>Explorer tkpi.csv
+    </button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" id="import-tab" data-bs-toggle="tab" data-bs-target="#import" type="button" role="tab">
+      <i class="bi bi-upload me-1"></i>Import Dataset
+    </button>
+  </li>
+</ul>
+
+<!-- Tabs Content -->
+<div class="tab-content card p-4 shadow-sm" id="analyticsTabsContent">
+  
+  <!-- TAB 1: VISUALISASI GRAFIK -->
+  <div class="tab-pane fade show active" id="visual" role="tabpanel">
+    <div class="row g-4">
+      <!-- Sebaran Gambar Per Kategori -->
+      <div class="col-lg-6">
+        <div class="card border p-3">
+          <h5 class="fw-bold mb-3"><i class="bi bi-image me-2 text-success"></i>Dataset Citra Makanan Indonesia (Original)</h5>
+          <div class="chart-container">
+            <canvas id="imageChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <!-- Rata-rata Kandungan Nutrisi nutrition.csv -->
+      <div class="col-lg-6">
+        <div class="card border p-3">
+          <h5 class="fw-bold mb-3"><i class="bi bi-egg-fried me-2 text-primary"></i>Rerata Makronutrisi Pangan (nutrition.csv)</h5>
+          <div class="chart-container">
+            <canvas id="nutritionRadarChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <!-- Sebaran Kelompok Pangan di TKPI -->
+      <div class="col-lg-12">
+        <div class="card border p-3">
+          <h5 class="fw-bold mb-3"><i class="bi bi-tag me-2 text-warning"></i>Sebaran Kelompok Bahan Pangan (nutrisi_tkpi.csv)</h5>
+          <div class="chart-container" style="height: 320px;">
+            <canvas id="tkpiGroupChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: EXPLORER NUTRITION.CSV -->
+  <div class="tab-pane fade" id="nut" role="tabpanel">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h5 class="fw-bold mb-0">Eksplorasi Data nutrition.csv (100 Baris Pertama)</h5>
+      <input type="text" id="searchNutrition" class="form-control form-control-sm w-25" placeholder="Cari makanan..." onkeyup="filterTable('searchNutrition', 'tableNutrition')"/>
+    </div>
+    <div class="table-container border rounded">
+      <table class="table table-hover table-striped mb-0 align-middle" id="tableNutrition">
+        <thead class="table-light sticky-top">
+          <tr>
+            <th>ID</th>
+            <th>Nama Makanan</th>
+            <th>Kalori (kkal)</th>
+            <th>Protein (g)</th>
+            <th>Lemak (g)</th>
+            <th>Karbohidrat (g)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in previews.nutrition %}
+          <tr>
+            <td>{{ r.id }}</td>
+            <td class="fw-bold">{{ r.name }}</td>
+            <td>{{ r.calories }}</td>
+            <td>{{ r.proteins }}</td>
+            <td>{{ r.fat }}</td>
+            <td>{{ r.carbohydrate }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: EXPLORER TKPI.CSV -->
+  <div class="tab-pane fade" id="tkpi" role="tabpanel">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h5 class="fw-bold mb-0">Eksplorasi Data nutrisi_tkpi.csv (100 Baris Pertama)</h5>
+      <input type="text" id="searchTkpi" class="form-control form-control-sm w-25" placeholder="Cari bahan..." onkeyup="filterTable('searchTkpi', 'tableTkpi')"/>
+    </div>
+    <div class="table-container border rounded">
+      <table class="table table-hover table-striped mb-0 align-middle" id="tableTkpi">
+        <thead class="table-light sticky-top">
+          <tr>
+            <th>Kode</th>
+            <th>Nama Pangan</th>
+            <th>Kelompok</th>
+            <th>Kategori</th>
+            <th>Kalori/100g</th>
+            <th>Protein/100g</th>
+            <th>Kadar Air (%)</th>
+            <th>Satiety Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in previews.tkpi %}
+          <tr>
+            <td>{{ r.kode }}</td>
+            <td class="fw-bold">{{ r.nama_pangan }}</td>
+            <td>{{ r.kelompok }}</td>
+            <td>{{ r.kategori }}</td>
+            <td>{{ r.calories_per_100 }}</td>
+            <td>{{ r.protein_g_per_100 }}</td>
+            <td>{{ r.water_content_percent }}</td>
+            <td>{{ r.satiety_score }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: IMPORT DATASET CSV -->
+  <div class="tab-pane fade" id="import" role="tabpanel">
+    <h5 class="fw-bold mb-4">Unggah / Perbarui Dataset Lokal</h5>
+    
+    <div class="row g-4">
+      <!-- Import nutrition.csv -->
+      <div class="col-md-6">
+        <div class="card border h-100">
+          <div class="card-header bg-primary text-white py-2">
+            <span class="fw-bold">Update nutrition.csv</span>
+          </div>
+          <div class="card-body">
+            <p class="small text-muted">Format kolom harus sesuai: <code>id,calories,proteins,fat,carbohydrate,name,image</code></p>
+            <form action="{{ url_for('admin_import_csv', file_type='nutrition') }}" method="POST" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="file_nutrition" class="form-label small fw-bold">Pilih Berkas CSV</label>
+                <input class="form-control form-control-sm" type="file" id="file_nutrition" name="file_csv" accept=".csv" required/>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm w-100">
+                <i class="bi bi-cloud-upload me-1"></i>Unggah & Perbarui
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Import nutrisi_tkpi.csv -->
+      <div class="col-md-6">
+        <div class="card border h-100">
+          <div class="card-header bg-warning text-dark py-2">
+            <span class="fw-bold">Update nutrisi_tkpi.csv</span>
+          </div>
+          <div class="card-body">
+            <p class="small text-muted">Format kolom harus sesuai: <code>kode,nama_pangan,kelompok,kategori,tipe,asal,protein_g_per_100,water_content_percent,calories_per_100,satiety_score,keterangan</code></p>
+            <form action="{{ url_for('admin_import_csv', file_type='tkpi') }}" method="POST" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="file_tkpi" class="form-label small fw-bold">Pilih Berkas CSV</label>
+                <input class="form-control form-control-sm" type="file" id="file_tkpi" name="file_csv" accept=".csv" required/>
+              </div>
+              <button type="submit" class="btn btn-warning btn-sm w-100">
+                <i class="bi bi-cloud-upload me-1"></i>Unggah & Perbarui
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // 1. Chart Gambar Makanan Indonesia (Horizontal Bar Chart)
+  const imageLabels = {{ image_stats.keys()|list|tojson }};
+  const imageData = {{ image_stats.values()|list|tojson }};
+  
+  new Chart(document.getElementById('imageChart'), {
+    type: 'bar',
+    data: {
+      labels: imageLabels,
+      datasets: [{
+        label: 'Jumlah Gambar',
+        data: imageData,
+        backgroundColor: '#66BB6A',
+        borderColor: '#2E7D32',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+
+  // 2. Chart Makronutrisi nutrition.csv (Radar Chart)
+  const nutStats = {{ nutrition_dist|tojson }};
+  new Chart(document.getElementById('nutritionRadarChart'), {
+    type: 'radar',
+    data: {
+      labels: ['Kalori (kkal/10)', 'Protein (g)', 'Lemak (g)', 'Karbohidrat (g)'],
+      datasets: [{
+        label: 'Nilai Rata-rata',
+        data: [
+          nutStats.avg_calories / 10,  // Skala agar masuk radar
+          nutStats.avg_proteins,
+          nutStats.avg_fat,
+          nutStats.avg_carbohydrate
+        ],
+        backgroundColor: 'rgba(33, 150, 243, 0.2)',
+        borderColor: 'rgba(33, 150, 243, 1)',
+        borderWidth: 2,
+        pointBackgroundColor: 'rgba(33, 150, 243, 1)'
+      }, {
+        label: 'Nilai Maksimum (Bagi 10)',
+        data: [
+          nutStats.max_calories / 100,
+          nutStats.max_proteins / 10,
+          nutStats.max_fat / 10,
+          nutStats.max_carbohydrate / 10
+        ],
+        backgroundColor: 'rgba(233, 30, 99, 0.1)',
+        borderColor: 'rgba(233, 30, 99, 0.5)',
+        borderWidth: 1,
+        pointBackgroundColor: 'rgba(233, 30, 99, 0.5)'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          angleLines: { display: true },
+          suggestedMin: 0
+        }
+      }
+    }
+  });
+
+  // 3. Chart Sebaran Kelompok Pangan TKPI (Doughnut Chart)
+  const tkpiLabels = {{ tkpi_stats.groups.keys()|list|tojson }};
+  const tkpiData = {{ tkpi_stats.groups.values()|list|tojson }};
+  
+  new Chart(document.getElementById('tkpiGroupChart'), {
+    type: 'bar',
+    data: {
+      labels: tkpiLabels,
+      datasets: [{
+        label: 'Jumlah Produk Pangan',
+        data: tkpiData,
+        backgroundColor: [
+          '#FF8F00', '#FFB74D', '#EF5350', '#EC407A', '#66BB6A', 
+          '#26A69A', '#42A5F5', '#AB47BC', '#78909C', '#2E7D32'
+        ]
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+        x: { ticks: { autoSkip: false, maxRotation: 45, minRotation: 45 } }
+      }
+    }
+  });
+
+  // JS search helper function
+  function filterTable(inputId, tableId) {
+    const input = document.getElementById(inputId);
+    const filter = input.value.toLowerCase();
+    const table = document.getElementById(tableId);
+    const tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+      let match = false;
+      const tds = tr[i].getElementsByTagName("td");
+      for (let j = 0; j < tds.length; j++) {
+        if (tds[j]) {
+          const txtValue = tds[j].textContent || tds[j].innerText;
+          if (txtValue.toLowerCase().indexOf(filter) > -1) {
+            match = true;
+            break;
+          }
+        }
+      }
+      tr[i].style.display = match ? "" : "none";
+    }
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block title %}Login Admin — SPK Sarapan Sehat{% endblock %}
+
+{% block extra_head %}
+<style>
+  :root {
+    --primary: #2e7d32;
+    --secondary: #4caf50;
+    --bg-light: #fafdf6;
+    --card-shadow: 0 10px 30px rgba(46, 125, 50, 0.05);
+    --border-soft: #e2e8f0;
+  }
+
+  body {
+    background: linear-gradient(135deg, #f1f8e9 0%, #fafdf6 100%);
+  }
+
+  .login-card-container {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .login-card {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    transition: transform 0.3s ease;
+  }
+
+  .login-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .login-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 20px;
+    background: #e8f5e9;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 12px;
+  }
+
+  .form-control-premium {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #334155;
+    transition: all 0.25s ease;
+    background-color: #fafdf6;
+  }
+
+  .form-control-premium:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+    background-color: #ffffff;
+  }
+
+  .btn-submit-premium {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+    transition: all 0.25s ease;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .btn-submit-premium:hover {
+    background: #1b5e20;
+    box-shadow: 0 6px 16px rgba(46, 125, 50, 0.3);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="login-card-container">
+    <div class="login-card">
+      
+      <div class="login-header">
+        <div class="login-icon-box">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+        <h4 class="fw-bold text-success mb-1">Login Admin</h4>
+        <p class="text-muted small">Manajemen data menu & histori keputusan</p>
+      </div>
+
+      <!-- Flash messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ 'danger' if category == 'error' or category == 'danger' else category }} alert-dismissible fade show rounded-4 py-2.5 px-3 small mb-3" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="padding: 1rem 1rem;"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form action="{{ url_for('admin_login') }}" method="POST">
+        <div class="mb-3">
+          <label for="username" class="form-label text-success fw-bold small">Username</label>
+          <input type="text" name="username" id="username" class="form-control form-control-premium" placeholder="Masukkan username admin" autocomplete="off" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label text-success fw-bold small">Password</label>
+          <input type="password" name="password" id="password" class="form-control form-control-premium" placeholder="Masukkan password admin" required>
+        </div>
+
+        <button type="submit" class="btn btn-submit-premium">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Masuk Panel Admin
+        </button>
+      </form>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,757 @@
+kode,nama_pangan,kelompok,kategori,tipe,asal,protein_g_per_100,water_content_percent,calories_per_100,satiety_score,keterangan
+AP001,Nasi,Serealia,Serealia,Olahan (Processed),Kategori,10.0,56.7,150.0,94.3,Database Makanan
+AP002,Nasi tim,Serealia,Serealia,Olahan (Processed),Kategori,10.0,71.0,150.0,92.9,Database Makanan
+AP003,Tapai beras,Serealia,Serealia,Olahan (Processed),Kategori,10.0,75.5,150.0,92.4,Nasi yang difermentasi 2-3 hari dengan ragi dibungkus daun pisang
+AP004,"Tepung beras, mentah",Serealia,Serealia,Olahan (Processed),Kategori,10.0,12.0,150.0,98.8,Database Makanan
+AP005,Nasi beras merah,Serealia,Serealia,Olahan (Processed),Kategori,10.0,64.0,150.0,93.6,Database Makanan
+AP006,"Bihun, mentah",Serealia,Serealia,Olahan (Processed),Kategori,10.0,12.9,150.0,98.7,Database Makanan
+AP007,Bihun goreng instan,Serealia,Serealia,Olahan (Processed),Kategori,10.0,9.0,150.0,99.1,Database Makanan
+AP008,"Bihun Jagung, mentah",Serealia,Serealia,Olahan (Processed),Jawa Barat,10.0,11.3,150.0,98.9,"Bihun, produk setengah jadi berbahan dasar tepung jagung"
+AP009,Nasi jagung,Serealia,Serealia,Olahan (Processed),Jawa Tengah,10.0,11.0,150.0,98.9,Nasi yang berasal dari beras berbahan dasar jagung pipil
+AP010,"Jagung muda, rebus",Serealia,Serealia,Olahan (Processed),Kategori,10.0,53.2,150.0,94.7,Database Makanan
+AP011,"Jagung kuning, tepung",Serealia,Serealia,Olahan (Processed),Kategori,10.0,12.0,150.0,98.8,Database Makanan
+AP012,"Jagung kuning pipil, rebus",Serealia,Serealia,Olahan (Processed),Kategori,10.0,63.7,150.0,93.6,Database Makanan
+AP013,Tepung jagung putih,Serealia,Serealia,Olahan (Processed),Kategori,10.0,12.0,150.0,98.8,Database Makanan
+AP014,Ketupat ketan,Serealia,Serealia,Olahan (Processed),Kategori,10.0,52.0,150.0,94.8,Database Makanan
+AP015,"Ketan hitam, matang",Serealia,Serealia,Olahan (Processed),Kategori,10.0,56.9,150.0,94.3,Database Makanan
+AP016,Tapai ketan hitam,Serealia,Serealia,Olahan (Processed),Kategori,10.0,50.2,150.0,95.0,Ketan hitam matang yang difermentasi 2-3 hari dengan ragi dibungkus daun pisang
+AP017,"Ketan putih, matang",Serealia,Serealia,Olahan (Processed),Kategori,10.0,60.7,150.0,93.9,Database Makanan
+AP018,Tapai ketan putih,Serealia,Serealia,Olahan (Processed),Kategori,10.0,58.9,150.0,94.1,Ketan putih matang  yang difermentasi 2-3 hari dengan ragi dibungkus daun pisang
+AP019,"Maizena, tepung",Serealia,Serealia,Olahan (Processed),Kategori,10.0,14.0,150.0,98.6,Database Makanan
+AP020,"Makaroni, mentah",Serealia,Serealia,Olahan (Processed),Kategori,10.0,11.7,150.0,98.8,Database Makanan
+AP021,Mi basah,Serealia,Serealia,Olahan (Processed),Kategori,10.0,80.0,150.0,92.0,Database Makanan
+AP022,Mi kering,Serealia,Serealia,Olahan (Processed),Kategori,10.0,10.6,150.0,98.9,Database Makanan
+AP023,Misoa,Serealia,Serealia,Olahan (Processed),Kategori,10.0,10.0,150.0,99.0,"Seperti mie, bentuk pipih"
+AP024,Roti putih,Serealia,Serealia,Olahan (Processed),Kategori,10.0,40.0,150.0,96.0,Database Makanan
+AP025,Tepung terigu,Serealia,Serealia,Olahan (Processed),Kategori,10.0,11.8,150.0,98.8,Database Makanan
+AP026,Amparan tatak,Serealia,Serealia,Olahan (Processed),Kalimantan Selatan,10.0,58.4,150.0,94.2,"Seperti kue talam. Berbahan dasar tepung beras, santan, dan pisang"
+AP027,"Apang kukus, kue",Serealia,Serealia,Olahan (Processed),Kategori,10.0,49.5,150.0,95.0,"Seperti kue mangkok. Berbahan dasar tepung beras, santan dan gula merah yang diolah dengan cara di kukus"
+AP028,"Apem, kue",Serealia,Serealia,Olahan (Processed),Kategori,10.0,63.1,150.0,93.7,"Seperti kue mangkok. Berbahan dasar tepung beras, santan dan gula merah yang diolah dengan cara di kukus"
+AP029,Biskuit,Serealia,Serealia,Olahan (Processed),Kategori,10.0,2.2,150.0,99.8,Database Makanan
+AP030,"Bakpia, kue",Serealia,Serealia,Olahan (Processed),Kategori,10.0,38.9,150.0,96.1,Database Makanan
+AP031,Bakwan,Serealia,Serealia,Olahan (Processed),Kategori,10.0,40.5,150.0,96.0,Di Jawa Barat disebut bala-bala; di Jawa Timur disebut ote-ote. Berbahan dasar campuran tepung terigu dan sayuran yang diolah dengan cara di goreng
+AP032,Bantal,Serealia,Serealia,Olahan (Processed),NTB,10.0,52.3,150.0,94.8,Jajanan dari ketan dan kacang tolo dibungkus daun kelapa diolah dengan cara dikukus. (Lontong ketan dan kacang)
+AP033,Baruasa,Serealia,Serealia,Olahan (Processed),Makassar,10.0,5.3,150.0,99.5,"Kue kering berbahan dasar tepung beras, gula pasir, telur, kelapa parut diolah dengan cara dipanggang"
+AP034,Batar daan,Serealia,Serealia,Olahan (Processed),Timor Leste,10.0,75.3,150.0,92.5,"Semacam bubur jagung yang dilengkapi dengan campuran daging, kacang tanah, sayuran, dan belimbing"
+AP035,Bika ambon,Serealia,Serealia,Olahan (Processed),Medan,10.0,51.5,150.0,94.8,"Kue basah berbahan dasar tepung terigu, tepung tapioka, ragi, gula pasir, telur, santan diolah dengan cara dipanggang"
+AP036,Bingka,Serealia,Serealia,Olahan (Processed),Banjarmasin,10.0,44.4,150.0,95.6,"Seperti kue lumpur. Berbahan dasar tepung terigu, kentang, telur, santan, gula, garam"
+AP037,Bobengka,Serealia,Serealia,Olahan (Processed),Sulawesi Utara,10.0,46.3,150.0,95.4,"Berbahan dasar tepung terigu, gula merah/gula kelapa,kenari yang diolah dengan cara dipanggang"
+AP038,Bolu peca,Serealia,Serealia,Olahan (Processed),Makassar,10.0,55.6,150.0,94.4,Berbahan dasar tepung terigu atau tepung ketan dengan gula merah yang diolah dengan cara dikukus
+AP039,Brem,Serealia,Serealia,Olahan (Processed),Madiun,10.0,37.4,150.0,96.3,Sari dari fermentasi ketan hitam atau ketan putih
+AP040,Bubur tinotuan (Manado),Serealia,Serealia,Olahan (Processed),Manado,10.0,80.9,150.0,91.9,"Bubur berisi beras, singkong, jagung, labu kuning, kangkung, daun gedi, daun leilem, daun kemangi."
+AP041,Cake tape,Serealia,Serealia,Olahan (Processed),Kategori,10.0,32.2,150.0,96.8,Database Makanan
+AP042,Cangkuning,Serealia,Serealia,Olahan (Processed),Kategori,10.0,57.5,150.0,94.2,Seperti kue bugis. Berbahan dasar tepung ketan hitam
+AP043,Dodol bali,Serealia,Serealia,Olahan (Processed),Bali,10.0,26.5,150.0,97.4,"Bahan dasar terdir dari tepung beras ketan, kacang tanah, gula merah, gula pasir, santan, dengan kemasan daun jagung"
+AP044,Dodol galamai,Serealia,Serealia,Olahan (Processed),Sumatera Barat,10.0,16.5,150.0,98.4,"Bahan dasar terdiri dari Tepung beras ketan, gula, dan santan"
+AP045,Dodol kedondong,Serealia,Serealia,Olahan (Processed),Kategori,10.0,26.4,150.0,97.4,"Bahan dasar terdiri dari Tepung beras ketan, gula , santan, kedondong"
+AP046,Dodol manado,Serealia,Serealia,Olahan (Processed),Manado,10.0,26.1,150.0,97.4,"Nama lainnya adalah Dodol amuran. Bahan dasar terdiri dari Tepung ketan putih, gula, santan, kenari atau kacang lainnya"
+AP047,Emping beras,Serealia,Serealia,Olahan (Processed),Ketapang,10.0,13.6,150.0,98.6,Beras disangrai kemudian ditumbuk dengan alu di dalam lesung kayu. Makanan ini dihidangkan dengan cara digoreng dicampur kelapa dan gula merah
+AP048,Gemblong,Serealia,Serealia,Olahan (Processed),Kategori,10.0,36.2,150.0,96.4,"Bahan dasar terdiri dari beras ketan, kelapa, gula merah"
+AP049,Gendar goreng,Serealia,Serealia,Olahan (Processed),Kategori,10.0,30.4,150.0,97.0,Kerupuk dari nasi/beras
+AP050,Intip goreng,Serealia,Serealia,Olahan (Processed),Kategori,10.0,6.5,150.0,99.4,Nasi kering dengan gula merah
+AP051,Jagung gerontol,Serealia,Serealia,Olahan (Processed),Kategori,10.0,61.7,150.0,93.8,"Pipil jagung kering direbus disajikan dengan kelapa parut, gula pasir, dan garam"
+AP052,Jagung titi,Serealia,Serealia,Olahan (Processed),NTT,10.0,9.2,150.0,99.1,Jagung pipil disangrai kemudian dipipihkan
+AP053,Japilus,Serealia,Serealia,Olahan (Processed),Kategori,10.0,3.8,150.0,99.6,Database Makanan
+AP054,Kakicak,Serealia,Serealia,Olahan (Processed),Banjarmasin,10.0,43.9,150.0,95.6,"nama lain hintakungkaruang, seperti candil berbahan dasar tepung ketan, terigu dan gula merah"
+AP055,Kambose,Serealia,Serealia,Olahan (Processed),Sulawesi Tenggara,10.0,61.5,150.0,93.8,Jagung pipil direbus
+AP056,Kapusa,Serealia,Serealia,Olahan (Processed),Kategori,10.0,63.5,150.0,93.6,Jagung pipil direbus dengan santan bersama kacang merah
+AP057,Keddo bodong,Serealia,Serealia,Olahan (Processed),Kategori,10.0,33.9,150.0,96.6,Database Makanan
+AP058,"Kelepon, kue",Serealia,Serealia,Olahan (Processed),Kategori,10.0,49.6,150.0,95.0,"Bahan dasar terdiri dari Tepung beras/ketan, parutan kelapa, gula merah (bentuk bulat hijau isi cairan gula merah)"
+AP059,Kereput,Serealia,Serealia,Olahan (Processed),Kategori,10.0,3.5,150.0,99.6,Database Makanan
+AP060,Ketoprak,Serealia,Serealia,Olahan (Processed),DKI Jakarta,10.0,69.1,150.0,93.1,"Bahan utama ketupat, tahu goreng, bihun dan tauge yang diseduh, saus kacang"
+AP061,Ketupat kandangan,Serealia,Serealia,Olahan (Processed),Banjarmasin,10.0,78.5,150.0,92.2,Ketupat dengan kuah santan dan ayam
+AP062,Koya,Serealia,Serealia,Olahan (Processed),Kategori,10.0,13.2,150.0,98.7,Kue kering.  Bahan dasar terdiri dari kacang kedelai sangrai diihaluskan dan dicampur  gula halus kemudian dipanggang.
+AP063,Koya mirasa,Serealia,Serealia,Olahan (Processed),Kategori,10.0,7.2,150.0,99.3,Database Makanan
+AP064,Koyabu,Serealia,Serealia,Olahan (Processed),Manado,10.0,44.2,150.0,95.6,"Bahan dasar : tepung ketan putih, kelapa, dan gula merah. Dibungkus dengan daun pandan segitiga dan dikukus"
+AP065,Kue ali,Serealia,Serealia,Olahan (Processed),Kategori,10.0,12.8,150.0,98.7,Bentuk seperti donat kecil (kue cincin). Bahan dasar terdiri dari tepung beras dan gula merah
+AP066,Kue bangen,Serealia,Serealia,Olahan (Processed),Kategori,10.0,5.6,150.0,99.4,Database Makanan
+AP067,Kue gelang,Serealia,Serealia,Olahan (Processed),Minahasa Utara,10.0,7.1,150.0,99.3,"Bahan dasar terdiri dari Terigu, kacang tanah, gula jawa, santan, kuning telur, bentuk seperti donat"
+AP068,Kue jahe,Serealia,Serealia,Olahan (Processed),Kategori,10.0,3.7,150.0,99.6,"Kukis dari terigu, gula merah, jahe"
+AP069,Kue kelapa,Serealia,Serealia,Olahan (Processed),Kategori,10.0,3.3,150.0,99.7,"Kue kering berbahan dasar kelapa parut sangrai dicampur telur, gula halus, mentega dan terigu kemudian dipanggang"
+AP070,Kue koa,Serealia,Serealia,Olahan (Processed),Kategori,10.0,14.5,150.0,98.6,Database Makanan
+AP071,Kue ku temu,Serealia,Serealia,Olahan (Processed),Tionghoa,10.0,46.2,150.0,95.4,"Kue basah. Bahan dasar kue: tepung ketan, gula halus, dan pewarna merah. Bahan isi kue: kacang hijau kupas dan gula halus. Diolah dengan cara dikukus"
+AP072,Kue lumpur,Serealia,Serealia,Olahan (Processed),Kategori,10.0,40.1,150.0,96.0,"Bahan dasar terdiri dari Terigu, kentang,  telur, santan diolah dengan cara panggang"
+AP073,Kue pelita,Serealia,Serealia,Olahan (Processed),Makassar,10.0,71.0,150.0,92.9,"Bahan dasar terdiri dari Tepung beras, nangka, santan, dan garam seperti talam"
+AP074,Kue putu cangkir,Serealia,Serealia,Olahan (Processed),Makassar,10.0,32.6,150.0,96.7,"Bahan dasar terdiri dari Tepung beras, kelapa, gula merah"
+AP075,Kue sus,Serealia,Serealia,Olahan (Processed),Kategori,10.0,56.6,150.0,94.3,Database Makanan
+AP076,Kue timphan,Serealia,Serealia,Olahan (Processed),Aceh,10.0,43.0,150.0,95.7,"Bahan dasar : tepung ketan,santan, isi angka/unti,dll. Dibungkus dengan daun pisang memanjang dan dikukus"
+AP077,Laksa/Putu mayang,Serealia,Serealia,Olahan (Processed),Kategori,10.0,73.2,150.0,92.7,Database Makanan
+AP078,Lapis legit,Serealia,Serealia,Olahan (Processed),Kategori,10.0,21.3,150.0,97.9,"Nama lainnya adalah Spekkoek. Sejenis kue berbahan dasar tepung terigu, kuning telur, gula, dan mentega atau margarin. Umumnya berwarna kuning dan coklat."
+AP079,Lupis ketan,Serealia,Serealia,Olahan (Processed),Kategori,10.0,61.0,150.0,93.9,"Bahan dasar terdiri dari Ketan, gula jawa, kelapa"
+AP080,Manan samin,Serealia,Serealia,Olahan (Processed),Palembang,10.0,27.1,150.0,97.3,Bolu ubi
+AP081,Martabak india,Serealia,Serealia,Olahan (Processed),India,10.0,65.8,150.0,93.4,"Martabak telur, kuah kari"
+AP082,Martabak mesir,Serealia,Serealia,Olahan (Processed),Mesir,10.0,40.2,150.0,96.0,Martabak telur
+AP083,Masekat,Serealia,Serealia,Olahan (Processed),Aceh,10.0,15.6,150.0,98.4,"Meuseukat./ seperti dodol. Bahan dasar terdiri dari gula, tepung terigu, anans, jeruk peras, mentega."
+AP084,Mie aceh rebus,Serealia,Serealia,Olahan (Processed),Aceh,10.0,74.6,150.0,92.5,"Sama dengan mie rebus, tapi berempah (bumbu aceh)"
+AP085,Mie ayam,Serealia,Serealia,Olahan (Processed),Kategori,10.0,78.6,150.0,92.1,Database Makanan
+AP086,Mie bakso,Serealia,Serealia,Olahan (Processed),Kategori,10.0,74.5,150.0,92.6,Database Makanan
+AP087,Mie celon,Serealia,Serealia,Olahan (Processed),Kategori,10.0,75.9,150.0,92.4,Database Makanan
+AP088,Mie pangsit basah,Serealia,Serealia,Olahan (Processed),Kategori,10.0,79.2,150.0,92.1,Mie ayam dengan pangsit basah
+AP089,Nasi gemuk,Serealia,Serealia,Olahan (Processed),Jambi,10.0,61.4,150.0,93.9,Nasi berbumbu mirip nasi uduk (beras dan santan)
+AP090,Nasi gurih,Serealia,Serealia,Olahan (Processed),Medan,10.0,60.5,150.0,94.0,Beras yang dimasak dengan santan
+AP091,Nasi minyak,Serealia,Serealia,Olahan (Processed),Kategori,10.0,53.3,150.0,94.7,Palembang: Nasi dengan minyak samin. Jambi: nasi minyak dimakan dengan kuah kari
+AP092,Nasi rames,Serealia,Serealia,Olahan (Processed),Padang,10.0,65.8,150.0,93.4,Nasi lengkap dengan sayur dan lauknya
+AP093,Nopia spesial,Serealia,Serealia,Olahan (Processed),Kategori,10.0,11.5,150.0,98.8,Kue kering. Bahan dasar terdiri dari Tepung terigu dibentuk bulat diisi gula merah dan dipanggang
+AP094,Onde-onde,Serealia,Serealia,Olahan (Processed),Kategori,10.0,27.7,150.0,97.2,"Kue dari tepung ketan, tepung beras, gula pasir, garam, dibentuk bulat diisi kacang hijau, gula pasir, di lumuri biji wijen, dan digoreng"
+AP095,Padamaran,Serealia,Serealia,Olahan (Processed),Jambi,10.0,67.6,150.0,93.2,"Kue basah berbahan dasar tepung beras, santan, gula merah, air daun suji, dikukus dalam daun pisang"
+AP096,Pastel,Serealia,Serealia,Olahan (Processed),Kategori,10.0,38.3,150.0,96.2,"Kue dengan kulit tepung terigu, diisi sayuran atau soun atau ayam, dan digoreng. Di Makasar dikenal dengan Jalangkote"
+AP097,Pulut,Serealia,Serealia,Olahan (Processed),Kategori,10.0,49.1,150.0,95.1,Bahan dasar terdiri dari Beras ketan putih dengan santan dimasak dengan cara dikukus
+AP098,Pundut nasi,Serealia,Serealia,Olahan (Processed),Banjarmasin,10.0,77.8,150.0,92.2,"Nasi yang dimasak dengan santan dan kelapa parut, sedikit gula pasir"
+AP099,Putri hijau,Serealia,Serealia,Olahan (Processed),Kategori,10.0,54.8,150.0,94.5,"Kue basah. Bahan dasar terdiri dari beras ketan putih, santan. Bahan lapisan: telur, gula pasir dan santan. Dikukus"
+AP100,Putri selat,Serealia,Serealia,Olahan (Processed),Sumatera,10.0,66.6,150.0,93.3,"Kue berbahan dasar tepung beras dan sagu, santan, gula pasir, dikukus seperti kue lapis/talam dengan tampilan berwarna-warni"
+AP101,Putu sopa,Serealia,Serealia,Olahan (Processed),Bugis,10.0,50.7,150.0,94.9,"(Putu soppa). Bahan dasar terdiri dari Beras ketan, tepung beras diolah dengan cara dikukus dan  diberi kelapa parut"
+AP102,Renggi goreng,Serealia,Serealia,Olahan (Processed),Jawa,10.0,8.8,150.0,99.1,"Kerupuk ketan. Nama lain rengginang. Bahan dasar terdiri dari nasi ketan dibentuk bulat tipis yang dikukus, lalu dijemur, dan setelah itu digoreng"
+AP103,Roti boong,Serealia,Serealia,Olahan (Processed),Medan,10.0,34.0,150.0,96.6,"Kue seperti donat berbetuk bulat lonjong dengan proses digoreng berbahan dasar tepung terigu, gula pasir, telur ayam, mentega ,air soda dan ragi"
+AP104,Roti warna sawo matang,Serealia,Serealia,Olahan (Processed),Kategori,10.0,40.0,150.0,96.0,Database Makanan
+AP105,Sarimuka,Serealia,Serealia,Olahan (Processed),Kalimantan Selatan,10.0,61.5,150.0,93.8,"Kue basah. Bahan dasar terdiri dari beras ketan, gula merah, gula pasir, santan, telur ayam diolah dengan cara dikukus"
+AP106,Spaghetti,Serealia,Serealia,Olahan (Processed),Italia,10.0,66.1,150.0,93.4,Salah satu jenis pasta.  Berbentuk panjang seperti lidi berbahan dasar terigu dan air.
+AP107,Srikaya ketan,Serealia,Serealia,Olahan (Processed),Kategori,10.0,41.0,150.0,95.9,"Nama lainnya adalah srikaya pulut. Kue kue basah terdiri dari 2 lapisan. Lapisan bawah: Beras ketan dan santan.  Lapisan atas srikaya: telur ayam, terigu, gula pasir, dan santan. Diolah dengan cara dikukus"
+AP108,Sunduk lawang,Serealia,Serealia,Olahan (Processed),Pontianak,10.0,63.4,150.0,93.7,"Kue basah berbahan dasar tepung beras, kanji, gula merah, santan dibungkus daun pisang. Diolah dengan cara dikukus"
+AP109,Suwir-suwir,Serealia,Serealia,Olahan (Processed),Kategori,10.0,13.4,150.0,98.7,Database Makanan
+AP110,Tipa-tipa,Serealia,Serealia,Olahan (Processed),Sumatera Utara,10.0,11.3,150.0,98.9,Seperti emping beras. Bahan dasar terdiri dari beras dari padi muda disangrai lalu ditumbuk kemudian ditambah kelapa parut dan gula putih
+AP111,Wajit camilan,Serealia,Serealia,Olahan (Processed),Jawa Barat,10.0,27.1,150.0,97.3,"Seperti dodol. Bahan dasar terdiri dari Tepung ketan, gula merah, kelapa dibungkus kulit jagung berbentuk segitiga"
+AP112,Widaran,Serealia,Serealia,Olahan (Processed),Kategori,10.0,7.0,150.0,99.3,"Kue kering dengan rasa manis dan gurih. Bahan dasar terdiri dari  tepung ketan putih, santan, dan telur ayam.  Untuk jenis manis  ditambah gula. Diolah dengan cara digoreng"
+AP113,Wingko babat,Serealia,Serealia,Olahan (Processed),Jawa,10.0,29.7,150.0,97.0,"Kue basah berBahan dasar terdiri dari tepung ketan , gula pasir, tepung kanji, santan, parutan kelapa muda. Diolah dengan cara dipanggang"
+AP114,Yangko,Serealia,Serealia,Olahan (Processed),Yogyakarta,10.0,37.4,150.0,96.3,"Bahan dasar terdiri dari Tepung ketan, tepung maizena, santan, pewarna makanan. Bahan isi: kacang tanah, gula pasir. Diolah dengan cara dikukus lalu dibalut tepung gula. Berbentuk kotak dan kenyal"
+AR001,"Beras giling, mentah (Rice, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,,350.0,,Database Makanan
+AR002,"Beras giling var pelita, mentah (Rice, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,,350.0,,Database Makanan
+AR003,"Beras giling var rojolele, mentah (Rice. Raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,12.0,350.0,98.8,Database Makanan
+AR004,"Beras hitam, mentah (Rice, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,12.9,350.0,98.7,Database Makanan
+AR005,"Beras jagung kuning, kering, mentah (Corn, yellow",Serealia,Serealia,Mentah (Raw),Kategori,10.0,10.8,350.0,98.9,Database Makanan
+AR006,"Beras jagung putih, kering, mentah (Corn, white, died, crushed, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,22.5,350.0,97.8,Database Makanan
+AR007,"Beras ketan hitam tumbuk, mentah (Glutinous rice, black, husk,raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,13.7,350.0,98.6,Database Makanan
+AR008,"Beras ketan putih tumbuk, mentah (Glutinous rice, white, husk,raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,12.9,350.0,98.7,Database Makanan
+AR009,"Beras ladang, mentah (Rice, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,9.8,350.0,99.0,Database Makanan
+AR010,"Beras menir, mentah (Rice, crushed, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,12.0,350.0,98.8,Database Makanan
+AR011,"Beras parboiled (Rice, parboiled)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,10.0,350.0,99.0,Database Makanan
+AR012,"Beras tumbuk, mentah (Rice with husk, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,11.5,350.0,98.8,Database Makanan
+AR013,"Beras tumbuk merah, mentah (Rice, brown with husk, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,14.6,350.0,98.5,Database Makanan
+AR014,"Cantel, mentah (Sorghum, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,11.0,350.0,98.9,Database Makanan
+AR015,"Jagung muda, kuning, mentah (Corn,baby, yellow, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,61.8,350.0,93.8,Database Makanan
+AR016,"Jagung kuning pipil, kering, mentah (Corn, yellow, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,11.5,350.0,98.8,Database Makanan
+AR017,"Jagung pipil var. harapan, kering (Corn, dried, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,11.3,350.0,98.9,Database Makanan
+AR018,"Jagung pipil var. metro, kering (Corn, dried, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,10.6,350.0,98.9,Database Makanan
+AR019,"Jali, mentah (Job's tear/adlay, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,23.0,350.0,97.7,Database Makanan
+AR020,"Jawawut, mentah (Italian millet, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,11.9,350.0,98.8,Database Makanan
+AR021,"Jampang huma, mentah (Ragi millet, raw)",Serealia,Serealia,Mentah (Raw),Kategori,10.0,11.7,350.0,98.8,Database Makanan
+BP001,"Batatas kelapa, ubi, bakar",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,73.2,150.0,12.7,Database Makanan
+BP002,"Batatas kelapa, ubi, kukus",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,75.7,150.0,12.4,Database Makanan
+BP003,"Batatas tali, ubi, rebus",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,53.2,150.0,14.7,Database Makanan
+BP004,"Belitung, talas, kukus",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,63.1,150.0,13.7,Database Makanan
+BP005,"Bentul, talas, kukus",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,81.1,150.0,11.9,Database Makanan
+BP006,"Gadung, ubi, kukus",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,77.4,150.0,12.3,Database Makanan
+BP007,"Ganyong, rebus",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,74.1,150.0,12.6,Database Makanan
+BP008,Ketela pohon/singkong kukus,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,61.5,150.0,13.8,Database Makanan
+BP009,"Suweg, talas, kukus",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,75.5,150.0,12.4,Database Makanan
+BP010,"Talas bogor, kukus",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,69.2,150.0,13.1,Database Makanan
+BP011,"Ubi jalar, kuning, kukus",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,74.2,150.0,12.6,Database Makanan
+BP012,Ubi jalar tinta/ kemayung kukus,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,58.5,150.0,14.2,Database Makanan
+BP013,Bagea kelapa asin,Umbi Berpati,Umbi Berpati,Olahan (Processed),Ambon,2.0,3.5,150.0,19.6,"Kue berbahan dasar sagu, kelapa, dan garam."
+BP014,Bagea kelapa manis,Umbi Berpati,Umbi Berpati,Olahan (Processed),Ambon,2.0,3.0,150.0,19.7,"Kue berbahan dasar sagu, kelapa, dan gula"
+BP015,Bagea kenari asin,Umbi Berpati,Umbi Berpati,Olahan (Processed),Sulawesi dan Ambon,2.0,2.8,150.0,19.7,"Kue berbahan dasar sagu, kelapa, garam,  dan kenari"
+BP016,Bagea kenari manis,Umbi Berpati,Umbi Berpati,Olahan (Processed),Sulawesi dan Ambon,2.0,3.1,150.0,19.7,"Kue berbahan dasar sagu, kelapa, gula, dan  kenari"
+BP017,Bagea kw 1,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,7.2,150.0,19.3,Database Makanan
+BP018,Bagea kw 2,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,7.9,150.0,19.2,Database Makanan
+BP019,Beras Cerdas,Umbi Berpati,Umbi Berpati,Olahan (Processed),Jawa Timur,2.0,11.3,150.0,18.9,Bahan dasar terdiri dari Tepung jagung dan tepung mocaf dengan perbandingan 40 : 60
+BP020,Beras ganyong,Umbi Berpati,Umbi Berpati,Olahan (Processed),Bengkulu,2.0,9.3,150.0,19.1,Pangan tunggal terolah/ produk yang berbahan baku ganyong dan jagung
+BP021,Beras Siger,Umbi Berpati,Umbi Berpati,Olahan (Processed),Lampung,2.0,13.5,150.0,18.6,Bahan dasar singkong
+BP022,Biji nangka/Biji salak,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,40.5,150.0,16.0,"Nama lain : candil. Bahan dasar : ubi, tapioka, berkuah air gula jawa dan santan"
+BP023,Bubur sagu,Umbi Berpati,Umbi Berpati,Olahan (Processed),Ambon,2.0,62.5,150.0,13.8,"Bubur dari sagu lempang, gula merah dan santan"
+BP024,Cassavastick,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,5.6,150.0,19.4,Singkong di potong panjang-panjang diberi garam. Diolah dengan cara digoreng
+BP025,Ceriping getuk singkong,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,7.2,150.0,19.3,Database Makanan
+BP026,Gatot,Umbi Berpati,Umbi Berpati,Olahan (Processed),Jawa Timur,2.0,12.8,150.0,18.7,"Bahan dasar gaplek (singkong dijemur), direndam air kapur sirih , dikukus, biasanya ditaburi parutan kelapa yang ditambah gula pasir dan serutan gula merah."
+BP027,Geblek,Umbi Berpati,Umbi Berpati,Olahan (Processed),Yogyakarta,2.0,52.1,150.0,14.8,Makanan ringan berbentuk angka 8. Bahan dasar tepung tapioka /pati singkong
+BP028,Getuk goreng,Umbi Berpati,Umbi Berpati,Olahan (Processed),"Sokaraja, Purwokerto",2.0,16.5,150.0,18.4,Bahan dasar terdiri dari Singkong dan dibumbui gula kelapa
+BP029,Getuk singkong,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,49.8,150.0,15.0,Singkong rebus yang ditumbuk dicampur kelapa dan gula merah
+BP030,Gurandil,Umbi Berpati,Umbi Berpati,Olahan (Processed),Bandung,2.0,47.5,150.0,15.2,"Bahan dasar terdiri dari  tepung tapioka dan parutan kelapa. Berbentuk lonjong kecil atau bulat kecil warna-warni, ditaburi gula pasir. Diolah dengan cara direbus"
+BP031,Kabuto,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,58.9,150.0,14.1,"Singkong dijemur (ujan-panas), sampai berwarna hitam (gatot) lalu dikukus dan setelah itu ditaburi dengan kelapa parut"
+BP032,Kapurung,Umbi Berpati,Umbi Berpati,Olahan (Processed),Sulawesi Selatan,2.0,79.6,150.0,12.0,"Bahan dasar terdiri dari Tepung sagu seperti papeda. Campuran ikan atau daging ayam atau udang dan aneka sayuran (bayam, kacang panjang, daun kacang, jantung)"
+BP033,Kecimpring singkong goreng,Umbi Berpati,Umbi Berpati,Olahan (Processed),Bandung,2.0,3.7,150.0,19.6,"Seperti kerupuk singkong. Singkong diparut dicampur dengan bumbu, dipipihkan, dikukus, dijemur dan digoreng"
+BP034,Keremes,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,6.7,150.0,19.3,Database Makanan
+BP035,Keripik gadung,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,4.0,150.0,19.6,Database Makanan
+BP036,Keripik kentang,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,7.8,150.0,19.2,Database Makanan
+BP037,Keripik singkong,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,4.2,150.0,19.6,Database Makanan
+BP038,Keripik singkong berbumbu,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,2.2,150.0,19.8,Database Makanan
+BP039,Keripik ubi,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,6.0,150.0,19.4,Database Makanan
+BP040,Kerupuk cumi goreng,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,3.4,150.0,19.7,Database Makanan
+BP041,Kerupuk kemplang  (ikan) mentah,Umbi Berpati,Umbi Berpati,Olahan (Processed),Palembang,2.0,14.2,150.0,18.6,"Bahan dasar terdiri dari Tepung sagu dan ikan, di olah dengan cara dibakar"
+BP042,Kerupuk kemplang goreng,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,5.8,150.0,19.4,Database Makanan
+BP043,Kerupuk kemplang panggang,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,9.4,150.0,19.1,Database Makanan
+BP044,Kerupuk mie kuning goreng,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,7.2,150.0,19.3,Database Makanan
+BP045,Kerupuk udang goreng,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,4.4,150.0,19.6,Database Makanan
+BP046,Kue bangket,Umbi Berpati,Umbi Berpati,Olahan (Processed),Bangka,2.0,16.1,150.0,18.4,"Kue kering berBahan dasar terdiri dari Tepung sagu, santan, gula merah, gula pasir, wijen, dan telur. Diolah dengan cara dipanggang"
+BP047,Kue putu singkong,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,44.2,150.0,15.6,"Kue basah berbahan dasar telur, singkong, terigu, gula merah, kelapa parut. Diolah dengan cara dikukus"
+BP048,Lanting getuk,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kebumen,2.0,4.2,150.0,19.6,"Kue kering berbahan dasar singkong yang dikukus lalu dihaluskan dengan bumbu, dijemur dan digoreng. Biasanya berbentuk angka 8"
+BP049,Mi golosor,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,82.9,150.0,11.7,"Mie sagu, dibuat seperti mie goreng dengan sambal kacang"
+BP050,Mie Bendo,Umbi Berpati,Umbi Berpati,Olahan (Processed),Yogyakarta,2.0,11.5,150.0,18.8,Mie berbahan dasar singkong dan gaplek
+BP051,Mie Sagu,Umbi Berpati,Umbi Berpati,Olahan (Processed),Riau,2.0,52.8,150.0,14.7,Mie berbahan dasar sagu
+BP052,Ongol-ongol sagu,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,75.3,150.0,12.5,Kue basah  berbahan dasar sagu direbus dengan gula merah dan ditaburi kelapa parut kukus
+BP053,Oyek,Umbi Berpati,Umbi Berpati,Olahan (Processed),Jawa Tengah,2.0,12.6,150.0,18.7,Seperti beras yang berasal dari gaplek (singkong yang dijemur)
+BP054,Papeda,Umbi Berpati,Umbi Berpati,Olahan (Processed),Papua,2.0,84.8,150.0,11.5,"Tepung sagu, dibubur"
+BP055,Rasbi (Beras Ubi),Umbi Berpati,Umbi Berpati,Olahan (Processed),Sumatera Selatan,2.0,11.1,150.0,18.9,Bahan dasar ubi jalar
+BP056,Rasi (Beras Singkong),Umbi Berpati,Umbi Berpati,Olahan (Processed),Jawa Barat,2.0,12.6,150.0,18.7,Bahan dasar singkong/ubi kayu
+BP057,Sagu forno,Umbi Berpati,Umbi Berpati,Olahan (Processed),Papua,2.0,31.5,150.0,16.8,"Kue kering. Nama lain sagu forna (nama balok cetakan) atau sagu lempeng (bentuk lempengan). Tepung sagu dihaluskan, dimasukkan ke dalam cetakan, dibakar, bagian tengah dilubangi diberi gula merah"
+BP058,Sagu Lemak (Kue Sagon),Umbi Berpati,Umbi Berpati,Olahan (Processed),Riau,2.0,4.3,150.0,19.6,"Bahan dasar terdiri dari Sagu, Kelapa, Telur"
+BP059,Sagu manis,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,32.6,150.0,16.7,Sagu dipanggang + kelapa parut + gula (seperti kue bandros)
+BP060,Sagu Rendang,Umbi Berpati,Umbi Berpati,Olahan (Processed),Riau,2.0,8.2,150.0,19.2,Suatu produk sagu
+BP061,Sagu sinole,Umbi Berpati,Umbi Berpati,Olahan (Processed),Ambon,2.0,22.0,150.0,17.8,"Nama lain karu-karu. Seperti dadar gulung. Sagu yang dicampur parutan kelapa, pala bubuk, kenari, dan gula aren"
+BP062,Serimping talas kebumen,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,4.8,150.0,19.5,Database Makanan
+BP063,Tapai singkong,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,57.4,150.0,14.3,Fermentasi singkong
+BP064,Tepung Arrowroot,Umbi Berpati,Umbi Berpati,Olahan (Processed),Bengkulu,2.0,13.6,150.0,18.6,Tepung dari arrowroot (umbi)
+BP065,Tepung Ganyong,Umbi Berpati,Umbi Berpati,Olahan (Processed),Sumatera Selatan,2.0,13.6,150.0,18.6,Bahan dasar ganyong
+BP066,Tepung Gaplek,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,13.0,150.0,18.7,Bahan dasar dari gaplek (singkong dijemur)
+BP067,"Tepung kentang, kering",Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,13.0,150.0,18.7,Database Makanan
+BP068,Tepung Mocaf,Umbi Berpati,Umbi Berpati,Olahan (Processed),Jawa Timur,2.0,11.9,150.0,18.8,Bahan dasar dari singkong
+BP069,Tepung Sente,Umbi Berpati,Umbi Berpati,Olahan (Processed),Banten,2.0,15.3,150.0,18.5,Bahan dasar dari talas
+BP070,Tepung singkong/ Tapioka,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,9.1,150.0,19.1,Database Makanan
+BP071,Tepung Tales Beneng,Umbi Berpati,Umbi Berpati,Olahan (Processed),Sumatera Selatan,2.0,12.2,150.0,18.8,Bahan dasar dari gaplek (singkong dijemur)/ talas beneng
+BP072,Tepung Ubi Ungu,Umbi Berpati,Umbi Berpati,Olahan (Processed),Banten,2.0,9.4,150.0,19.1,Bahan dasar ubi jalar ungu
+BP073,Tiwul,Umbi Berpati,Umbi Berpati,Olahan (Processed),Yogyakarta,2.0,11.2,150.0,18.9,Berbahan dasar dari gaplek (singkong dijemur) ditambah tepung kacang hijau dan gula merah
+BP074,Tiwul Instan,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,9.1,150.0,19.1,Database Makanan
+BP075,Ubi Cilembu,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,52.7,150.0,14.7,Database Makanan
+BP076,Uli batatas,Umbi Berpati,Umbi Berpati,Olahan (Processed),Kategori,2.0,66.5,150.0,13.4,Database Makanan
+BR001,"Arrowroot, segar (Arrowroot, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,73.5,80.0,12.6,Database Makanan
+BR002,"Batatas gembili, segar (Lesser yam, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,76.7,80.0,12.3,Database Makanan
+BR003,"Batatas kelapa, ubi, segar",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,76.1,80.0,12.4,Database Makanan
+BR004,"Belitung, talas, segar (Taro, belitung, steamed)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,63.1,80.0,13.7,Database Makanan
+BR005,"Bengkuang, segar (Yam bean, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,85.1,80.0,11.5,Database Makanan
+BR006,"Bentul (Komba),  talas, segar (Taro, bentul, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,75.8,80.0,12.4,Database Makanan
+BR007,"Gadeng/Gadung, kering (Asiatic bitter yam, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,20.2,80.0,18.0,Database Makanan
+BR008,"Gadung, ubi, segar (Asiatic bitter yam, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,74.4,80.0,12.6,Database Makanan
+BR009,"Ganyong, segar (Canna, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,79.9,80.0,12.0,Database Makanan
+BR010,"Gembili, ubi, segar (Lesser yam, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,66.4,80.0,13.4,Database Makanan
+BR011,"Hofa/Ubi hutan, segar",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,67.9,80.0,13.2,Database Makanan
+BR012,"Kaburan, ubi, segar (Lesser yam, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,66.5,80.0,13.4,Database Makanan
+BR013,"Kentang, segar (Yam, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,83.4,80.0,11.7,Database Makanan
+BR014,"Kentang hitam, segar (Madagascar potato, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,64.0,80.0,13.6,Database Makanan
+BR015,"Keribang, ubi, segar",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,67.0,80.0,13.3,Database Makanan
+BR016,"Ketela pohon/ singkong, segar (Cassava, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,61.4,80.0,13.9,Database Makanan
+BR017,Lepok/Ubi rumput,Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,55.3,80.0,14.5,Database Makanan
+BR018,"Sagu aren, kering (Sugar palm, dried)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,11.9,80.0,18.8,Database Makanan
+BR019,"Sagu aren, segar (Sugar palm, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,42.5,80.0,15.8,Database Makanan
+BR020,"Sagu kasbi segar (Cassava  starch, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,42.5,80.0,15.8,Database Makanan
+BR021,Sagu lempeng (Sago palm),Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,13.5,80.0,18.6,Database Makanan
+BR022,"Sagu singkong, kering (Cassava, starch, dried)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,12.0,80.0,18.8,Database Makanan
+BR023,"Sente, talas, segar (Giant taro, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,14.0,80.0,18.6,Database Makanan
+BR024,"Suweg, talas, segar (Elephant yam)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,80.1,80.0,12.0,Database Makanan
+BR025,"Talas bogor, segar (Taro, bogor, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,72.4,80.0,12.8,Database Makanan
+BR026,"Talas pontianak, segar (Taro, pontianak, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,60.0,80.0,14.0,Database Makanan
+BR027,"Talas viqueque, segar",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,70.6,80.0,12.9,Database Makanan
+BR028,"Ubi jalar, kuning, segar (Sweet potato, yellowish, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,72.6,80.0,12.7,Database Makanan
+BR029,"Ubi jalar manis, segar (Cassava starch, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,78.4,80.0,12.2,Database Makanan
+BR030,"Ubi jalar merah, segar (Sweet potato, redish, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,61.9,80.0,13.8,Database Makanan
+BR031,"Ubi jalar putih, segar (Sweet potato, whitish, fresh)",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,77.8,80.0,12.2,Database Makanan
+BR032,Ubi jalar tinta/ kemayung,Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,72.5,80.0,12.8,Database Makanan
+BR033,"Umbi Uwi, segar",Umbi Berpati,Umbi Berpati,Mentah (Raw),Kategori,2.0,69.7,80.0,13.0,Database Makanan
+DP001,"Bayam, kukus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,90.7,80.0,10.9,Database Makanan
+DP002,"Bayam ,rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,93.5,80.0,10.6,Database Makanan
+DP003,"Buncis, rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,90.6,80.0,10.9,Database Makanan
+DP004,"Daun kacang panjang, kukus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,87.2,80.0,11.3,Database Makanan
+DP005,"Daun katuk, rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,83.3,80.0,11.7,Database Makanan
+DP006,"Daun kelor, rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,80.3,80.0,12.0,Database Makanan
+DP007,"Daun mengkudu, kukus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,81.6,80.0,11.8,Database Makanan
+DP008,"Daun singkong, rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,90.5,80.0,11.0,Database Makanan
+DP009,"Daun talas, rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,91.6,80.0,10.8,Database Makanan
+DP010,"Daun ubi merah, kukus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,82.5,80.0,11.8,Database Makanan
+DP011,"Kacang panjang ,kukus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,88.2,80.0,11.2,Database Makanan
+DP012,"Kacang panjang, rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,90.9,80.0,10.9,Database Makanan
+DP013,"Kangkung, kukus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,90.4,80.0,11.0,Database Makanan
+DP014,"Kangkung, rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,93.0,80.0,10.7,Database Makanan
+DP015,"Paria putih, kukus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,95.0,80.0,10.5,Database Makanan
+DP016,"Selada, rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,93.5,80.0,10.6,Database Makanan
+DP017,"Taoge, goreng",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,79.2,80.0,12.1,Database Makanan
+DP018,"Taoge, seduh",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,91.9,80.0,10.8,Database Makanan
+DP019,"Terung panjang, kukus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,92.7,80.0,10.7,Database Makanan
+DP020,"Wortel, rebus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,92.1,80.0,10.8,Database Makanan
+DP021,"Wortel, kukus",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,89.5,80.0,11.0,Database Makanan
+DP022,"Asinan Bogor, sayuran",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,78.0,80.0,12.2,Database Makanan
+DP023,"Anyang, sayur",Sayuran,Sayuran,Olahan (Processed),Medan,2.0,76.9,80.0,12.3,"Seperti urap sayuran, biasanya terdiri dari daun pakis, tauge, daun pepaya, kacang panjang, kangkung dan kelapa parut"
+DP024,"Ares, sayur",Sayuran,Sayuran,Olahan (Processed),NTB,2.0,77.7,80.0,12.2,Masakan dari umbut / hati batang pisang dimasak dengan santan dan bumbu (gulai)
+DP025,Arwan sirsir,Sayuran,Sayuran,Olahan (Processed),Maluku Tenggara,2.0,59.0,80.0,14.1,"Bahan dasar terdiri dari daun kasbi, daun pepaya, bunga pepaya dimasak dengan santan"
+DP026,Beberuk,Sayuran,Sayuran,Olahan (Processed),NTB,2.0,89.1,80.0,11.1,"Sayuran mentah (kacang panjang dan terong ungu kecil diiris halus), ditambah bumbu / saos : cabe merah, cabe rawit merah, tomat, terasi, dan garam"
+DP027,Botok lamtoro,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,63.9,80.0,13.6,"Bahan dasar terdiri dari lamtoro dan kelapa parut, dikukus dengan dibungkus daun pisang."
+DP028,Buntil daun talas,Sayuran,Sayuran,Olahan (Processed),Jawa,2.0,74.5,80.0,12.6,"Bahan dasar terdiri dari daun talas, kelapa parut, dan ikan teri. Direbus dengan santan."
+DP029,Cammetutu,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,79.6,80.0,12.0,"Sayur daun singkong ditumbuk dan dimasak bersama kacang panjang, terong, dan labu siam."
+DP030,"Cap cai, sayur",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,82.7,80.0,11.7,Database Makanan
+DP031,Gado-gado,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,68.5,80.0,13.2,Database Makanan
+DP032,"Gudeg, sayur",Sayuran,Sayuran,Olahan (Processed),Jogja,2.0,69.2,80.0,13.1,Bahan dasar terdiri dari nangka muda dan santan. Direbus dalam waktu yang lama
+DP033,Gulai pakis,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,76.1,80.0,12.4,Database Makanan
+DP034,Gulai pliek,Sayuran,Sayuran,Olahan (Processed),Aceh,2.0,71.9,80.0,12.8,"Bahan dasar terdiri dari nangka muda, daun melinjo, buah melinjo, jantung pisang, kacang panjang. Direbus dengan santan."
+DP035,Kadada katembe,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,80.0,80.0,12.0,Database Makanan
+DP036,"Kaparende, sayur",Sayuran,Sayuran,Olahan (Processed),Parende,2.0,91.7,80.0,10.8,sayur bening daun kelor + pepaya muda + ikan teri
+DP037,"Karedok, sayur",Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,79.0,80.0,12.1,Database Makanan
+DP038,Keripik bayam,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,2.3,80.0,19.8,Database Makanan
+DP039,Kotiu hinela tawang nggole,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,88.4,80.0,11.2,Sayur campur jantung pisang + daun singkong dan tekokak bumbu garam dan terasi
+DP040,Lema/ Rebung asam,Sayuran,Sayuran,Olahan (Processed),Bengkulu (Suku Rejang),2.0,96.3,80.0,10.4,"Bahan dasar : rebung dan ikan, diolah dengan cara direbus dan difermentasi, dengan rasa asam pedas"
+DP041,Lilin bungkus gedi,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,84.8,80.0,11.5,Database Makanan
+DP042,Olah-olah,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,83.9,80.0,11.6,"Masakan sayur: Kacang panjang dan toge direbus diberi saos santan kental yang dimasak dengan bumb bawang merah + bawang putih, cabe merah, terasi dan garam."
+DP043,Paku hinela wulelenggapaya,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,83.4,80.0,11.7,Sayur paku dan  bunga pepaya
+DP044,Pelecing kangkung,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,83.8,80.0,11.6,"Kangkung dan toge direbus ditaburi kelapa parut (disangan) dan sambal (garam, cabe, terasi, dan tomat ) disiram air jeruk."
+DP045,Purundawa,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,91.8,80.0,10.8,Sayur bening bayam + terong kecil bumbu garam + terasi
+DP046,Rujak cingur,Sayuran,Sayuran,Olahan (Processed),Jawa Timur,2.0,70.1,80.0,13.0,"Seperti gado-gado, ditambah cingur sapi."
+DP047,Sayur asem,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,93.2,80.0,10.7,Database Makanan
+DP048,Sayur bunga pepaya,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,83.4,80.0,11.7,Database Makanan
+DP049,Sayur garu,Sayuran,Sayuran,Olahan (Processed),Ternate,2.0,70.8,80.0,12.9,"Bahan dasar terdiri dari jantung pisang, daun ubi, daun pepaya. Ditumis"
+DP050,Sayur kohu-kohu,Sayuran,Sayuran,Olahan (Processed),Maluku,2.0,72.8,80.0,12.7,"Seperti urap. Bahan dasar terdiri dari bayam, ketimun, daun kemangi, kacang panjang, taoge, dan kelapa."
+DP051,Sayur lilin-terubuk,Sayuran,Sayuran,Olahan (Processed),Maluku Utara,2.0,90.4,80.0,11.0,Bahan dasar terdiri dari lilin/terubuk. Direbus dengan santan.
+DP052,Sayur ndusuk,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,87.5,80.0,11.2,Database Makanan
+DP053,Sayur sop,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,92.7,80.0,10.7,Database Makanan
+DP054,Sayur umbut kelapa,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,85.5,80.0,11.4,"Bahan dasar terdiri dari umbut kelapa, labu kuning, dan iga sapi. Direbus dengan santan"
+DP055,Sayur umbut rotan,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,87.6,80.0,11.2,Umbut rotan masak tumis
+DP056,Shabu-shabu,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,87.1,80.0,11.3,Database Makanan
+DP057,Semur jengkol,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,52.7,80.0,14.7,Database Makanan
+DP058,Tinira ninahu nggaluku,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,91.8,80.0,10.8,Bahan dasar terdiri dari daun melinjo
+DP059,Tumis bayam bersantan,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,91.2,80.0,10.9,Database Makanan
+DP060,Waluh balamak,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,89.4,80.0,11.1,Database Makanan
+DP061,Woku ubi,Sayuran,Sayuran,Olahan (Processed),Kategori,2.0,73.0,80.0,12.7,Database Makanan
+DR001,"Akar tonjong, segar (Lotus root, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.7,30.0,11.3,Database Makanan
+DR002,"Ale,toge, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.6,30.0,10.9,Database Makanan
+DR003,"Andaliman, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,74.2,30.0,12.6,Database Makanan
+DR004,"Andewi, segar (Endive, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.8,30.0,10.8,Database Makanan
+DR005,"Bakung, segar (Welsh onion, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,92.5,30.0,10.8,Database Makanan
+DR006,"Baligo, segar (Wax gourd)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,96.1,30.0,10.4,Database Makanan
+DR007,"Bawang bombay, segar (Onion, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.5,30.0,11.2,Database Makanan
+DR008,"Bayam, segar (Spinach, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,94.5,30.0,10.6,Database Makanan
+DR009,"Bayam merah, segar (Spinach, red, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,88.5,30.0,11.2,Database Makanan
+DR010,"Bit, segar (Beet, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.6,30.0,11.2,Database Makanan
+DR011,"Buah kelor (West Indian bean, fruit)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.5,30.0,11.0,Database Makanan
+DR012,Buah merah (Red fruit),Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,81.2,30.0,11.9,Database Makanan
+DR013,"Buncis, segar (Green bean, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.6,30.0,11.0,Database Makanan
+DR014,"Bunga pepaya, segar (Papaya, flower, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.3,30.0,11.3,Database Makanan
+DR015,"Bunga turi, segar (Hummingbird tree)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.4,30.0,11.0,Database Makanan
+DR016,"Caisin, segar (Caisin, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.6,30.0,10.6,Database Makanan
+DR017,"Daun bangun-bangun, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,92.5,30.0,10.8,Database Makanan
+DR018,"Daun bawang  merah, segar (Shallot, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.1,30.0,11.1,Database Makanan
+DR019,"Daun bebuas, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.9,30.0,11.2,Database Makanan
+DR020,"Daun belem, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,84.6,30.0,11.5,Database Makanan
+DR021,"Daun bluntas, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.0,30.0,11.4,Database Makanan
+DR022,"Daun gandaria, segar (Gandaria, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,81.0,30.0,11.9,Database Makanan
+DR023,"Daun gedi besar, segar (Aibika, sunset hibiscus, big, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,84.0,30.0,11.6,Database Makanan
+DR024,"Daun gedi kecil, segar (Aibika, sunset hibiscus, small, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,83.7,30.0,11.6,Database Makanan
+DR025,"Daun gelang, segar (Purslane, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.3,30.0,11.0,Database Makanan
+DR026,"Daun gunda bali, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.4,30.0,11.4,Database Makanan
+DR027,"Daun gunda serang, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,84.6,30.0,11.5,Database Makanan
+DR028,"Daun jambu mete muda, segar (Cashew Leaf, young, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,78.0,30.0,12.2,Database Makanan
+DR029,"Daun jampang, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,88.9,30.0,11.1,Database Makanan
+DR030,"Daun jawaw seluang, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,77.2,30.0,12.3,Database Makanan
+DR031,"Daun jonghe, segar (Sow thistle, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.4,30.0,10.9,Database Makanan
+DR032,"Daun kacang ma, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.1,30.0,11.1,Database Makanan
+DR033,"Daun kacang panjang, segar (Yard-long bean, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.7,30.0,11.0,Database Makanan
+DR034,"Daun kasbi/singkong karet, segar (Ceara rubber tree,fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,80.3,30.0,12.0,Database Makanan
+DR035,"Daun katuk, segar (Star goose berry, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,81.0,30.0,11.9,Database Makanan
+DR036,"Daun kecipir, segar (Winged bean, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,85.0,30.0,11.5,Database Makanan
+DR037,"Daun kedondong, segar (Ambarella, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,81.0,30.0,11.9,Database Makanan
+DR038,"Daun kelor, segar (Drumstick tree, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,75.5,30.0,12.4,Database Makanan
+DR039,"Daun kemang, segar (Kemang, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,85.0,30.0,11.5,Database Makanan
+DR040,"Daun kenikir, segar (Cosmos, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.6,30.0,11.2,Database Makanan
+DR041,"Daun kesum, segar (Garlic, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,84.8,30.0,11.5,Database Makanan
+DR042,"Daun kol sawi, segar (Indian mustard, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.1,30.0,10.7,Database Makanan
+DR043,"Daun koro, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.0,30.0,10.9,Database Makanan
+DR044,"Daun kubis, segar (Cabbage, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.2,30.0,11.4,Database Makanan
+DR045,"Daun kumak, segar (hyacinthbean, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,95.2,30.0,10.5,Database Makanan
+DR046,"Daun labu siam, segar (Chayote, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.7,30.0,11.0,Database Makanan
+DR047,"Daun labu waluh/kuning, segar (Pumkin, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.7,30.0,11.0,Database Makanan
+DR048,"Daun lamtoro, segar (Leucaena, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,74.0,30.0,12.6,Database Makanan
+DR049,"Daun leilem, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,79.4,30.0,12.1,Database Makanan
+DR050,"Daun leunca, segar (Glossy nightshde, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,85.0,30.0,11.5,Database Makanan
+DR051,"Daun lobak, segar (Radish, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.0,30.0,11.0,Database Makanan
+DR052,"Daun lompong talas, segar (Taro, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.2,30.0,11.3,Database Makanan
+DR053,"Daun mangkokan, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,82.0,30.0,11.8,Database Makanan
+DR054,"Daun matel ambon, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,77.1,30.0,12.3,Database Makanan
+DR055,"Daun melinjo, segar (Spanish joint fir, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,70.8,30.0,12.9,Database Makanan
+DR056,"Daun mengkudu, segar (Noni, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,80.9,30.0,11.9,Database Makanan
+DR057,"Daun ndusuk, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,56.0,30.0,14.4,Database Makanan
+DR058,"Daun oyong, segar (Angled loofah, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.0,30.0,10.7,Database Makanan
+DR059,"Daun pakis, segar (Fern, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.8,30.0,11.3,Database Makanan
+DR060,"Daun pakis longgiho, segar (Fern,longiho, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.5,30.0,11.0,Database Makanan
+DR061,"Daun pakis wambateu, segar (Fern, wambateu, leaf fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.9,30.0,11.3,Database Makanan
+DR062,"Daun paku, segar (Fern, paku, leaf fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,88.8,30.0,11.1,Database Makanan
+DR063,"Daun pangi,segar (Kepayang (Malay), leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,76.1,30.0,12.4,Database Makanan
+DR064,"Daun pare, segar (Bitter guard, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.3,30.0,11.3,Database Makanan
+DR065,"Daun pepaya, segar (Papaya, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,75.4,30.0,12.5,Database Makanan
+DR066,"Daun pohpohan, segar (Pilea, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.4,30.0,11.3,Database Makanan
+DR067,"Daun selasih, segar (Hoary basil, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,83.1,30.0,11.7,Database Makanan
+DR068,"Daun semanggi, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,84.7,30.0,11.5,Database Makanan
+DR069,"Daun simpur, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.2,30.0,11.4,Database Makanan
+DR070,"Daun singkil, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,80.9,30.0,11.9,Database Makanan
+DR071,"Daun singkong, segar (Casava, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,84.4,30.0,11.6,Database Makanan
+DR072,"Daun singkong ambon, segar (Casava, ambon, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,58.0,30.0,14.2,Database Makanan
+DR073,"Daun singkong ampenan, segar (Casava, ampenan, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,84.4,30.0,11.6,Database Makanan
+DR074,"Daun singkong kopang, segar (Casava, kopang, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,81.1,30.0,11.9,Database Makanan
+DR075,"Daun sintrong, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,88.5,30.0,11.2,Database Makanan
+DR076,"Daun talas, segar (Taro, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,81.1,30.0,11.9,Database Makanan
+DR077,"Daun tespong, segar (Water dropwort, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,81.0,30.0,11.9,Database Makanan
+DR078,"Daun ubi kuning, segar (Sweet potato, yeallowish, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,83.5,30.0,11.6,Database Makanan
+DR079,"Daun ubi merah, segar (Sweet potato, redish, leaf, freah)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,84.4,30.0,11.6,Database Makanan
+DR080,"Daun ubi putih, segar (Sweet potato, whitish, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.5,30.0,11.2,Database Makanan
+DR081,"Daun ubi tinta, segar (Sweet potato, purpleish, leaf, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,85.1,30.0,11.5,Database Makanan
+DR082,"Eceng, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.0,30.0,10.7,Database Makanan
+DR083,"Gambas (oyong), segar (Angled loofah, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,94.5,30.0,10.6,Database Makanan
+DR084,"Genjer, segar (Sawah lettuce, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.0,30.0,11.0,Database Makanan
+DR085,"Jagung muda / semi, segar (Baby corn, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.5,30.0,11.0,Database Makanan
+DR086,Jamur encik,Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,24.8,30.0,17.5,Database Makanan
+DR087,"Jamur kuping, kering (fungus, earwood, dried)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,14.9,30.0,18.5,Database Makanan
+DR088,"Jamur kuping, segar (fungus, earwod, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.7,30.0,10.6,Database Makanan
+DR089,"Jamur merang, segar (Straw mushroom)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.5,30.0,10.8,Database Makanan
+DR090,"Jamur tiram, segar (Oyster mushroom)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,92.5,30.0,10.8,Database Makanan
+DR091,Jamur sagu,Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.3,30.0,10.9,Database Makanan
+DR092,"Jantung pisang, segar (Banana, flower, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.2,30.0,11.0,Database Makanan
+DR093,"Jengkol, segar (Dogfruit, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,52.7,30.0,14.7,Database Makanan
+DR094,"Jotang, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.0,30.0,11.1,Database Makanan
+DR095,"Kabau, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,67.2,30.0,13.3,Database Makanan
+DR096,"Kacang mekah, polong, segar (Sword bean, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.6,30.0,10.6,Database Makanan
+DR097,"Kacang panjang, segar (Yard-long bean, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.8,30.0,10.8,Database Makanan
+DR098,Kacang ranti polong,Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,88.5,30.0,11.2,Database Makanan
+DR099,"Kalakai, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.9,30.0,11.0,Database Makanan
+DR100,"Kangkung, segar (Kangkong, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.0,30.0,10.9,Database Makanan
+DR101,"Kangkung tondano (Kangkong, (tondano), fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,88.5,30.0,11.2,Database Makanan
+DR102,"Kapri muda, segar (Pease, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.8,30.0,11.3,Database Makanan
+DR103,Karawila,Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.7,30.0,10.6,Database Makanan
+DR104,"Kecipir muda, segar (Winged bean, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.4,30.0,11.0,Database Makanan
+DR105,"Kecombrang, segar (Red ginger lily, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.0,30.0,11.0,Database Makanan
+DR106,"Kelawi,kluwih, segar (Breadfruit, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,70.0,30.0,13.0,Database Makanan
+DR107,"Kembang turi, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.4,30.0,11.3,Database Makanan
+DR108,"Kerokot, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.0,30.0,10.7,Database Makanan
+DR109,"Ketimun, segar (Cucumber, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,97.9,30.0,10.2,Database Makanan
+DR110,"Ketimun krai, segar (Cucumber (krai), fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,96.8,30.0,10.3,Database Makanan
+DR111,"Ketimun madura, segar (Cucumber (madura), fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,97.1,30.0,10.3,Database Makanan
+DR112,"Komak, segar (Hyacinth bean, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,74.3,30.0,12.6,Database Makanan
+DR113,"Kool kembang (Cauliflower, fresh/white headed cabbage, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.7,30.0,10.8,Database Makanan
+DR114,"Kool merah,kool putih (Cabbage, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,92.4,30.0,10.8,Database Makanan
+DR115,"Koro kerupuk, polong (Lablab, hyacinth bean)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,67.2,30.0,13.3,Database Makanan
+DR116,"Koro wedus, polong",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,88.0,30.0,11.2,Database Makanan
+DR117,"Kucai, segar (Chinese chives, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.3,30.0,11.4,Database Makanan
+DR118,"Kucai muda (Lokio), segar (Rakkyo, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.0,30.0,11.4,Database Makanan
+DR119,"Kulit melinjo (spanish joint fir, peel, fresh )",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,71.9,30.0,12.8,Database Makanan
+DR120,"Kundur, segar (Wax gourd, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,94.0,30.0,10.6,Database Makanan
+DR121,"Labu air, segar (Bottle gourd, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,95.0,30.0,10.5,Database Makanan
+DR122,"Labu kuning, segar (Pumpkin, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.6,30.0,11.3,Database Makanan
+DR123,"Labu siam, segar (Chayote, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,92.3,30.0,10.8,Database Makanan
+DR124,"Labu waluh, segar (Pumpkin, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.2,30.0,10.9,Database Makanan
+DR125,"Lantar, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.2,30.0,10.9,Database Makanan
+DR126,"Lobak, segar (Turnip, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,94.1,30.0,10.6,Database Makanan
+DR127,"Lumai/Leunca, segar (Glossy nightshade, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.5,30.0,11.0,Database Makanan
+DR128,"Melinjo, segar (spanish joint fir, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,80.0,30.0,12.0,Database Makanan
+DR129,"Mostarda metan -sawi (Indian mustard, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.4,30.0,10.9,"Sawi: pinggiran daun beregi-regi, tidak lebar, agak panjang / mirip selada"
+DR130,"Nangka muda, segar (Jackfruit, young, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,85.4,30.0,11.5,Database Makanan
+DR131,"Paria putih, segar (Bitter guard, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,94.4,30.0,10.6,Database Makanan
+DR132,"Pepare ular, segar (Snake gourd, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,95.1,30.0,10.5,Database Makanan
+DR133,"Pepaya muda, segar (Papaya, unripe, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,92.3,30.0,10.8,Database Makanan
+DR134,"Petai, segar (Stinky bean, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,77.2,30.0,12.3,Database Makanan
+DR135,"Peterseli, segar (Parsley, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,83.9,30.0,11.6,Database Makanan
+DR136,"Pucuk lumai/daun leunca, segar (Glossy nightshade, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.0,30.0,10.9,Database Makanan
+DR137,"Putri malu, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,80.2,30.0,12.0,Database Makanan
+DR138,"Rebung, segar (Bamboo shoot, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.3,30.0,10.7,Database Makanan
+DR139,"Rimbang, segar (Devil�ss fig, plate brush)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,80.8,30.0,11.9,Database Makanan
+DR140,Rumput laut (Seaweed),Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.0,30.0,11.3,Database Makanan
+DR141,"Sawi, segar (Chinese mustard, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,92.2,30.0,10.8,Database Makanan
+DR142,"Sawi putih / pecai, segar (Pak choi, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,96.6,30.0,10.3,Database Makanan
+DR143,"Sawi taiwan, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.8,30.0,10.8,Database Makanan
+DR144,"Sawi tanah, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,94.9,30.0,10.5,Database Makanan
+DR145,"Selada, segar (Lettuce)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,94.8,30.0,10.5,Database Makanan
+DR146,"Selada air, segar (Watercress, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.3,30.0,10.7,Database Makanan
+DR147,"Seledri, segar (Celery, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.0,30.0,10.7,Database Makanan
+DR148,"Taoge, segar (Mung bean, sprout, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.4,30.0,11.0,Database Makanan
+DR149,"Taoge kacang kedelai, segar (Soya bean, sprout, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,81.0,30.0,11.9,Database Makanan
+DR150,"Taoge kacang tunggak, segar (southern pea, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,88.0,30.0,11.2,Database Makanan
+DR151,"Tebu terubuk (lilin), segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.0,30.0,10.9,Database Makanan
+DR152,"Tekokak, segar (Devil�s fig,fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.0,30.0,11.1,Database Makanan
+DR153,"Tekokak, kering (Devil�s fig, dried)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,12.3,30.0,18.8,Database Makanan
+DR154,"Terong, segar (Eggplant, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,92.7,30.0,10.7,Database Makanan
+DR155,"Terong asam, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.5,30.0,11.0,Database Makanan
+DR156,"Terung belanda, segar (Tamarillo, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,87.3,30.0,11.3,Database Makanan
+DR157,"Terung bengkulu, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,86.6,30.0,11.3,Database Makanan
+DR158,"Terong hintalo, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.2,30.0,11.1,Database Makanan
+DR159,"Terung panjang (Eggplant, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,91.8,30.0,10.8,Database Makanan
+DR160,"Tomat, air (sari), segar (Tomato, juice, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,94.0,30.0,10.6,Database Makanan
+DR161,"Tomat merah, segar (Tomato, red, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,92.9,30.0,10.7,Database Makanan
+DR162,"Tomat muda, segar (Tomato, green, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,93.0,30.0,10.7,Database Makanan
+DR163,"Uceng/ bunga melinjo, segar (Spanish joint fir, flower, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,79.5,30.0,12.0,Database Makanan
+DR164,"Umbut kelapa, segar",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.3,30.0,11.1,Database Makanan
+DR165,"Umbut rotan (Rattan, young shoot)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,90.5,30.0,11.0,Database Makanan
+DR166,"Wortel, segar (Carrot, fresh)",Sayuran,Sayuran,Mentah (Raw),Kategori,2.0,89.9,30.0,11.0,Database Makanan
+EP001,Barongko,Buah,Buah,Olahan (Processed),Bugis,1.0,66.7,150.0,3.3,Bahan dasar terdiri dari pisang dihaluskan ditambah santan dan gula pasir kemudian dibungkus daun pisang dan dikukus
+EP002,Dodol nanas,Buah,Buah,Olahan (Processed),Kategori,1.0,16.1,150.0,8.4,Database Makanan
+EP003,Getuk pisang,Buah,Buah,Olahan (Processed),Kategori,1.0,63.7,150.0,3.6,Database Makanan
+EP004,Keripik lampung,Buah,Buah,Olahan (Processed),Kategori,1.0,5.0,150.0,9.5,Database Makanan
+EP005,Ledre pisang,Buah,Buah,Olahan (Processed),Bojonegoro,1.0,3.6,150.0,9.6,"Bahan dasar terdiri dari tepung terigu, gula, tepung beras, pidang raja"
+EP006,Lempog durian,Buah,Buah,Olahan (Processed),Kategori,1.0,25.2,150.0,7.5,Dodol duren
+EP007,Loka anjoro,Buah,Buah,Olahan (Processed),Majene,1.0,63.3,150.0,3.7,Pisang kepok/raja direbus dengan santan sampai kental
+EP008,Rica-rica taipa,Buah,Buah,Olahan (Processed),Kategori,1.0,86.7,150.0,1.3,"Mangga muda diiris dicampur dengan cabai, udang kering dan terasi (Acar mangga muda)"
+EP009,Rujak aceh,Buah,Buah,Olahan (Processed),Aceh,1.0,78.7,150.0,2.1,"Seperti Asinan. Bahan dasar terdiri dari buah batok, mangga, ketimun dan bengkuang."
+EP010,Sale kesemek,Buah,Buah,Olahan (Processed),Kategori,1.0,25.0,150.0,7.5,Database Makanan
+EP011,Sale pisang siam,Buah,Buah,Olahan (Processed),Kategori,1.0,28.9,150.0,7.1,Database Makanan
+EP012,"Sale pisang, cilacap",Buah,Buah,Olahan (Processed),Kategori,1.0,27.1,150.0,7.3,Database Makanan
+EP013,Sanggara belanda,Buah,Buah,Olahan (Processed),Pinrang,1.0,47.1,150.0,5.3,"Snack: Pisang raja dicelupkan kedalam kocokan telur, digoreng, dibelah diisi mentega, keju, dan gula yang telah dikocok bersama."
+EP014,Tepung Pisang,Buah,Buah,Olahan (Processed),Lampung,1.0,13.8,150.0,8.6,Pangan tunggal terolah/ produk yang berbahan baku pisang
+EP015,Tepung Sukun,Buah,Buah,Olahan (Processed),Jawa Tengah,1.0,10.1,150.0,9.0,Pangan tunggal terolah/ produk yang berbahan baku sukun
+ER001,"Alpukat, segar (Avocado, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,84.3,60.0,1.6,Database Makanan
+ER002,"Anggur hutan, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,92.3,60.0,0.8,Database Makanan
+ER003,"Apel malang, segar (Apel, green, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,85.9,60.0,1.4,Database Makanan
+ER004,"Apel, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,84.1,60.0,1.6,Database Makanan
+ER005,"Arbai, segar (Arbein, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,89.9,60.0,1.0,Database Makanan
+ER006,"Belimbing, segar (Starfruit, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,90.0,60.0,1.0,Database Makanan
+ER007,"Biwah, segar (Loquat, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,87.1,60.0,1.3,Database Makanan
+ER008,"Buah atung, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,92.0,60.0,0.8,Database Makanan
+ER009,"Buah kelenting, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,73.9,60.0,2.6,Database Makanan
+ER010,"Buah kom, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,33.7,60.0,6.6,Database Makanan
+ER011,"Buah mentega (Bisbul), segar (Persimmons, japanese, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,89.0,60.0,1.1,Database Makanan
+ER012,"Buah Naga Merah, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,85.7,60.0,1.4,Database Makanan
+ER013,"Buah Naga Putih, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,86.6,60.0,1.3,Database Makanan
+ER014,"Buah negri, segar (Passion-fruit (granadilla), fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,85.7,60.0,1.4,Database Makanan
+ER015,"Buah nona, segar (Sugarapple, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,71.5,60.0,2.8,Database Makanan
+ER016,"Buah rotan, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,79.4,60.0,2.1,Database Makanan
+ER017,"Buah rukam, segar (Rukam, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,71.3,60.0,2.9,Database Makanan
+ER018,"Buah ruruhi, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,93.0,60.0,0.7,Database Makanan
+ER019,"Buah tuppa, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,82.5,60.0,1.8,Database Makanan
+ER020,"Carica papaya, segar (Papaya)",Buah,Buah,Mentah (Raw),Kategori,1.0,93.4,60.0,0.7,Database Makanan
+ER021,"Cempedak, segar (Chempedak)",Buah,Buah,Mentah (Raw),Kategori,1.0,67.0,60.0,3.3,Database Makanan
+ER022,"Duku, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,82.0,60.0,1.8,Database Makanan
+ER023,"Durian, segar (Durian, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,65.0,60.0,3.5,Database Makanan
+ER024,"Duwet, segar (Jambolan, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,80.2,60.0,2.0,Database Makanan
+ER025,"Embacang, segar (Kuwini, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,72.5,60.0,2.8,Database Makanan
+ER026,"Encung asam, segar (Tamarillo, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,73.0,60.0,2.7,Database Makanan
+ER027,"Erbis, segar (Passion-fruit (granadilla), fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,80.0,60.0,2.0,Database Makanan
+ER028,Gandaria masak (Kundang),Buah,Buah,Mentah (Raw),Kategori,1.0,80.8,60.0,1.9,Database Makanan
+ER029,"Gatep, segar (Chestnut, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,52.7,60.0,4.7,Database Makanan
+ER030,"Jambu air, segar (Roseapple, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,87.0,60.0,1.3,Database Makanan
+ER031,"Jambu biji (Guava, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,86.0,60.0,1.4,Database Makanan
+ER032,"Jambu bj putih tdk brbj (Guava, white, seedles, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,82.8,60.0,1.7,Database Makanan
+ER033,"Jambu bol, segar (Malay Apple, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,87.1,60.0,1.3,Database Makanan
+ER034,"Jambu monyet, segar (Cashew apple, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,82.6,60.0,1.7,Database Makanan
+ER035,"Jeruk bali, segar (Pummelo, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,86.3,60.0,1.4,Database Makanan
+ER036,"Jeruk banjar, segar (Orange (banjar), fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,84.5,60.0,1.6,Database Makanan
+ER037,Jeruk garut-keprok (Mandarin),Buah,Buah,Mentah (Raw),Kategori,1.0,87.3,60.0,1.3,Database Makanan
+ER038,"Jeruk Kalamansi, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,90.2,60.0,1.0,Database Makanan
+ER039,"Jeruk manis, segar (orange, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,87.2,60.0,1.3,Database Makanan
+ER040,"Jeruk nipis, segar (Lime, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,88.9,60.0,1.1,Database Makanan
+ER041,"Jeruk ragi, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,87.6,60.0,1.2,Database Makanan
+ER042,"Kawista, segar (Wood apple, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,71.8,60.0,2.8,Database Makanan
+ER043,"Kedondong masak, segar (Ambarella, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,88.0,60.0,1.2,Database Makanan
+ER044,"Kedondong, segar  (Ambarella, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,87.8,60.0,1.2,Database Makanan
+ER045,"Kelapa hutan, kering",Buah,Buah,Mentah (Raw),Kategori,1.0,6.0,60.0,9.4,Database Makanan
+ER046,"Kelapa muda, daging, segar (Coconut, flesh, Young, fresh )",Buah,Buah,Mentah (Raw),Kategori,1.0,83.3,60.0,1.7,Database Makanan
+ER047,"Kemang, segar (Kemang, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,86.5,60.0,1.3,Database Makanan
+ER048,"Kesemek, segar (Persimmons, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,78.2,60.0,2.2,Database Makanan
+ER049,"Kokosan, segar (Langsat, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,85.0,60.0,1.5,Database Makanan
+ER050,"Kranji, segar (Sweet inga, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,20.1,60.0,8.0,Database Makanan
+ER051,"Langsat, segar (Langsat, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,84.1,60.0,1.6,Database Makanan
+ER052,"Lemon, segar (Lemon, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,92.2,60.0,0.8,Database Makanan
+ER053,"Lontar, segar (Palmyra palm, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,93.0,60.0,0.7,Database Makanan
+ER054,"Mangga, segar (Mango, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,86.6,60.0,1.3,Database Makanan
+ER055,"Mangga benggala, segar (Mango, benggala, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,84.4,60.0,1.6,Database Makanan
+ER056,"Mangga gedung, segar (Mango, gedung, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,87.4,60.0,1.3,Database Makanan
+ER057,"Mangga golek, segar (Mango, golek, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,82.2,60.0,1.8,Database Makanan
+ER058,"Mangga harumanis, segar (Mango, harumanis, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,86.6,60.0,1.3,Database Makanan
+ER059,"Mangga indramayu, segar (Mango, indramayu, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,80.2,60.0,2.0,Database Makanan
+ER060,"Mangga kopek, segar (Mango, kopek, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,84.5,60.0,1.6,Database Makanan
+ER061,"Mangga kwini, segar (Mango, kwini, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,78.6,60.0,2.1,Database Makanan
+ER062,"Mangga manalagi, segar (Mango, manalagi, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,66.5,60.0,3.4,Database Makanan
+ER063,"Mangga muda, segar (Mango, unripe, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,83.7,60.0,1.6,Database Makanan
+ER064,"Manggis, segar (Mangosteen, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,83.0,60.0,1.7,Database Makanan
+ER065,"Markisa, segar (Giant Granadilla, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,64.7,60.0,3.5,Database Makanan
+ER066,"Matoa, segar (Matoa, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,76.5,60.0,2.3,Database Makanan
+ER067,"Melon, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,90.8,60.0,0.9,Database Makanan
+ER068,"Menteng, segar (Kepundung, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,79.0,60.0,2.1,Database Makanan
+ER069,"Nanas palembang, segar (Pineapple,palembang,  fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,85.5,60.0,1.4,Database Makanan
+ER070,"Nanas, segar (Pineapple, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,88.9,60.0,1.1,Database Makanan
+ER071,"Nangka masak pohon, segar (Jack fruit, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,70.0,60.0,3.0,Database Makanan
+ER072,"Pala, daging, segar (Nutmeg, flesh, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,88.1,60.0,1.2,Database Makanan
+ER073,"Pepaya, segar (Papaya, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,86.7,60.0,1.3,Database Makanan
+ER074,"Pisang ambon, segar (Banana, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,72.9,60.0,2.7,Database Makanan
+ER075,"Pisang angleng (pisang ampyang), segar (Banana, ampyang, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,80.3,60.0,2.0,Database Makanan
+ER076,"Pisang ayam, segar (Banana, ayam, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,71.2,60.0,2.9,Database Makanan
+ER077,"Pisang gapi, segar  (Banana, gapi, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,66.3,60.0,3.4,Database Makanan
+ER078,"Pisang goroho, segar (Banana, goroho, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,69.4,60.0,3.1,Database Makanan
+ER079,"Pisang hijau, segar (Banana, hijau, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,68.9,60.0,3.1,Database Makanan
+ER080,"Pisang kayu, segar (Banana, kayu, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,74.4,60.0,2.6,Database Makanan
+ER081,"Pisang kepok, segar (Banana, kepok, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,71.9,60.0,2.8,Database Makanan
+ER082,"Pisang ketip, segar (Banana, ketip, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,63.4,60.0,3.7,Database Makanan
+ER083,"Pisang kidang, segar (Banana, kidang, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,75.4,60.0,2.5,Database Makanan
+ER084,"Pisang lampung, segar (Banana, lamoung, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,72.1,60.0,2.8,Database Makanan
+ER085,"Pisang mas bali ampenan, segar  (Banana, mas bali ampenan, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,76.8,60.0,2.3,Database Makanan
+ER086,"Pisang mas bali kopang, segar (Banana, mas bali, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,64.2,60.0,3.6,Database Makanan
+ER087,"Pisang mas, segar (Banana, mas, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,64.2,60.0,3.6,Database Makanan
+ER088,"Pisang raja sereh, segar (Banana raja sereh, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,69.3,60.0,3.1,Database Makanan
+ER089,"Pisang raja, segar (Banana raja, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,65.8,60.0,3.4,Database Makanan
+ER090,"Pisang rotan, segar (Banana, rotan, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,76.1,60.0,2.4,Database Makanan
+ER091,"Pisang talas, segar (Banana, talas, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,71.0,60.0,2.9,Database Makanan
+ER092,Pisang tujuh bulan (Banana),Buah,Buah,Mentah (Raw),Kategori,1.0,75.9,60.0,2.4,Database Makanan
+ER093,"Pisang ua, segar (Banana, ua. Fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,67.8,60.0,3.2,Database Makanan
+ER094,"Pisang uli, segar (Banana, uli, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,61.8,60.0,3.8,Database Makanan
+ER095,"Purut, segar (Lime, wild (Purut))",Buah,Buah,Mentah (Raw),Kategori,1.0,81.1,60.0,1.9,Database Makanan
+ER096,"Rambutan binjai, segar (Rambutan)",Buah,Buah,Mentah (Raw),Kategori,1.0,81.0,60.0,1.9,Database Makanan
+ER097,"Rambutan, segar (Rambutan)",Buah,Buah,Mentah (Raw),Kategori,1.0,80.5,60.0,1.9,Database Makanan
+ER098,"Salak bali, segar (snake fruit, bali,fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,85.1,60.0,1.5,Database Makanan
+ER099,"Salak medan, segar (snake fruit, medan, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,78.1,60.0,2.2,Database Makanan
+ER100,"Salak pondoh, segar (snake fruit, pondoh, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,77.9,60.0,2.2,Database Makanan
+ER101,"Salak, segar (snake fruit, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,78.0,60.0,2.2,Database Makanan
+ER102,"Sawo duren, segar (Sapodilla, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,87.3,60.0,1.3,Database Makanan
+ER103,"Sawo kecik, segar (Sapodilla, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,73.8,60.0,2.6,Database Makanan
+ER104,"Sawo Manila, segar (Sapodilla, manila, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,75.5,60.0,2.4,Database Makanan
+ER105,"Semangka, segar (Water melon, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,92.1,60.0,0.8,Database Makanan
+ER106,"Sirsak, segar (Soursop, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,81.7,60.0,1.8,Database Makanan
+ER107,"Sowa, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,87.7,60.0,1.2,Database Makanan
+ER108,"Srikaya, segar (Sugar apple,fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,83.4,60.0,1.7,Database Makanan
+ER109,"Sukun muda, segar (Breadfruit, young, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,69.4,60.0,3.1,Database Makanan
+ER110,"Sukun tua, segar (Breadfruit, fresh)",Buah,Buah,Mentah (Raw),Kategori,1.0,67.8,60.0,3.2,Database Makanan
+ER111,"Vigus, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,88.0,60.0,1.2,Database Makanan
+ER112,"Wani, segar",Buah,Buah,Mentah (Raw),Kategori,1.0,81.2,60.0,1.9,Database Makanan
+FP001,"Ayam, ampela, goreng",Daging,Daging,Olahan (Processed),Kategori,25.0,4.8,250.0,249.5,Database Makanan
+FP002,"Ayam, usus, goreng",Daging,Daging,Olahan (Processed),Kategori,25.0,4.6,250.0,249.5,Database Makanan
+FP003,"Bebek, daging, goreng",Daging,Daging,Olahan (Processed),Kategori,25.0,48.8,250.0,245.1,Database Makanan
+FP004,"Buaya, daging, dendeng, mentah",Daging,Daging,Olahan (Processed),Kategori,25.0,12.3,250.0,248.8,Database Makanan
+FP005,Ham,Daging,Daging,Olahan (Processed),Kategori,25.0,42.0,250.0,245.8,Database Makanan
+FP006,"Itik alabio, daging, dendeng, mentah",Daging,Daging,Olahan (Processed),Kategori,25.0,12.7,250.0,248.7,Database Makanan
+FP007,Kerupuk urat,Daging,Daging,Olahan (Processed),Kategori,25.0,3.6,250.0,249.6,Database Makanan
+FP008,"Menjangan, daging, dendeng, mentah",Daging,Daging,Olahan (Processed),Kategori,25.0,14.3,250.0,248.6,Database Makanan
+FP009,"Punai, daging, goreng",Daging,Daging,Olahan (Processed),Kategori,25.0,54.5,250.0,244.6,Database Makanan
+FP010,"Rusa, daging, dendeng, mentah",Daging,Daging,Olahan (Processed),Kategori,25.0,18.3,250.0,248.2,Database Makanan
+FP011,"Sapi, abon",Daging,Daging,Olahan (Processed),Kategori,25.0,7.1,250.0,249.3,Database Makanan
+FP012,"Sapi, abon, asli",Daging,Daging,Olahan (Processed),Kategori,25.0,24.8,250.0,247.5,Database Makanan
+FP013,"Sapi, daging, asap",Daging,Daging,Olahan (Processed),Kategori,25.0,60.0,250.0,244.0,Database Makanan
+FP014,"Sapi, daging, dendeng, mentah",Daging,Daging,Olahan (Processed),Kategori,25.0,25.0,250.0,247.5,Database Makanan
+FP015,"Sapi, daging, kornet",Daging,Daging,Olahan (Processed),Kategori,25.0,53.0,250.0,244.7,Database Makanan
+FP016,"Sapi, daging, sosis (Worst)",Daging,Daging,Olahan (Processed),Kategori,25.0,37.6,250.0,246.2,Database Makanan
+FP017,"Sapi, hati, sosis (liverworst)",Daging,Daging,Olahan (Processed),Kategori,25.0,56.6,250.0,244.3,Database Makanan
+FP018,"Sapi, paru, dendeng, mentah",Daging,Daging,Olahan (Processed),Kategori,25.0,9.7,250.0,249.0,Database Makanan
+FP019,"Sapi, paru, goreng",Daging,Daging,Olahan (Processed),Kategori,25.0,45.5,250.0,245.4,Database Makanan
+FP020,"Ulat sagu, panggang",Daging,Daging,Olahan (Processed),Kategori,25.0,41.3,250.0,245.9,Database Makanan
+FP021,"Ayam goreng church texas, dada",Daging,Daging,Olahan (Processed),Kategori,25.0,42.2,250.0,245.8,Database Makanan
+FP022,"Ayam goreng church,texas paha",Daging,Daging,Olahan (Processed),Kategori,25.0,50.3,250.0,245.0,Database Makanan
+FP023,"Ayam goreng church texas, sayap",Daging,Daging,Olahan (Processed),Kategori,25.0,47.2,250.0,245.3,Database Makanan
+FP024,"Ayam goreng kalasan, paha",Daging,Daging,Olahan (Processed),Kategori,25.0,46.2,250.0,245.4,Database Makanan
+FP025,"Ayam goreng kentucky, dada",Daging,Daging,Olahan (Processed),Kategori,25.0,46.5,250.0,245.4,Database Makanan
+FP026,"Ayam goreng Kentucky, paha",Daging,Daging,Olahan (Processed),Kategori,25.0,48.7,250.0,245.1,Database Makanan
+FP027,"Ayam  goreng Kentucky,sayap",Daging,Daging,Olahan (Processed),Kategori,25.0,44.7,250.0,245.5,Database Makanan
+FP028,Ayam goreng mbok berek dada,Daging,Daging,Olahan (Processed),Kategori,25.0,43.4,250.0,245.7,Database Makanan
+FP029,"Ayam goreng pasundan, dada",Daging,Daging,Olahan (Processed),Kategori,25.0,50.1,250.0,245.0,Database Makanan
+FP030,"Ayam goreng pasundan, paha",Daging,Daging,Olahan (Processed),Kategori,25.0,52.8,250.0,244.7,Database Makanan
+FP031,"Ayam goreng pioneer, dada",Daging,Daging,Olahan (Processed),Kategori,25.0,44.5,250.0,245.6,Database Makanan
+FP032,"Ayam goreng sukabumi, dada",Daging,Daging,Olahan (Processed),Kategori,25.0,49.8,250.0,245.0,Database Makanan
+FP033,"Ayam goreng sukabumi, paha",Daging,Daging,Olahan (Processed),Kategori,25.0,46.0,250.0,245.4,Database Makanan
+FP034,"Ayam taliwang, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,57.5,250.0,244.2,Database Makanan
+FP035,"Babi hutan masak rica, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,56.2,250.0,244.4,Database Makanan
+FP036,Beef burger,Daging,Daging,Olahan (Processed),Kategori,25.0,45.5,250.0,245.4,Database Makanan
+FP037,"Beef teriyaki, masakan",Daging,Daging,Olahan (Processed),Jepang,25.0,65.1,250.0,243.5,Daging sapi bumbu teriyaki (rasa manis).
+FP038,"Beef yakiniku, masakan",Daging,Daging,Olahan (Processed),Jepang,25.0,67.7,250.0,243.2,Daging sapi panggang (rasa gurih)
+FP039,Brongkos,Daging,Daging,Olahan (Processed),Yogyakarta,25.0,76.4,250.0,242.4,Masakan daging sapi berkuah hitam yang berasal dari kluwek dan ditambah santan
+FP040,"Bulgogi, masakan",Daging,Daging,Olahan (Processed),Korea,25.0,84.2,250.0,241.6,Daging sapi (sirloin) ditambah kecap asin dan gula.
+FP041,"Chicken teriyaki, masakan",Daging,Daging,Olahan (Processed),Jepang,25.0,68.2,250.0,243.2,Daging ayam bumbu teriyaki (rasa lebih manis).
+FP042,"Chikiniku, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,65.4,250.0,243.5,Database Makanan
+FP043,"Coto mangkasara, kuda, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,83.5,250.0,241.6,Database Makanan
+FP044,"Coto mangkasara, sapi, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,85.9,250.0,241.4,Database Makanan
+FP045,"Djibokum, masakan",Daging,Daging,Olahan (Processed),Korea,25.0,43.4,250.0,245.7,Ji-Bo-Kum. Gurita/seafood goreng pedas dengan sayuran.
+FP046,"Empal (daging) Goreng, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,43.9,250.0,245.6,Database Makanan
+FP047,Gulai kambing,Daging,Daging,Olahan (Processed),Kategori,25.0,78.4,250.0,242.2,Database Makanan
+FP048,"Jangang bintatoeng, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,73.6,250.0,242.6,Masakan ayam dengan kacang hitam
+FP049,"Kalio ayam, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,64.7,250.0,243.5,Database Makanan
+FP050,"Kalio jeroan, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,68.9,250.0,243.1,Database Makanan
+FP051,"Kalio kikil (tunjang), masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,75.3,250.0,242.5,Database Makanan
+FP052,"Kalio otak, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,70.3,250.0,243.0,Database Makanan
+FP053,"Lawar babi, masakan",Daging,Daging,Olahan (Processed),Bali,25.0,68.8,250.0,243.1,Seperti urap. Daging babi dicampur dengan kelapa parut yang sudah berbumbu.
+FP054,"Lawar penyu, masakan",Daging,Daging,Olahan (Processed),Bali,25.0,66.3,250.0,243.4,Seperti urap. Daging penyu dicampur dengan kelapa parut yang sudah berbumbu.
+FP055,"Lawara jangang, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,72.4,250.0,242.8,Database Makanan
+FP056,"Naan maran sapi, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,14.8,250.0,248.5,Database Makanan
+FP057,"Nasu likku, masakan",Daging,Daging,Olahan (Processed),Bone/Bugis,25.0,59.0,250.0,244.1,"Ayam dengan irisan lengkuas yang halus, irisan serai yang halus (1/2 kg ayam dan 1/2 kg lengkuas dan serai). Dimasak dalam santan"
+FP058,"Oramu ninahu ndawa olaho, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,74.9,250.0,242.5,Sup iga dengan daun kedondong
+FP059,"Paniki masak santan, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,25.4,250.0,247.5,Masakan kelelawar dimasak didalam  santan
+FP060,"Pelolah manuk, masakan",Daging,Daging,Olahan (Processed),NTB,25.0,60.0,250.0,244.0,"Masakan ayam: Ayam dimasak dengan bumbu (bwang merah + bawang putih, cabe merah  dan terasi yang digiling halus dan santan)"
+FP061,"Rawon, masakan",Daging,Daging,Olahan (Processed),Jawa Timur,25.0,86.0,250.0,241.4,Masakan daging sapi berkuah hitam yang berasal dari kluwek
+FP062,"Rendang sapi, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,57.9,250.0,244.2,Database Makanan
+FP063,"RW, anjing, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,60.8,250.0,243.9,Masakan daging anjing
+FP064,"Sate, penyu, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,57.4,250.0,244.3,Database Makanan
+FP065,"Sate pusut, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,52.1,250.0,244.8,"Daging diling (sapi, babi), kelapa parut diberi bumbu (bawang, cabai, terasi, dan garam) dibentuk bulat panjang (lonjong) ditusuk lalu dibakar."
+FP066,"Penyu, serapah, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,71.3,250.0,242.9,Database Makanan
+FP067,"Sie reuboh, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,32.4,250.0,246.8,Daging Sapi/Kerbau direbus dengan bumbu pedas
+FP068,"Sop buntut, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,86.1,250.0,241.4,Database Makanan
+FP069,"Sop daging sapi, masakan",Daging,Daging,Olahan (Processed),Aceh,25.0,87.5,250.0,241.2,Database Makanan
+FP070,"Sop kaki sapi, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,84.5,250.0,241.6,Database Makanan
+FP071,"Sop kambing, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,91.6,250.0,240.8,Database Makanan
+FP072,"Sop konro, masakan",Daging,Daging,Olahan (Processed),Makassar,25.0,85.0,250.0,241.5,Bahan dasar terdiri dari iga sapi  bumbu kluwek.
+FP073,"Sop saudara, masakan",Daging,Daging,Olahan (Processed),Makassar,25.0,82.4,250.0,241.8,Bahan dasar terdiri dari daging sapi tanpa kluwek.
+FP074,"Soto bandung, masakan",Daging,Daging,Olahan (Processed),Bandung,25.0,89.9,250.0,241.0,"Kuah bening. Bahan dasar terdiri dari Daging sapi, lobak, dan kacang kedelai goreng. Biasa ditambahkan kecap manis."
+FP075,"Soto banjar, masakan",Daging,Daging,Olahan (Processed),Banjar,25.0,83.7,250.0,241.6,"Kuah bening. Bahan dasar terdiri dari Ayam dan rempah-rempah (kayu manis, biji pali dan cengkeh)"
+FP076,"Soto betawi, masakan",Daging,Daging,Olahan (Processed),Betawi,25.0,75.9,250.0,242.4,Kuah bening/ santan. Bahan dasar terdiri dari daging sapi dan atau jeroan ditambah emping
+FP077,"Soto jeroan, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,81.4,250.0,241.9,Database Makanan
+FP078,"Soto kudus, masakan",Daging,Daging,Olahan (Processed),Kudus,25.0,91.6,250.0,240.8,Kuah bening. Bahan dasar terdiri dari ayam dan taoge
+FP079,"Soto madura, masakan",Daging,Daging,Olahan (Processed),Madura,25.0,89.8,250.0,241.0,Kuah bening. Bahan dasar : ayam atau daging
+FP080,"Soto padang, masakan",Daging,Daging,Olahan (Processed),Pdang,25.0,75.0,250.0,242.5,"Kuah bening. Bahan dasar terdiri dari daging sapi, bumbu pekak dan kapulaga"
+FP081,"Soto pekalongan, masakan",Daging,Daging,Olahan (Processed),Pekalongan,25.0,83.8,250.0,241.6,Kuah bening. Bahan dasar terdiri dari daging sapi dan tauco
+FP082,"Soto pemalang, masakan",Daging,Daging,Olahan (Processed),Pemalang,25.0,86.0,250.0,241.4,"Kuah bening. Bahan dasar terdiri dari daging sapi, tauco, kelapa parut sangrai, dan kluwek"
+FP083,"Soto sukaraja, masakan",Daging,Daging,Olahan (Processed),Banyumas,25.0,75.9,250.0,242.4,"Kuah bening. Bahan dasar terdiri dari daging sapi, soun, taoge, dan sambal kacang"
+FP084,"Soto sulung, masakan",Daging,Daging,Olahan (Processed),Jawa Timur,25.0,88.1,250.0,241.2,"Kuah bening. Bahan dasar terdiri dari daging sapi, ayam, jeroan, dan telur"
+FP085,"Sukiyaki, masakan",Daging,Daging,Olahan (Processed),Jepang,25.0,81.0,250.0,241.9,Irisan tipis daging sapi dicelupkan ke dalam kocokan telur ayam
+FP086,"Tedong pallu basa, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,81.7,250.0,241.8,Hidangan berkuah kental dari campuran daging dan jeroan (organ bagian dalam)kerbau
+FP087,"Tikus rica, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,54.9,250.0,244.5,Tikus sawah masak cabai
+FP088,"Tinoransa, masakan",Daging,Daging,Olahan (Processed),Kategori,25.0,31.6,250.0,246.8,Masakan daging babi
+FR001,"Anak sapi, daging, gemuk, segar (Veal, meat, high fat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,62.0,200.0,243.8,Database Makanan
+FR002,"Anak sapi, daging, kurus, segar (Veal, meat, high fat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,69.0,200.0,243.1,Database Makanan
+FR003,"Anak sapi, daging, sedang, segar (Veal, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,68.0,200.0,243.2,Database Makanan
+FR004,"Angsa, daging, segar (Goose, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,51.1,200.0,244.9,Database Makanan
+FR005,"Ayam, daging, segar (Chicken, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,55.9,200.0,244.4,Database Makanan
+FR006,"Ayam, dideh/darah, segar (Black puding (chicken blood), fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,82.0,200.0,241.8,Database Makanan
+FR007,"Ayam, hati, segar (Chicken liver, raw)",Daging,Daging,Mentah (Raw),Kategori,25.0,53.4,200.0,244.7,Database Makanan
+FR008,"Babi, daging, gemuk,segar (Pork, medium fat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,42.0,200.0,245.8,Database Makanan
+FR009,"Babi, daging, kurus, segar (Pork, lean, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,50.0,200.0,245.0,Database Makanan
+FR010,"Babi, ginjal, segar (Kidney, pork, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,77.1,200.0,242.3,Database Makanan
+FR011,"Babi, hati, segar (Liver, pork, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,72.3,200.0,242.8,Database Makanan
+FR012,"Bebek (itik), daging, segar (Duck, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,54.3,200.0,244.6,Database Makanan
+FR013,"Bebek alabio, daging, segar (Duck, alabio, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,57.0,200.0,244.3,Database Makanan
+FR014,"Belibis, daging, segar (Whistling duck, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,71.3,200.0,242.9,Database Makanan
+FR015,"Burung, sarang, segar",Daging,Daging,Mentah (Raw),Kategori,25.0,24.8,200.0,247.5,Database Makanan
+FR016,"Domba, daging, gemuk, segar (Lamb, meat, high fat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,55.8,200.0,244.4,Database Makanan
+FR017,"Domba, daging, kurus,  segar (Lamb, meat, low fat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,66.3,200.0,243.4,Database Makanan
+FR018,"Domba, ginjal, segar (Kidney, lamb, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,77.8,200.0,242.2,Database Makanan
+FR019,"Kambing, daging, segar (Goat, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,70.3,200.0,243.0,Database Makanan
+FR020,"Kelinci, daging, segar (Rabbit, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,74.3,200.0,242.6,Database Makanan
+FR021,"Kerbau, daging, segar (Buffalo, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,80.0,200.0,242.0,Database Makanan
+FR022,"Kuda, daging, segar (Horse, meat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,76.0,200.0,242.4,Database Makanan
+FR023,"Sapi, babat, segar (Tripe, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,76.7,200.0,242.3,Database Makanan
+FR024,"Sapi, daging, gemuk, segar (Beef, high fat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,60.0,200.0,244.0,Database Makanan
+FR025,"Sapi, daging, kurus, segar (Beef, low fat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,69.0,200.0,243.1,Database Makanan
+FR026,"Sapi, daging, lemak sedang, segar (Beef, medium fat, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,66.0,200.0,243.4,Database Makanan
+FR027,"Sapi, daleman, segar (Offal, beef, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,70.1,200.0,243.0,Database Makanan
+FR028,"Sapi, dideh/darah (Black puding (cow's blood), fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,75.6,200.0,242.4,Database Makanan
+FR029,"Sapi, ginjal, segar (Kidney, beef, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,74.9,200.0,242.5,Database Makanan
+FR030,"Sapi, keleponan, segar (Tripe, beef, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,83.8,200.0,241.6,Database Makanan
+FR031,"Sapi, liver, segar (Liver, beef, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,69.7,200.0,243.0,Database Makanan
+FR032,"Sapi, otak, segar (Brain, beef, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,78.9,200.0,242.1,Database Makanan
+FR033,"Sapi, usus, segar",Daging,Daging,Mentah (Raw),Kategori,25.0,76.7,200.0,242.3,Database Makanan
+FR034,"Ulat sagu segar (Caterpillar, sago palm, fresh)",Daging,Daging,Mentah (Raw),Kategori,25.0,65.9,200.0,243.4,Database Makanan
+GP053,Abon haruwan,Buah,Buah,Mentah (Raw),Daerah Istimewa Yogyakarta,1.0,11.6,100.0,8.8,Abon dari ikan gabus
+HP001,"Telur ayam, dadar, masakan",Telur,Telur,Olahan (Processed),Kategori,13.0,61.9,150.0,123.8,Database Makanan
+HP002,"Telur bebek, asin, mentah (Duck, egg, salted, raw)",Telur,Telur,Olahan (Processed),Kategori,13.0,66.5,150.0,123.4,Database Makanan
+HP003,"Telur bebek, dadar, masakan",Telur,Telur,Olahan (Processed),Kategori,13.0,55.1,150.0,124.5,Database Makanan
+HP004,"Ikan, telur, asin, mentah (Roe, (fish egg), fresh)",Telur,Telur,Olahan (Processed),Kategori,13.0,37.8,150.0,126.2,Database Makanan
+HP005,"Bayau mi balu, masakan",Telur,Telur,Olahan (Processed),Kategori,13.0,36.1,150.0,126.4,Kuning telur dibuat seperti kue dadar kemudian dimasak dengan sirup gula putih
+HP006,"Cucuru bayau, masakan",Telur,Telur,Olahan (Processed),Kategori,13.0,35.0,150.0,126.5,"Snack dari kuning telur yang dikocok dengan sedikit gula, lalu dikukus dalam cetakan kecil - kecil bersama sirup gula putih"
+HP007,"Kalio telur, masakan",Telur,Telur,Olahan (Processed),Kategori,13.0,79.0,150.0,122.1,Database Makanan
+HR001,"Telur ayam kampung, segar (Feral chicken, egg, fresh)",Telur,Telur,Mentah (Raw),Kategori,13.0,73.1,155.0,122.7,Database Makanan
+HR002,"Telur ayam ras, segar (Domestic chicken, egg, fresh)",Telur,Telur,Mentah (Raw),Kategori,13.0,74.3,155.0,122.6,Database Makanan
+HR003,"Telur ayam ras, bagian kuning, segar (Domestic chicken, egg, yolk, raw)",Telur,Telur,Mentah (Raw),Kategori,13.0,49.4,155.0,125.1,Database Makanan
+HR004,"Telur aAyam ras, bagian putih, segar (Domestic chicken, egg, white, raw)",Telur,Telur,Mentah (Raw),Kategori,13.0,87.8,155.0,121.2,Database Makanan
+HR005,"Telur bebek alabio, segar (Duck, alabio, egg, fresh)",Telur,Telur,Mentah (Raw),Kategori,13.0,70.0,155.0,123.0,Database Makanan
+HR006,"Telur bebek, bagian kuning, segar (Duck, egg, yolk, fresh)",Telur,Telur,Mentah (Raw),Kategori,13.0,47.0,155.0,125.3,Database Makanan
+HR007,"Telur bebek, bagian putih, segar (Duck, egg, white, fresh)",Telur,Telur,Mentah (Raw),Kategori,13.0,88.0,155.0,121.2,Database Makanan
+HR008,"Telur bebek tambak, segar (Domestic duck, egg, fresh)",Telur,Telur,Mentah (Raw),Kategori,13.0,67.7,155.0,123.2,Database Makanan
+HR009,"Telur burung maleo, segar (Maleo, bird, egg , fresh)",Telur,Telur,Mentah (Raw),Kategori,13.0,36.0,155.0,126.4,Database Makanan
+HR010,"Telur penyu, segar (Turtle, egg)",Telur,Telur,Mentah (Raw),Kategori,13.0,7.4,155.0,129.3,Database Makanan
+HR011,"Telur burung puyuh, segar (Quail, egg, fress)",Telur,Telur,Mentah (Raw),Kategori,13.0,79.8,155.0,122.0,Database Makanan
+JP001,Es krim,Susu,Susu,Olahan (Processed),Kategori,3.2,62.1,130.0,25.8,Database Makanan
+JP002,Hangop,Susu,Susu,Olahan (Processed),Belanda,3.2,84.0,130.0,23.6,Sejenis yoghurt
+JP003,Keju,Susu,Susu,Olahan (Processed),Kategori,3.2,38.5,130.0,28.2,Database Makanan
+JP004,Kwark (Quark),Susu,Susu,Olahan (Processed),Jerman,3.2,59.0,130.0,26.1,Produk susu segar yang dibuat dengan pemanasan asam susu sampai tingkat kekentalan yang diinginkan tercapai
+JP005,"Susu asam untuk bayi, bubuk",Susu,Susu,Olahan (Processed),Kategori,3.2,2.5,130.0,31.8,Database Makanan
+JP006,Susu bubuk,Susu,Susu,Olahan (Processed),Kategori,3.2,3.5,130.0,31.6,Database Makanan
+JP007,Susu kental manis,Susu,Susu,Olahan (Processed),Kategori,3.2,25.0,130.0,29.5,Database Makanan
+JP008,Susu kental tak manis,Susu,Susu,Olahan (Processed),Kategori,3.2,73.7,130.0,24.6,Database Makanan
+JP009,"Susu skim, bubuk",Susu,Susu,Olahan (Processed),Kategori,3.2,3.5,130.0,31.6,Database Makanan
+JP010,"Susu skim, segar",Susu,Susu,Olahan (Processed),Kategori,3.2,90.5,130.0,23.0,Database Makanan
+JP011,"Yoghurt, segar",Susu,Susu,Olahan (Processed),Kategori,3.2,88.0,130.0,23.2,Database Makanan
+JR001,"Kepala susu - krim, segar",Susu,Susu,Mentah (Raw),Kategori,3.2,72.5,60.0,24.8,Database Makanan
+JR002,Susu ibu - ASI,Susu,Susu,Mentah (Raw),Kategori,3.2,88.1,60.0,23.2,Database Makanan
+JR003,"Susu kambing, segar",Susu,Susu,Mentah (Raw),Kategori,3.2,85.9,60.0,23.4,Database Makanan
+JR004,"Susu kerbau, segar",Susu,Susu,Mentah (Raw),Kategori,3.2,73.8,60.0,24.6,Database Makanan
+JR005,"Susu kuda, segar",Susu,Susu,Mentah (Raw),Kategori,3.2,91.0,60.0,22.9,Database Makanan
+JR006,"Susu sapi, segar",Susu,Susu,Mentah (Raw),Kategori,3.2,88.3,60.0,23.2,Database Makanan

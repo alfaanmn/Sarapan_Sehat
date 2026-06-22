@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — SPK Sarapan Sehat{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h2 class="fw-bold mb-0"><i class="bi bi-gear-fill me-2 text-success"></i>Admin Panel</h2>
+    <small class="text-muted">Manajemen data menu & monitoring histori keputusan</small>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('admin_analytics') }}" class="btn btn-success btn-sm text-white">
+      <i class="bi bi-bar-chart-line-fill me-1"></i>Analisis Dataset Lokal
+    </a>
+    <a href="{{ url_for('histori') }}" class="btn btn-outline-success btn-sm">
+      <i class="bi bi-clock-history me-1"></i>Lihat Semua Histori
+    </a>
+    <a href="{{ url_for('admin_logout') }}" class="btn btn-danger btn-sm">
+      <i class="bi bi-box-arrow-right me-1"></i>Logout Admin
+    </a>
+  </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-3 mb-4">
+ {% set icons = {
+'nasi': 'bi-stack',
+'lauk': 'bi-fire',
+'sayur': 'bi-flower1',
+'buah': 'bi-apple',
+'minuman': 'bi-cup-straw'
+} %}
+
+{% set colors = {
+'nasi': '#FFB74D',
+'lauk': '#EF5350',
+'sayur': '#66BB6A',
+'buah': '#EC407A',
+'minuman': '#42A5F5'
+} %}
+    {% for k, count in stats.items() %}
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="card h-100">
+      <div class="card-body text-center py-3">
+        <div class="fs-1 mb-1" style="color: {{ colors[k] }}">
+          <i class="bi {{ icons[k] }}"></i>
+        </div>
+        <div class="fs-2 fw-bold">{{ count }}</div>
+        <div class="text-muted text-capitalize small">{{ k }}</div>
+        <a href="{{ url_for('admin_menu', kategori=k) }}" class="btn btn-sm btn-outline-secondary mt-2 w-100">
+          <i class="bi bi-pencil me-1"></i>Kelola
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="card h-100 border-success">
+      <div class="card-body text-center py-3">
+        <div class="fs-1 mb-1 text-success"><i class="bi bi-people-fill"></i></div>
+        <div class="fs-2 fw-bold text-success">{{ histori|length }}</div>
+        <div class="text-muted small">Histori (20 terbaru)</div>
+        <a href="{{ url_for('histori') }}" class="btn btn-sm btn-success mt-2 w-100">
+          <i class="bi bi-eye me-1"></i>Lihat
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Add Menu Buttons -->
+<div class="card mb-4">
+  <div class="card-header-green d-flex align-items-center">
+    <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
+    <span class="fw-bold fs-5">Tambah Menu Baru</span>
+  </div>
+  <div class="card-body">
+    <div class="d-flex flex-wrap gap-2">
+      {% for k in ['nasi','lauk','sayur','buah','minuman'] %}
+      <a href="{{ url_for('admin_add_menu', kategori=k) }}" class="btn btn-outline-primary">
+        <i class="bi bi-plus me-1"></i>Tambah {{ k|capitalize }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Recent History Table -->
+<div class="card">
+  <div class="card-header-orange d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-clock-history me-2 fs-5"></i>
+      <span class="fw-bold fs-5">20 Histori Keputusan Terbaru</span>
+    </div>
+    <a href="{{ url_for('histori') }}" class="btn btn-sm btn-light text-dark">Lihat Semua</a>
+  </div>
+  <div class="card-body p-0">
+    {% if histori %}
+    <div class="table-responsive">
+      <table class="table table-hover table-sm mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Nama</th>
+            <th>Penyakit</th>
+            <th>KMKK</th>
+            <th>Rekomendasi Terbaik</th>
+            <th>Risk</th>
+            <th>Skor Final</th>
+            <th>Waktu</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in histori %}
+          <tr>
+            <td class="text-muted small">{{ h.id }}</td>
+            <td class="fw-semibold">{{ h.nama_user or '-' }}</td>
+            <td>
+              {% if h.kondisi_penyakit and h.kondisi_penyakit != 'tidak_ada' %}
+                <span class="badge bg-danger">{{ h.kondisi_penyakit|replace('_',' ')|title }}</span>
+              {% else %}
+                <span class="text-muted small">Normal</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if h.kelas_kmkk == 'Diet Sehat' %}
+                <span class="badge badge-diet">Diet</span>
+              {% elif h.kelas_kmkk == 'Energi Tinggi' %}
+                <span class="badge badge-energi">Energi</span>
+              {% else %}
+                <span class="badge badge-seimbang">Seimbang</span>
+              {% endif %}
+            </td>
+            <td class="small" style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              {{ h.rekomendasi_terbaik or '-' }}
+            </td>
+            <td>
+              {% if h.risk_level == 'Rendah' %}
+                <span class="badge badge-rendah">Rendah</span>
+              {% elif h.risk_level == 'Sedang' %}
+                <span class="badge badge-sedang">Sedang</span>
+              {% elif h.risk_level %}
+                <span class="badge badge-tinggi">{{ h.risk_level }}</span>
+              {% else %}
+                <span class="text-muted">-</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if h.skor_final %}
+                <span class="fw-bold text-success">{{ "%.4f"|format(h.skor_final) }}</span>
+              {% else %}-{% endif %}
+            </td>
+            <td class="text-muted small">
+              {% if h.created_at %}
+                {{ h.created_at.strftime('%d/%m/%y %H:%M') }}
+              {% else %}-{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+      Belum ada histori keputusan. Mulai dengan mengisi profil user!
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
